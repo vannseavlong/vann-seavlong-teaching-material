@@ -2,6 +2,14 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-11-28 [Web] End of Semester practice paper (AI SL review)
+- Owner: SNLRLONG · Task: Web-end-semester-practice · Commit: c8b0ee6
+- New paper `/review/ai-sl/past-paper-end-of-semester`: 8 questions (72 marks) on loans and savings, trigonometry, 3D solids and arc and sector, with worked answers, mark notes and six diagrams.
+
+## 2026-11-20 [Web] Fractions: Explain & Practice sheet
+- Owner: SNLRLONG · Task: Web-aia-fractions · Commit: 56d44ad
+- New sheet with 13 explanation blocks (factors, multiples, primes, HCF, LCM, simplifying, operations, conversions) then practice with worked answers.
+
 ## 2026-11-18 [Web] AIA Grade 6 Arithmetic Operations: Explain & Practice sheet
 - Owner: SNLRLONG · Task: Web-aia-g6-arithmetic · Commit: 98affd7
 - New sheet `/review/aia/g6-arithmetic-operations`: 7 explanation blocks (operations, properties, BIDMAS, written methods, decimals, negatives, estimation) with worked examples, then 13 practice questions (75 marks) with worked answers.
