@@ -1,0 +1,16 @@
+<svg width="580" height="260" viewBox="0 0 580 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="580" height="260" fill="white"/>
+<path d="M188.5 146.3H435.3V180.3H188.5Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="228.5" cy="184.3" r="12" fill="white" stroke="#2563EB" stroke-width="2"/>
+<circle cx="284.1" cy="184.3" r="12" fill="white" stroke="#2563EB" stroke-width="2"/>
+<circle cx="339.7" cy="184.3" r="12" fill="white" stroke="#2563EB" stroke-width="2"/>
+<circle cx="395.3" cy="184.3" r="12" fill="white" stroke="#2563EB" stroke-width="2"/>
+<path d="M150.00 22.00L395.32 146.27L258.54 146.27Z" fill="white" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M199.96 47.31L199.71 47.78L199.46 48.26L199.21 48.73L198.95 49.21L198.68 49.67L198.42 50.14L198.14 50.60L197.87 51.06L197.59 51.52L197.30 51.98L197.01 52.43L196.72 52.88L196.42 53.33L196.11 53.77L195.81 54.21L195.50 54.65L195.18 55.09L194.86 55.52L194.54 55.95L194.21 56.37L193.88 56.80L193.54 57.22L193.20 57.63L192.86 58.05L192.51 58.46L192.16 58.86L191.80 59.26L191.44 59.66L191.08 60.06L190.71 60.45L190.34 60.84L189.97 61.23L189.59 61.61L189.21 61.99L188.82 62.36L188.43 62.73L188.04 63.10L187.64 63.46L187.24 63.82L186.84 64.18" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="206.0" y="74.6">22°</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="144.0" y="12.0">A</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="234.5" y="138.3">C</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="403.3" y="138.3">B</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="142.3" y="90.1">15 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="276.7" y="72.1">25 cm</tspan></text>
+</svg>

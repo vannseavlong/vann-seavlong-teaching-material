@@ -34,6 +34,7 @@ import graphTheory from "./graphTheory";
 import vectors3d from "./vectors3d";
 import trigShapes from "./trigShapes";
 import trigShapes3d from "./trigShapes3d";
+import endSemesterPractice from "./endSemesterPractice";
 
 export const aiReviewPapers: AiReviewPaper[] = [
   arithmetic,
@@ -70,6 +71,7 @@ export const aiReviewPapers: AiReviewPaper[] = [
   vectors3d,
   trigShapes,
   trigShapes3d,
+  endSemesterPractice,
 ];
 
 export const getAiReviewPaper = (slug: string) =>

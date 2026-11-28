@@ -1,0 +1,30 @@
+<svg width="620" height="270" viewBox="0 0 620 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="620" height="270" fill="white"/>
+<path d="M55.00 205.00L195.00 172.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M195.00 172.00L310.00 205.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M182.50 34.00L195.00 172.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M182.50 34.00L182.50 205.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M182.50 205.00L240.00 221.50" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M182.50 34.00L240.00 221.50" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M170.00 238.00L55.00 205.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+<path d="M170.00 238.00L310.00 205.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+<path d="M182.50 34.00L55.00 205.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+<path d="M182.50 34.00L310.00 205.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+<path d="M182.50 34.00L170.00 238.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+<path d="M172.32 200.07L173.94 200.20L175.54 200.41L177.14 200.68L178.72 201.01L180.29 201.42L181.84 201.89L183.37 202.43L184.87 203.03L186.34 203.69L187.79 204.42L189.20 205.21L190.58 206.06L191.93 206.96L193.23 207.93L194.49 208.94L195.70 210.01L196.87 211.13L197.99 212.30L199.06 213.52L200.08 214.78L201.04 216.08L201.94 217.42L202.79 218.80L203.58 220.21L204.31 221.66L204.97 223.14L205.57 224.64L206.11 226.17L206.58 227.71L206.99 229.28" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="210.0" y="208.0">66°</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="177.5" y="24.0">N</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="164.0" y="262.0">A</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="31.0" y="211.0">B</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="320.0" y="211.0">D</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="203.0" y="164.0">C</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="158.5" y="221.0">M</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="252.0" y="239.5">P</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="middle"><tspan x="100.5" y="247.5">4.4 cm</tspan></text>
+<path d="M352.0 110.0L352.0 130.0L548.0 130.0L547.7 131.9L546.8 133.8L545.3 135.6L543.2 137.4L540.5 139.2L537.3 140.9L533.6 142.5L529.3 144.1L524.5 145.6L519.3 147.0L513.6 148.2L507.6 149.4L501.2 150.5L494.5 151.4L487.5 152.2L480.3 152.8L472.9 153.3L465.3 153.7L457.7 153.9L450.0 154.0L442.3 153.9L434.7 153.7L427.1 153.3L419.7 152.8L412.5 152.2L405.5 151.4L398.8 150.5L392.4 149.4L386.4 148.2L380.7 147.0L375.5 145.6L370.7 144.1L366.4 142.5L362.7 140.9L359.5 139.2L356.8 137.4L354.7 135.6L353.2 133.8L352.3 131.9L352.0 130.0L548.0 110.0Z" fill="white" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M548.00 110.00L547.46 112.51L545.86 114.99L543.20 117.42L539.53 119.76L534.87 122.00L529.28 124.11L522.83 126.06L515.57 127.84L507.60 129.42L499.00 130.78L489.86 131.93L480.28 132.83L470.38 133.48L460.24 133.87L450.00 134.00L439.76 133.87L429.62 133.48L419.72 132.83L410.14 131.93L401.00 130.78L392.40 129.42L384.43 127.84L377.17 126.06L370.72 124.11L365.13 122.00L360.47 119.76L356.80 117.42L354.14 114.99L352.54 112.51L352.00 110.00L352.54 107.49L354.14 105.01L356.80 102.58L360.47 100.24L365.13 98.00L370.72 95.89L377.17 93.94L384.43 92.16L392.40 90.58L401.00 89.22L410.14 88.07L419.72 87.17L429.62 86.52L439.76 86.13L450.00 86.00L460.24 86.13L470.38 86.52L480.28 87.17L489.86 88.07L499.00 89.22L507.60 90.58L515.57 92.16L522.83 93.94L529.28 95.89L534.87 98.00L539.53 100.24L543.20 102.58L545.86 105.01L547.46 107.49L548.00 110.00" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M450.00 110.00L548.00 110.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="middle"><tspan x="499.0" y="104.0">0.9 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="556.0" y="130.0">0.2 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle"><tspan x="450.0" y="72.0">Medal</tspan></text>
+</svg>
