@@ -162,7 +162,7 @@ const PAPER_ADDED: Record<string, string> = {
   rounding: "2026-10-19", "sequences-finance-chain": "2026-10-21", "sequences-finance-chain-2": "2026-10-21",
   "sequences-finance-chain-3": "2026-10-21", "sequences-mixed": "2026-10-20", "solids-3d": "2026-10-28",
   "trig-3d": "2026-10-27", "trig-context": "2026-10-28", "trig-shapes": "2026-11-09",
-  "trig-shapes-3d": "2026-11-09", "past-paper-end-of-semester": "2026-11-28", trigonometry: "2026-10-27", "unit3-mixed": "2026-10-28",
+  "trig-shapes-3d": "2026-11-09", "past-paper-end-of-semester": "2026-11-28", "past-paper-end-of-semester-2": "2026-11-29", trigonometry: "2026-10-27", "unit3-mixed": "2026-10-28",
   "vectors-3d": "2026-10-28",
 };
 

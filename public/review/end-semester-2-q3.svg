@@ -1,0 +1,10 @@
+<svg width="580" height="250" viewBox="0 0 580 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="580" height="250" fill="white"/>
+<path d="M150.00 215.00L231.66 87.75L371.40 215.00Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="128.0" y="220.0">X</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="225.7" y="77.7">Y</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="381.4" y="220.0">Z</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="132.8" y="147.4">28 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="311.5" y="147.4">35 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="middle"><tspan x="260.7" y="239.0">41 cm</tspan></text>
+</svg>

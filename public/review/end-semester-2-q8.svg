@@ -1,0 +1,27 @@
+<svg width="640" height="262" viewBox="0 0 640 262" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="640" height="262" fill="white"/>
+<path d="M83.64 126.00L165.00 26.00L215.91 65.77L165.00 226.00Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M165.00 26.00L165.00 226.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="59.6" y="131.0">P</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="159.0" y="16.0">Q</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="159.0" y="248.0">S</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="225.9" y="61.8">R</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="78.3" y="70.0">60 m</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="78.3" y="198.0">60 m</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="198.5" y="41.9">34 m</tspan></text>
+<path d="M165.00 64.00L166.15 63.98L167.30 63.93L168.44 63.84L169.59 63.72L170.73 63.57L171.86 63.38L172.99 63.15L174.11 62.89L175.22 62.60L176.32 62.27L177.41 61.92L178.49 61.52L179.56 61.10L180.62 60.64L181.66 60.15L182.68 59.63L183.69 59.08L184.69 58.50L185.66 57.89L186.61 57.25L187.55 56.59L188.46 55.89L189.36 55.17L190.23 54.42L191.08 53.64L191.90 52.84L192.70 52.01L193.47 51.16L194.22 50.29L194.94 49.40" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start"><tspan x="175.0" y="98.0">52°</tspan></text>
+<path d="M195.42 49.76L194.43 51.11L193.54 52.52L192.73 53.98L192.02 55.49L191.41 57.05L190.90 58.64L190.50 60.26L190.20 61.90L190.00 63.56L189.91 65.22L189.93 66.89L190.06 68.56L190.29 70.21L190.62 71.84L191.07 73.45L191.61 75.03L192.26 76.57L193.00 78.07L193.83 79.51L194.76 80.90L195.77 82.23L196.87 83.48L198.05 84.67L199.30 85.78L200.62 86.80L202.00 87.74L203.43 88.59L204.92 89.34L206.46 89.99L208.03 90.55" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="225.9" y="91.8">105°</tspan></text>
+<path d="M485.58 37.57L488.17 39.74L490.69 41.98L493.14 44.30L495.52 46.69L497.83 49.15L500.07 51.67L502.23 54.26L504.32 56.91L506.32 59.63L508.24 62.40L510.09 65.23L511.84 68.11L513.51 71.04L515.09 74.02L516.59 77.04L517.99 80.11L519.30 83.22L520.52 86.36L521.65 89.54L522.68 92.75L523.62 96.00L524.46 99.26L525.20 102.55L525.84 105.86L526.39 109.19L526.84 112.54L527.19 115.89L527.44 119.26L527.59 122.63L527.64 126.00L527.59 129.37L527.44 132.74L527.19 136.11L526.84 139.46L526.39 142.81L525.84 146.14L525.20 149.45L524.46 152.74L523.62 156.00L522.68 159.25L521.65 162.46L520.52 165.64L519.30 168.78L517.99 171.89L516.59 174.96L515.09 177.98L513.51 180.96L511.84 183.89L510.09 186.77L508.24 189.60L506.32 192.37L504.32 195.09L502.23 197.74L500.07 200.33L497.83 202.85L495.52 205.31L493.14 207.70L490.69 210.02L488.17 212.26L485.58 214.43Z" fill="#BFDBFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M413.64 126.00L495.00 26.00" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M413.64 126.00L495.00 226.00" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M495.00 26.00L495.00 226.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="513.5" cy="181.0" r="3.5" fill="#2563EB"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="523.5" y="193.0">T</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="389.6" y="131.0">P</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="489.0" y="16.0">Q</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="489.0" y="248.0">S</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="408.3" y="70.0">60 m</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="408.3" y="198.0">60 m</tspan></text>
+</svg>
