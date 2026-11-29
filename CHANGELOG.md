@@ -2,6 +2,10 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-11-29 [Web] 3D Solids practice paper (AI SL review)
+- Owner: SNLRLONG · Task: Web-solids-practice-2 · Commit: c26ad29
+- New paper `/review/ai-sl/solids-practice-2`: 7 questions (70 marks) on cones, hemispheres, prisms, cuboid diagonals and angles, cylinders, pyramids, bowls and composite solids, with worked answers and seven diagrams.
+
 ## 2026-11-29 [Web] End of Semester practice paper 2 (AI SL review)
 - Owner: SNLRLONG · Task: Web-end-semester-practice-2 · Commit: 41c6177
 - New paper `/review/ai-sl/past-paper-end-of-semester-2`: 8 questions (72 marks), same structure as paper 1 with new scenarios (loan, savings, silo, lamp arm, islands, pyramid, garden), worked answers and six diagrams.
