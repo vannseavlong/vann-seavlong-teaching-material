@@ -1,0 +1,12 @@
+<svg width="580" height="320" viewBox="0 0 580 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="580" height="320" fill="white"/>
+<path d="M150.00 250.00L280.00 250.00L280.00 120.00L150.00 120.00Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M150.00 120.00L280.00 120.00L350.00 76.00L220.00 76.00Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M280.00 250.00L350.00 206.00L350.00 76.00L280.00 120.00Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M241.00 185.00L240.86 187.72L240.43 190.41L239.73 193.03L238.75 195.58L237.52 198.00L236.03 200.28L234.32 202.40L232.40 204.32L230.28 206.03L228.00 207.52L225.58 208.75L223.03 209.73L220.41 210.43L217.72 210.86L215.00 211.00L212.28 210.86L209.59 210.43L206.97 209.73L204.42 208.75L202.00 207.52L199.72 206.03L197.60 204.32L195.68 202.40L193.97 200.28L192.48 198.00L191.25 195.58L190.27 193.03L189.57 190.41L189.14 187.72L189.00 185.00L189.14 182.28L189.57 179.59L190.27 176.97L191.25 174.42L192.48 172.00L193.97 169.72L195.68 167.60L197.60 165.68L199.72 163.97L202.00 162.48L204.42 161.25L206.97 160.27L209.59 159.57L212.28 159.14L215.00 159.00L217.72 159.14L220.41 159.57L223.03 160.27L225.58 161.25L228.00 162.48L230.28 163.97L232.40 165.68L234.32 167.60L236.03 169.72L237.52 172.00L238.75 174.42L239.73 176.97L240.43 179.59L240.86 182.28L241.00 185.00Z" fill="white" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M189.00 185.00L241.00 185.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle"><tspan x="215.0" y="151.0">4 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="middle"><tspan x="215.0" y="276.0">10 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="92.0" y="190.0">10 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle"><tspan x="215.0" y="304.0">Hole goes right through the cube</tspan></text>
+</svg>

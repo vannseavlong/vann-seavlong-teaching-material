@@ -1,0 +1,22 @@
+<svg width="580" height="300" viewBox="0 0 580 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="580" height="300" fill="white"/>
+<path d="M90.00 250.00L298.00 250.00L298.00 148.60L90.00 148.60Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M298.00 250.00L376.00 202.00L376.00 100.60L298.00 148.60Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M90.00 148.60L298.00 148.60L376.00 100.60L168.00 100.60Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M90.00 250.00L168.00 202.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M168.00 202.00L376.00 202.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M168.00 202.00L168.00 100.60" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M90.00 250.00L376.00 202.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M90.00 250.00L376.00 100.60" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="70.0" y="256.0">A</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="306.0" y="266.0">B</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="386.0" y="208.0">C</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="148.0" y="208.0">D</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="70.0" y="144.6">E</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="294.0" y="138.6">F</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="386.0" y="96.6">G</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start"><tspan x="154.0" y="92.6">H</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="middle"><tspan x="194.0" y="280.0">8 m</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="351.0" y="248.0">6 m</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="32.0" y="204.3">3 m</tspan></text>
+</svg>

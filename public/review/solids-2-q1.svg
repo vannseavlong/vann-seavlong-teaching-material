@@ -1,0 +1,11 @@
+<svg width="580" height="340" viewBox="0 0 580 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="580" height="340" fill="white"/>
+<path d="M213.00 120.00L367.00 120.00L290.00 318.00Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M213.00 120.00L213.11 115.97L213.42 111.95L213.95 107.95L214.68 103.99L215.62 100.07L216.77 96.21L218.11 92.41L219.66 88.68L221.39 85.04L223.32 81.50L225.42 78.06L227.71 74.74L230.16 71.54L232.78 68.48L235.55 65.55L238.48 62.78L241.54 60.16L244.74 57.71L248.06 55.42L251.50 53.32L255.04 51.39L258.68 49.66L262.41 48.11L266.21 46.77L270.07 45.62L273.99 44.68L277.95 43.95L281.95 43.42L285.97 43.11L290.00 43.00L294.03 43.11L298.05 43.42L302.05 43.95L306.01 44.68L309.93 45.62L313.79 46.77L317.59 48.11L321.32 49.66L324.96 51.39L328.50 53.32L331.94 55.42L335.26 57.71L338.46 60.16L341.52 62.78L344.45 65.55L347.22 68.48L349.84 71.54L352.29 74.74L354.58 78.06L356.68 81.50L358.61 85.04L360.34 88.68L361.89 92.41L363.23 96.21L364.38 100.07L365.32 103.99L366.05 107.95L366.58 111.95L366.89 115.97L367.00 120.00Z" fill="#BFDBFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+<path d="M213.00 120.00L367.00 120.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M290.00 120.00L290.00 318.00" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="middle"><tspan x="328.5" y="140.0">3.5 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="300.0" y="238.8">9 cm</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle"><tspan x="290.0" y="31.0">Hemisphere</tspan></text>
+<text fill="#2563EB" xml:space="preserve" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start"><tspan x="383.0" y="186.0">Cone</tspan></text>
+</svg>
