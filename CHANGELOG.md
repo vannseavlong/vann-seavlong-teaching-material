@@ -2,6 +2,10 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-11-29 [Web] End of Semester practice paper 2 (AI SL review)
+- Owner: SNLRLONG · Task: Web-end-semester-practice-2 · Commit: 41c6177
+- New paper `/review/ai-sl/past-paper-end-of-semester-2`: 8 questions (72 marks), same structure as paper 1 with new scenarios (loan, savings, silo, lamp arm, islands, pyramid, garden), worked answers and six diagrams.
+
 ## 2026-11-28 [Web] End of Semester practice paper (AI SL review)
 - Owner: SNLRLONG · Task: Web-end-semester-practice · Commit: c8b0ee6
 - New paper `/review/ai-sl/past-paper-end-of-semester`: 8 questions (72 marks) on loans and savings, trigonometry, 3D solids and arc and sector, with worked answers, mark notes and six diagrams.
