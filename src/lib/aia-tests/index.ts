@@ -6,6 +6,7 @@ import g6Test1 from "./g6Test1";
 import g9Test1 from "./g9Test1";
 import g6Arithmetic from "./g6Arithmetic";
 import fractions from "./fractions";
+import multiplyDivide from "./multiplyDivide";
 
 export type AiaTest = {
   courseId: string;
@@ -21,6 +22,7 @@ export const aiaTests: AiaTest[] = [
   { courseId: "aia-g9-math", addedOn: "2026-11-16", calculator: true, paper: g9Test1 },
   { courseId: "aia-g6-math", addedOn: "2026-11-18", calculator: false, kind: "worksheet", paper: g6Arithmetic },
   { courseId: "aia-g6-math", addedOn: "2026-11-20", calculator: false, kind: "worksheet", paper: fractions },
+  { courseId: "aia-g6-math", addedOn: "2026-11-30", calculator: false, kind: "worksheet", paper: multiplyDivide },
 ];
 
 export const getAiaTest = (slug: string) => aiaTests.find((t) => t.paper.slug === slug)?.paper;

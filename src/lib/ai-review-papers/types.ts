@@ -84,6 +84,8 @@ export type ExplainBlock = {
   points: string[];
   table?: { head: string[]; rows: string[][] };
   examples?: ExplainExample[];
+  /** Interleaved sheets: question numbers practised straight after this block */
+  questionNs?: number[];
 };
 
 export type AiReviewPaper = {
@@ -104,6 +106,8 @@ export type AiReviewPaper = {
   frame?: PaperFrame;
   /** Optional explanation section rendered before the questions */
   explain?: ExplainBlock[];
+  /** "interleaved": each explanation block is followed by its own questions (see ExplainBlock.questionNs) */
+  layout?: "interleaved";
   questions: ReviewQuestion[];
 };
 

@@ -22,6 +22,7 @@ import {
   paperMarks,
   questionMarks,
   type AiReviewPaper,
+  type ReviewQuestion,
 } from "@/lib/ai-review-papers";
 import type { ExplainBlock } from "@/lib/ai-review-papers/types";
 
@@ -65,68 +66,74 @@ function Step({ text }: { text: string }) {
 
 // ─── Explanation blocks (key ideas + fully shown worked examples) ─────────────
 
+function ExplainBlockView({ b, index }: { b: ExplainBlock; index: number }) {
+  return (
+    <div id={b.id} className="scroll-mt-28">
+      <h3 className="text-lg font-bold text-navy-900 border-b-2 border-navy-900 pb-2 mb-3">
+        {index + 1}. {b.title}
+      </h3>
+      <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        {b.points.map((pt, i) => (
+          <li key={i}>
+            <RichText text={pt} />
+          </li>
+        ))}
+      </ul>
+      {b.table && (
+        <div className="overflow-x-auto my-4">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr>
+                {b.table.head.map((h, i) => (
+                  <th key={i} className="bg-slate-50 border border-slate-300 px-3 py-2 text-left font-semibold text-navy-900">
+                    <RichText text={h} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.table.rows.map((r, ri) => (
+                <tr key={ri}>
+                  {r.map((c, ci) => (
+                    <td key={ci} className="border border-slate-300 px-3 py-2 text-slate-700">
+                      <RichText text={c} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {b.examples?.map((ex, ei) => (
+        <div key={ei} className="mt-4 border-l-4 border-aa-primary bg-slate-50 rounded-r-lg px-4 py-3 a4:break-inside-avoid">
+          <p className="text-xs font-bold uppercase tracking-wider text-aa-primary mb-1">Worked example</p>
+          <p className="text-sm font-medium text-navy-900 mb-2">
+            <RichText text={ex.q} />
+          </p>
+          <div className="space-y-1 text-sm text-slate-700">
+            {ex.steps.map((st, si) => (
+              <div key={si}>
+                <RichText text={st} />
+              </div>
+            ))}
+          </div>
+          <p className="text-sm font-bold text-navy-900 mt-2">
+            Answer: <RichText text={ex.answer} />
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Explain({ blocks }: { blocks: ExplainBlock[] }) {
   return (
     <section id="explain" className="scroll-mt-28">
       <PartHeader variant="exercise" label="Explanation" note="Read the key ideas and worked examples first" />
       <div className="space-y-8">
         {blocks.map((b, bi) => (
-          <div key={b.id} id={b.id} className="scroll-mt-28">
-            <h3 className="text-lg font-bold text-navy-900 border-b-2 border-navy-900 pb-2 mb-3">
-              {bi + 1}. {b.title}
-            </h3>
-            <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
-              {b.points.map((pt, i) => (
-                <li key={i}>
-                  <RichText text={pt} />
-                </li>
-              ))}
-            </ul>
-            {b.table && (
-              <div className="overflow-x-auto my-4">
-                <table className="w-full text-sm border-collapse">
-                  <thead>
-                    <tr>
-                      {b.table.head.map((h, i) => (
-                        <th key={i} className="bg-slate-50 border border-slate-300 px-3 py-2 text-left font-semibold text-navy-900">
-                          <RichText text={h} />
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {b.table.rows.map((r, ri) => (
-                      <tr key={ri}>
-                        {r.map((c, ci) => (
-                          <td key={ci} className="border border-slate-300 px-3 py-2 text-slate-700">
-                            <RichText text={c} />
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            {b.examples?.map((ex, ei) => (
-              <div key={ei} className="mt-4 border-l-4 border-aa-primary bg-slate-50 rounded-r-lg px-4 py-3 a4:break-inside-avoid">
-                <p className="text-xs font-bold uppercase tracking-wider text-aa-primary mb-1">Worked example</p>
-                <p className="text-sm font-medium text-navy-900 mb-2">
-                  <RichText text={ex.q} />
-                </p>
-                <div className="space-y-1 text-sm text-slate-700">
-                  {ex.steps.map((st, si) => (
-                    <div key={si}>
-                      <RichText text={st} />
-                    </div>
-                  ))}
-                </div>
-                <p className="text-sm font-bold text-navy-900 mt-2">
-                  Answer: <RichText text={ex.answer} />
-                </p>
-              </div>
-            ))}
-          </div>
+          <ExplainBlockView key={b.id} b={b} index={bi} />
         ))}
       </div>
     </section>
@@ -151,50 +158,7 @@ export default function DataPaper({ paper }: { paper: AiReviewPaper }) {
       ? "Answer all questions. Answers must be written within the answer boxes provided."
       : "Answer all questions in the answer booklet provided. Please start each question on a new page.");
 
-  return (
-    <AnswerRevealProvider>
-      <main className="min-h-screen pt-14">
-        <PaperHero
-          topic={paper.topic}
-          backHref={f?.backHref}
-          backLabel={f ? "← Course" : undefined}
-          course={f?.heroCourse ?? "AI SL — Unit 1 Number & Algebra"}
-          title={paper.title}
-          subtitle={`${paper.subtitle} — Exercise & Answer Sheet`}
-          stats={`${paper.questions.length} Questions · ${total} Marks · ~${paper.minutes} min`}
-          note={f?.note ?? "GDC allowed. Attempt each part, then tap Show Answer to check against the worked solution."}
-          meta={`${total} marks · ${paper.questions.length} questions`}
-          extra={
-            showLesson && (
-            <Link href={`${paper.lessonHref ?? "/ai/unit-1/lesson"}#${paper.lessonAnchor}`} className="a4-hide print:hidden text-sm text-sky-300 hover:underline">
-              Revise the lesson →
-            </Link>
-            )
-          }
-        />
-
-        <StickyPaperNav hasExplain={!!paper.explain?.length} />
-
-        <PaperSheet
-          title={`${paper.title} — ${paper.subtitle}`}
-          course={f?.sheetCourse ?? "IB Mathematics: Applications and Interpretation"}
-          level={f?.sheetLevel ?? "Standard Level — Summative Revision"}
-          duration={`${paper.minutes} minutes`}
-          marks={total}
-          instructions={f?.instructions ?? ["Answer all questions.", "Show all working; a GDC may be used.", "Give non-exact answers correct to 3 significant figures unless told otherwise."]}
-        >
-          {paper.explain?.length ? <Explain blocks={paper.explain} /> : null}
-
-          <section id="exercise" className="scroll-mt-28">
-            <PartHeader
-              variant="exercise"
-              label="Exercise Paper"
-              note="Attempt every part, then tap Show Answer to reveal the worked solution"
-            />
-
-            {paper.source && <p className="text-xs italic text-slate-600 mb-4">Source: {paper.source}</p>}
-
-            {paper.questions.map((q, qi) => (
+  const renderQuestion = (q: ReviewQuestion, qi: number) => (
               <Fragment key={q.n}>
                 {q.section && q.section !== paper.questions[qi - 1]?.section && (
                   <div className="mt-10 mb-2 border-b border-slate-300 pb-2">
@@ -264,10 +228,12 @@ export default function DataPaper({ paper }: { paper: AiReviewPaper }) {
                           <RichText text={p.ctx} />
                         </ContextText>
                       )}
-                      <PartBlock letter={p.l} sub={p.sub} marks={p.marks}>
-                        <RichText text={p.q} />
-                      </PartBlock>
-                      <WorkSpace lines={p.lines ?? 3} answerId={id} />
+                      <div style={paper.layout === "interleaved" ? { breakInside: "avoid" } : undefined}>
+                        <PartBlock letter={p.l} sub={p.sub} marks={p.marks}>
+                          <RichText text={p.q} />
+                        </PartBlock>
+                        <WorkSpace lines={p.lines ?? 3} answerId={id} />
+                      </div>
                       <AnswerPart id={id} letter={p.l} sub={p.sub} marks={p.marks} restate={p.restate}>
                         {p.steps.map((s, i) => (
                           <Step key={i} text={s} />
@@ -283,8 +249,75 @@ export default function DataPaper({ paper }: { paper: AiReviewPaper }) {
                   );
                 })}
               </Fragment>
-            ))}
+  );
+
+  const interleaved = paper.layout === "interleaved" && !!paper.explain?.length;
+
+  return (
+    <AnswerRevealProvider>
+      <main className="min-h-screen pt-14">
+        <PaperHero
+          topic={paper.topic}
+          backHref={f?.backHref}
+          backLabel={f ? "← Course" : undefined}
+          course={f?.heroCourse ?? "AI SL — Unit 1 Number & Algebra"}
+          title={paper.title}
+          subtitle={`${paper.subtitle} — Exercise & Answer Sheet`}
+          stats={`${paper.questions.length} Questions · ${total} Marks · ~${paper.minutes} min`}
+          note={f?.note ?? "GDC allowed. Attempt each part, then tap Show Answer to check against the worked solution."}
+          meta={`${total} marks · ${paper.questions.length} questions`}
+          extra={
+            showLesson && (
+            <Link href={`${paper.lessonHref ?? "/ai/unit-1/lesson"}#${paper.lessonAnchor}`} className="a4-hide print:hidden text-sm text-sky-300 hover:underline">
+              Revise the lesson →
+            </Link>
+            )
+          }
+        />
+
+        <StickyPaperNav hasExplain={!!paper.explain?.length && !interleaved} />
+
+        <PaperSheet
+          title={`${paper.title} — ${paper.subtitle}`}
+          course={f?.sheetCourse ?? "IB Mathematics: Applications and Interpretation"}
+          level={f?.sheetLevel ?? "Standard Level — Summative Revision"}
+          duration={`${paper.minutes} minutes`}
+          marks={total}
+          instructions={f?.instructions ?? ["Answer all questions.", "Show all working; a GDC may be used.", "Give non-exact answers correct to 3 significant figures unless told otherwise."]}
+        >
+          {interleaved ? (
+            <section id="exercise" className="scroll-mt-28" style={{ breakInside: "auto" }}>
+              {paper.source && <p className="text-xs italic text-slate-600 mb-4">Source: {paper.source}</p>}
+              {paper.explain!.map((b, bi) => (
+                <div key={b.id} className={bi > 0 ? "mt-12 a4:break-before-page print:break-before-page" : ""}>
+                  <ExplainBlockView b={b} index={bi} />
+                  <div className="mt-6 border-t-2 border-dashed border-slate-300 pt-2">
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Your turn: practice</p>
+                    {(b.questionNs ?? []).map((n) => {
+                      const qi = paper.questions.findIndex((x) => x.n === n);
+                      return qi >= 0 ? renderQuestion(paper.questions[qi], qi) : null;
+                    })}
+                  </div>
+                </div>
+              ))}
+            </section>
+          ) : (
+            <>
+          {paper.explain?.length ? <Explain blocks={paper.explain} /> : null}
+
+          <section id="exercise" className="scroll-mt-28">
+            <PartHeader
+              variant="exercise"
+              label="Exercise Paper"
+              note="Attempt every part, then tap Show Answer to reveal the worked solution"
+            />
+
+            {paper.source && <p className="text-xs italic text-slate-600 mb-4">Source: {paper.source}</p>}
+
+            {paper.questions.map((q, qi) => renderQuestion(q, qi))}
           </section>
+            </>
+          )}
 
           <SummaryTable rows={summaryRows} />
           <PaperFooterNav
