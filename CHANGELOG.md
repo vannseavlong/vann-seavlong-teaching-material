@@ -2,6 +2,11 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-11-30 [Web] Multiplication and Division: Explain & Practice sheet
+- Owner: SNLRLONG · Task: Web-aia-multiply-divide · Commit: 9905809
+- New sheet `/review/aia/multiply-divide`: 7 topics (facts, powers of ten, written multiplication, short and long division, decimals, word problems), each with worked examples followed straight away by practice with writing space (78 marks).
+- Review papers accept `layout: "interleaved"`: each explanation block is followed by its own questions, one topic per printed page.
+
 ## 2026-11-29 [Web] 3D Solids practice paper (AI SL review)
 - Owner: SNLRLONG · Task: Web-solids-practice-2 · Commit: c26ad29
 - New paper `/review/ai-sl/solids-practice-2`: 7 questions (70 marks) on cones, hemispheres, prisms, cuboid diagonals and angles, cylinders, pyramids, bowls and composite solids, with worked answers and seven diagrams.
