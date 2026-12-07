@@ -2,6 +2,13 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-08 [Web] UX redesign: guided homepage, course finder and Simulation Lab
+- Owner: SNLRLONG · Task: Web-ux-labs-hub, Web-ux-lab-trig, Web-ux-lab-motion, Web-ux-home, Web-ux-nav · Commits: a874668, 4339ad6, e9146f7, 1ecb5ea, de28efe
+- New homepage: says what the site is for, three-step course finder (curriculum, grade and subject, course; shareable link and remembered choice), how a course is organised, About the teacher, Recently added cut to 3.
+- New Simulation Lab `/labs`: quadratic graph explorer, unit circle and trig graphs, motion graphs (Grade 10 Physics), each with "What to notice" and links to its lesson.
+- Menu now Courses, Practice, Labs, Formula sheets (no URL changed); curriculum pages use the course finder; sitemap lists the labs.
+- Needs: none
+
 ## 2026-11-30 [Web] Multiplication and Division: Explain & Practice sheet
 - Owner: SNLRLONG · Task: Web-aia-multiply-divide · Commit: 9905809
 - New sheet `/review/aia/multiply-divide`: 7 topics (facts, powers of ten, written multiplication, short and long division, decimals, word problems), each with worked examples followed straight away by practice with writing space (78 marks).
