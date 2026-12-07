@@ -78,7 +78,7 @@ Stays (URL unchanged) as the "all courses with filters" view. The nav label "Cou
 Hub: subject filter chips (All, Maths, Physics), grid of lab cards (name, one line, course/unit tags). Lab page: controls left (sliders, numeric readouts), visual right (SVG), "What to notice" list, "Linked lesson" link. On phones the visual sits above the controls. Colour is allowed inside the visual (CLAUDE.md neutral rule: colour reserved for visuals). Keyboard: every slider is a native `<input type="range">` with a label; values shown as text for screen readers.
 
 ## Data
-- `src/content/labs.ts` (new): `Lab = { slug, title, summary, subjectId, courseIds, unitIds?, lessonHref?, addedOn, status }`. Lab components registered in `src/components/labs/registry.ts` by slug. No backend.
+- `src/content/labs.ts` (new): `Lab = { slug, title, summary, subjectId, courseIds, tags, notice, links, externalHref?, addedOn }`. Lab views registered in `src/components/labs/registry.tsx` by slug. No backend.
 - About text: `AUTHOR_BIO` and `AUTHOR_ROLE` in `src/lib/site.ts` (one place, owner edits).
 - Catalog selectors reused: `curricula`, `levelsFor`, `listCourses`, `listResources`, `recentlyAdded`.
 
@@ -88,7 +88,7 @@ Hub: subject filter chips (All, Maths, Physics), grid of lab cards (name, one li
 | No design frames | Build from this wireframe and the neutral palette contract in `Web-ui-consistency.md` (white / slate-50 surfaces, slate-200 lines, one accent). Cards on home get a little more weight (border + hover) than list rows, so home stops looking like browse. |
 | No bio text exists | Draft from facts on the site (courses taught, curricula). Owner edits `src/lib/site.ts`. No photo: an initials avatar until the owner supplies one. |
 | Three screens repeat the same list | Home and `/curricula/[c]` share one `CourseFinder` component; `/browse` stays as the filter view. |
-| Exam simulator in `public/` is unlinked | Listed as a Lab card that opens `/ib-exam-simulator.html` (no rewrite). |
+| Exam simulator in `public/` is unlinked | Not listed (decided while building, 2026-12-08): it asks each user for their own Anthropic API key, so students without one hit a dead end. Owner decides later. |
 | Which labs first | Tie each to taught content: Quadratic graph explorer (AA U1, AI U2), Unit circle and trig graphs (AA U3, AI U3), Motion graphs (G10 Physics). |
 | Navbar "Browse" vs "Courses" | Rename the label to "Courses" (URL `/browse` unchanged), add "Labs", rename "Reference" to "Formula sheets" (what students call it). |
 | No test runner (G3) | Same as earlier plans: `assertCatalog()` at build plus user test. Lab maths (vertex, intercepts, motion equations) is computed in pure functions and checked with `node` during build of the task. |
@@ -102,13 +102,13 @@ Hub: subject filter chips (All, Maths, Physics), grid of lab cards (name, one li
 ## Task breakdown
 | # | Task | ID | Depends on | Group | Tier | Size |
 |---|---|---|---|---|---|---|
-| 1 | Web-ux-labs-hub: lab data, registry, `/labs`, `/labs/[slug]`, Quadratic explorer lab, exam simulator card | T-0077 | none | A | T2 | M |
+| 1 | Web-ux-labs-hub: lab data, registry, `/labs`, `/labs/[slug]`, Quadratic explorer lab | T-0077 | none | A | T2 | M |
 | 2 | Web-ux-home: hero, CourseFinder (3 steps, URL + storage), how-it-works, labs teaser, About, slim recently added | T-0078 | 1 (reads `labs.ts`) | B | T2 | M |
 | 3 | Web-ux-lab-trig: Unit circle and trig graphs lab | T-0079 | 1 | B | T1 | S |
 | 4 | Web-ux-lab-motion: Motion graphs lab (s-t, v-t, a-t) | T-0080 | 1 | B | T1 | S |
 | 5 | Web-ux-nav: navbar labels and Labs link, footer (About, Labs), `/curricula/[c]` on CourseFinder, `/browse` finder link | T-0081 | 1, 2 | C | T2 | S |
 
-Group B runs in parallel: each lab task touches only its own component file plus one line in `labs.ts` and `registry.ts`, so 3 and 4 append one entry each (sequenced commits, no rewrites). Group C is last because it reuses `CourseFinder`.
+Group B runs in parallel: each lab task touches only its own component file plus one line in `labs.ts` and `registry.tsx`, so 3 and 4 append one entry each (sequenced commits, no rewrites). Group C is last because it reuses `CourseFinder`.
 
 ## Out of scope
 Accounts, progress tracking, saving lab state, new lesson content, course page redesign, decolouring lesson pages (T-0001), dark mode. More labs go to `Tasks/1-backlog/Web-ux-labs-more.md`.

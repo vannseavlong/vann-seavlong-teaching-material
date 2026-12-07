@@ -6,7 +6,7 @@
 - **Due:** none
 - **Tier:** T1 · one lab component under the existing `/labs/[slug]` route
 - **Depends on:** T-0077
-- **Touches:** src/components/labs/MotionLab.tsx, src/content/labs.ts (append one entry), src/components/labs/registry.ts (append one line)
+- **Touches:** src/components/labs/MotionLab.tsx, src/content/labs.ts (append one entry), src/components/labs/registry.tsx (append one line)
 - **Plan:** Tasks/_plans/Web-ux-redesign.md
 
 ## Goal

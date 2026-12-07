@@ -2,6 +2,7 @@
 
 - **ID:** T-0077
 - **Owner:** SNLRLONG
+- **Claimed by:** Claude, 2026-12-08
 - **Started / updated:** 2026-12-08 / 2026-12-08
 - **Due:** none
 - **Tier:** T2 · new routes `/labs`, `/labs/[slug]`, new data file
@@ -10,7 +11,7 @@
 - **Plan:** Tasks/_plans/Web-ux-redesign.md
 
 ## Goal
-Add the Simulation Lab: `Lab` data in `src/content/labs.ts`, a slug → component registry, the `/labs` hub (subject chips, lab cards) and `/labs/[slug]` page shell (controls, visual, "What to notice", linked lesson). Ship the first lab: Quadratic graph explorer (`y = a(x-h)^2 + k` and `ax^2+bx+c` sliders; vertex, axis, roots, discriminant shown live; links to AA U1 and AI U2 lessons). Add a card for the existing `/ib-exam-simulator.html`.
+Add the Simulation Lab: `Lab` data in `src/content/labs.ts`, a slug → component registry, the `/labs` hub (subject chips, lab cards) and `/labs/[slug]` page shell (controls, visual, "What to notice", linked lesson). Ship the first lab: Quadratic graph explorer (`y = a(x-h)^2 + k` and `ax^2+bx+c` sliders; vertex, axis, roots, discriminant shown live; links to AA U1 and AI U2 lessons). The exam simulator card was dropped: it needs the user's own Anthropic API key (see plan).
 
 ## Done when
 - [ ] `/labs` lists labs, filter by subject works without JS (all shown) and with JS
