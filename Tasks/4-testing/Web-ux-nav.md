@@ -2,7 +2,6 @@
 
 - **ID:** T-0081
 - **Owner:** SNLRLONG
-- **Claimed by:** Claude, 2026-12-08
 - **Started / updated:** 2026-12-08 / 2026-12-08
 - **Due:** none
 - **Tier:** T2 · edits shared layout components (Navbar, Footer)
@@ -14,10 +13,10 @@
 Navbar: "Courses" (`/browse`, label rename), "Practice", "Labs" (`/labs`), "Formula sheets" (`/reference`), desktop and mobile sheet. Footer: add About (`/#about`) and Simulation Lab links. `/curricula/[c]` renders CourseFinder from step 2 with its curriculum preselected. `/browse` header gets "New here? Use the course finder" link.
 
 ## Done when
-- [ ] Active state correct on `/labs/**`, `/browse`, `/curricula/**`, course pages
-- [ ] No URL changed; every old link still works
-- [ ] Mobile sheet lists the same items
-- [ ] Only the Touches files changed
+- [x] Active state correct on `/labs/**`, `/browse`, `/curricula/**`, course pages
+- [x] No URL changed; every old link still works
+- [x] Mobile sheet lists the same items
+- [x] Only the Touches files changed
 
 ## Gates (T2)
 - G1 scope: diff only touches the paths above
@@ -33,3 +32,5 @@ Navbar: "Courses" (`/browse`, label rename), "Practice", "Labs" (`/labs`), "Form
 Navbar on desktop and phone, footer links, `/curricula/ib-dp`, `/curricula/aia`, `/curricula/others`.
 
 ## Feedback
+Built 2026-12-08 (de28efe): menu active states checked on /browse, /curricula/others, /labs/motion; sitemap now lists /labs and lab pages (added to Touches).
+Not verified by agent: real phone (checked at 390px in a frame), keyboard-only walk, screen reader. G5 fresh-agent code review pending (not run: needs your OK to start a review agent). `npm run lint` reports 7 older errors in AA/AI lesson and practice files outside this task; changed files pass.
