@@ -2,6 +2,12 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-08 [Web] Herrington International School curriculum (Grade 9 Cambridge IGCSE Mathematics)
+- Owner: SNLRLONG · Task: Tasks/5-done/Web-herrington-curriculum.md · Commits: c16334b, 20b4c87
+- New curriculum Herrington International School with course Grade 9 Cambridge IGCSE Mathematics (0580, Core and Extended tracks, Morrison & Hamshaw coursebook 3rd ed.) at `/courses/herrington-g9-igcse-math` and `/curricula/herrington`; shows in course finder, browse, search and footer. Nothing removed.
+- Course finder curriculum cards: 2 per row on small screens, 4 on large.
+- Needs: none
+
 ## 2026-12-08 [Web] UX redesign: guided homepage, course finder and Simulation Lab
 - Owner: SNLRLONG · Task: Web-ux-labs-hub, Web-ux-lab-trig, Web-ux-lab-motion, Web-ux-home, Web-ux-nav · Commits: a874668, 4339ad6, e9146f7, 1ecb5ea, de28efe
 - New homepage: says what the site is for, three-step course finder (curriculum, grade and subject, course; shareable link and remembered choice), how a course is organised, About the teacher, Recently added cut to 3.
