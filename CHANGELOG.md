@@ -2,6 +2,13 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-08 [Web] Herrington Grade 9: coursebook chapters, citation and copyright page
+- Owner: SNLRLONG · Task: Tasks/5-done/Web-herrington-units.md · Commit: 651eb72
+- Grade 9 Cambridge IGCSE Mathematics now lists the 24 chapters of the Morrison & Hamshaw Core and Extended Coursebook (3rd ed.) with own summaries and 0580 syllabus areas.
+- Course pages that follow a book show a citation and a "Reference and copyright" block.
+- New `/copyright` page (educational use only, what is and is not taken, IB question credits, trademarks, non-affiliation); footer notice and link.
+- Needs: none
+
 ## 2026-12-08 [Web] Herrington International School curriculum (Grade 9 Cambridge IGCSE Mathematics)
 - Owner: SNLRLONG · Task: Tasks/5-done/Web-herrington-curriculum.md · Commits: c16334b, 20b4c87
 - New curriculum Herrington International School with course Grade 9 Cambridge IGCSE Mathematics (0580, Core and Extended tracks, Morrison & Hamshaw coursebook 3rd ed.) at `/courses/herrington-g9-igcse-math` and `/curricula/herrington`; shows in course finder, browse, search and footer. Nothing removed.
