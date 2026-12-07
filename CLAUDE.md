@@ -277,6 +277,10 @@ Data-driven, exportable Q&A papers (same Export PDF → Question / Q&A flow as `
 - Papers auto-appear on `/review`, `/practice`, the AI course page and search. To add one, append to `aiReviewPapers` and add its date to `PAPER_ADDED` in `src/content/ib-dp/index.ts`.
 - Lesson sections live in `src/app/ai/unit-1/lesson/page.tsx` (`RevisionPlan` + Arithmetic, Geometric, Rounding, Bounds, Percentage Error).
 
+## Homepage and Simulation Lab
+- Home `/`: hero, `CourseFinder` (curriculum → grade/subject → course; choice in `?curriculum=&grade=&subject=` and localStorage), how a course is organised, labs teaser, About (`AUTHOR_BIO` in `src/lib/site.ts`). `CourseFinder` also renders `/curricula/[curriculum]` with `fixedCurriculum`. Code: `src/components/home-learn/`.
+- Labs: data in `src/content/labs.ts`, views in `src/components/labs/` (shared `LabKit.tsx`: `LabLayout`, `Slider`, `Readouts`, `Axes`, `plotPoints`). To add a lab: append an entry to `labs.ts`, write `<Name>Lab.tsx`, add one line to `registry.tsx` with the same slug. Colour is allowed inside the lab visual only. Plan: `Tasks/_plans/Web-ux-redesign.md`.
+
 ## Future Plans
 - Complete lesson pages for all units (follow the AA Unit 1 convention above)
 - Add practice problem sets with answer sheets

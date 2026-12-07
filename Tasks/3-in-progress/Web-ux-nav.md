@@ -2,11 +2,12 @@
 
 - **ID:** T-0081
 - **Owner:** SNLRLONG
+- **Claimed by:** Claude, 2026-12-08
 - **Started / updated:** 2026-12-08 / 2026-12-08
 - **Due:** none
 - **Tier:** T2 · edits shared layout components (Navbar, Footer)
 - **Depends on:** T-0077, T-0078
-- **Touches:** src/components/layout/Navbar.tsx, src/components/layout/Footer.tsx, src/app/curricula/[curriculum]/page.tsx, src/app/browse/page.tsx
+- **Touches:** src/components/layout/Navbar.tsx, src/components/layout/Footer.tsx, src/app/curricula/[curriculum]/page.tsx, src/app/browse/page.tsx, src/app/sitemap.ts (added while building: list /labs and lab pages)
 - **Plan:** Tasks/_plans/Web-ux-redesign.md
 
 ## Goal

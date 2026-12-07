@@ -29,9 +29,11 @@ export default function Footer() {
         <nav aria-label="Materials">
           <p className="text-xs uppercase tracking-wide text-white/50 mb-2">Materials</p>
           <ul className="space-y-1.5">
-            <li><Link href="/browse" className="hover:text-white">Browse courses</Link></li>
+            <li><Link href="/browse" className="hover:text-white">All courses</Link></li>
             <li><Link href="/practice" className="hover:text-white">Practice and papers</Link></li>
+            <li><Link href="/labs" className="hover:text-white">Simulation Lab</Link></li>
             <li><Link href="/reference" className="hover:text-white">Formula sheets</Link></li>
+            <li><Link href="/#about" className="hover:text-white">About the teacher</Link></li>
           </ul>
         </nav>
       </div>

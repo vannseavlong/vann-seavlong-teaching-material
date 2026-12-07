@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Fragment, Suspense } from "react";
 import CourseRow from "@/components/course/CourseRow";
 import BrowseFilters from "@/components/course/BrowseFilters";
 import { curricula, levels, listCourses, subjects } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "Browse courses",
+  title: "All courses",
   description: "All courses by curriculum, grade and subject: IB DP Mathematics AA and AI, AIA Mathematics and other materials.",
 };
 
@@ -29,8 +30,14 @@ export default function BrowsePage() {
     <main className="pt-14 bg-surface min-h-screen">
       <header className="border-b border-line bg-surface-alt">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          <h1 className="text-2xl sm:text-3xl font-bold text-ink">Browse courses</h1>
-          <p className="mt-2 text-ink-muted">Pick your curriculum and grade to see your course.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink">All courses</h1>
+          <p className="mt-2 text-ink-muted">
+            Every course on the site. Filter by curriculum, grade and subject, or{" "}
+            <Link href="/#find" className="text-accent hover:underline">
+              use the step-by-step course finder
+            </Link>
+            .
+          </p>
         </div>
       </header>
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-6">

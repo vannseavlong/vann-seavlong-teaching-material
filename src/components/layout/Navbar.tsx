@@ -22,9 +22,10 @@ type NavItem = {
 };
 
 const mainNav: NavItem[] = [
-  { label: "Browse", href: "/browse", match: ["/browse", "/curricula", "/courses", "/aa", "/ai", "/ib"] },
+  { label: "Courses", href: "/browse", match: ["/browse", "/curricula", "/courses", "/aa", "/ai", "/ib"] },
   { label: "Practice", href: "/practice", match: ["/practice", "/worksheets", "/review"] },
-  { label: "Reference", href: "/reference", match: ["/reference"] },
+  { label: "Labs", href: "/labs", match: ["/labs"] },
+  { label: "Formula sheets", href: "/reference", match: ["/reference"] },
 ];
 
 /** Course pages render their mobile "Units" menu button into this slot (see SidebarNav). */
