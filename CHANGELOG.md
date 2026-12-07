@@ -2,6 +2,12 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-08 [Web] Herrington Grade 9 IGCSE: Chapter 1 lesson
+- Owner: SNLRLONG · Task: Tasks/5-done/Web-herrington-ch1-lesson.md · Commit: e76e3fc
+- New lesson `/igcse/chapter-1/lesson` (Review of number concepts): types of number; factors, multiples, HCF and LCM; squares, cubes and roots; order of operations; directed numbers. Original examples and practice with hidden solutions.
+- Chapter 1 is now available on the course page with topic links and appears in search and Recently added.
+- Needs: none
+
 ## 2026-12-08 [Web] Home hero backdrop, wider search, portfolio links
 - Owner: SNLRLONG · Task: Tasks/5-done/Web-home-hero-backdrop.md · Commits: dda5891, 513c105
 - Home hero: graph-paper grid, plotted sine and parabola, drifting maths symbols; cursor spotlight brightens the grid and the curves move with a slight parallax. Off on touch and under reduced motion.
