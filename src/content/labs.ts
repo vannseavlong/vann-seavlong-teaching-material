@@ -45,6 +45,27 @@ export const labs: Lab[] = [
     ],
     addedOn: "2026-12-08",
   },
+  {
+    slug: "unit-circle",
+    title: "Unit circle and trig graphs",
+    summary: "Turn the angle and see sin θ and cos θ on the unit circle and on their graphs at the same time, with exact values.",
+    subjectId: "mathematics",
+    courseIds: ["ib-dp-math-aa", "ib-dp-math-ai"],
+    tags: ["AA Unit 3", "AI Unit 3"],
+    notice: [
+      "The point on the circle is (cos θ, sin θ): cos θ is the horizontal distance, sin θ the vertical one.",
+      "sin θ is positive in quadrants 1 and 2, cos θ in quadrants 1 and 4, tan θ in quadrants 1 and 3.",
+      "sin(180° − θ) = sin θ: try 30° and 150°.",
+      "tan θ = sin θ / cos θ, so it is undefined at 90° and 270° where cos θ = 0.",
+      "Both graphs repeat every 360° (2π) and stay between −1 and 1.",
+    ],
+    links: [
+      { label: "AA Unit 3: Trig ratios and unit circle", href: "/aa/unit-3/lesson#trig-ratios" },
+      { label: "AA Unit 3: Trig graphs", href: "/aa/unit-3/lesson#trig-graphs" },
+      { label: "AI Unit 3: Trigonometry", href: "/ai/unit-3/lesson#trigonometry" },
+    ],
+    addedOn: "2026-12-08",
+  },
 ];
 
 export const getLab = (slug: string) => labs.find((l) => l.slug === slug);
