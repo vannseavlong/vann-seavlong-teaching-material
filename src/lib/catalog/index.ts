@@ -4,6 +4,7 @@
 
 import ibDp from "@/content/ib-dp";
 import aia from "@/content/aia";
+import herrington from "@/content/herrington";
 import others from "@/content/others";
 import { subjects } from "@/content/subjects";
 import type {
@@ -21,7 +22,7 @@ import type {
 export * from "./types";
 
 /** Register a new content pack here (one line). */
-const PACKS: ContentPack[] = [ibDp, aia, others];
+const PACKS: ContentPack[] = [ibDp, aia, herrington, others];
 
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
 

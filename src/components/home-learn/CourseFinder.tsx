@@ -124,7 +124,7 @@ export default function CourseFinder({ data, fixedCurriculum }: { data: FinderDa
       {!fixedCurriculum && (
         <div>
           <StepTitle n={++step}>Choose your curriculum</StepTitle>
-          <div role="group" aria-label="Curriculum" className="mt-3 grid gap-3 sm:grid-cols-3">
+          <div role="group" aria-label="Curriculum" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {data.curricula.map((c) => {
               const on = c.id === choice.curriculum;
               return (

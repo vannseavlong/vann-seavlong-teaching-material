@@ -7,7 +7,7 @@ import { curricula, levels, listCourses, subjects } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "All courses",
-  description: "All courses by curriculum, grade and subject: IB DP Mathematics AA and AI, AIA Mathematics and other materials.",
+  description: "All courses by curriculum, grade and subject: IB DP Mathematics AA and AI, AIA Mathematics, Herrington IGCSE Mathematics and other materials.",
 };
 
 export default function BrowsePage() {

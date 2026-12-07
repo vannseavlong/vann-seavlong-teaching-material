@@ -1,7 +1,7 @@
 # Techie Club (teaching material platform)
 
 ## Project Overview
-A Next.js learning site by VANN Seavlong for the courses he teaches: IB DP Mathematics AA and AI (Grade 11), AIA Mathematics (Grade 6, Grade 9) and other materials. Students-only content site: no accounts, no backend.
+A Next.js learning site by VANN Seavlong for the courses he teaches: IB DP Mathematics AA and AI (Grade 11), AIA Mathematics (Grade 6, Grade 9), Herrington International School Grade 9 IGCSE Mathematics and other materials. Students-only content site: no accounts, no backend.
 Content is organised as **Curriculum → Course → Unit → Topic → Resource**; the model and the add-content recipes are in `Docs/architecture/content-model.md`. Plan: `Tasks/_plans/Web-multi-curriculum.md`.
 
 ## Tech Stack
@@ -26,7 +26,7 @@ src/
 │   ├── aa/, ai/                     # IB course pages (/aa, /ai) + unit lessons and practice
 │   ├── worksheets/, review/         # Worksheets and review papers (A4 mode)
 │   ├── sitemap.ts, robots.ts, not-found.tsx, error.tsx
-├── content/                         # Course data per curriculum: ib-dp/, aia/, others/, subjects.ts
+├── content/                         # Course data per curriculum: ib-dp/, aia/, herrington/, others/, subjects.ts
 ├── components/
 │   ├── ui/                          # Card, Hero, Section, HighlightBox, Tag, Math (KaTeX), FAQ...
 │   ├── layout/                      # Navbar, Footer, Sidebar, SidebarNav, ModeProvider/Toggle
@@ -265,6 +265,7 @@ Red `HighlightBox` (general binomial series). One `FormulaBox` (negative/fractio
 | AI Unit 5: Calculus & Technology | 🟡 Derivative (5.3), integration and area (5.5), trapezoidal rule (5.8), optimisation (SL, awaiting review) | ⏳ | ⏳ |
 | AIA Grade 6 Mathematics | ⏳ | ⏳ | ⏳ |
 | AIA Grade 9 Mathematics | ⏳ | ⏳ | ⏳ |
+| Herrington Grade 9 IGCSE Mathematics | ⏳ | ⏳ | ⏳ |
 | Others (G10 Physics, G10 Maths, G10 Chemistry, Area & Volume) | n/a | ✅ 3 worksheets/tests + Chemistry practice (`/aa/unit-1/practice/4`) | n/a |
 
 ## Notation: follow the IB AI SL formula booklet

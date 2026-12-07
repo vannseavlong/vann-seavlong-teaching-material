@@ -1,4 +1,4 @@
-// Materials that do not belong to a current curriculum (IB DP or AIA).
+// Materials that do not belong to a current curriculum (IB DP, AIA or Herrington).
 // Worksheet facts are edited in src/lib/worksheet-data.ts; this file files them under a course.
 import { worksheets } from "@/lib/worksheet-data";
 import type { ContentPack, Resource } from "@/lib/catalog/types";

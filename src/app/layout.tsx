@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "Analysis and Approaches",
     "Applications and Interpretation",
     "AIA Mathematics",
+    "IGCSE Mathematics",
     "math lessons",
     "practice papers",
     "formula sheets",
