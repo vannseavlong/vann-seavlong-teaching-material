@@ -2,10 +2,28 @@
 // Chapters follow the order and titles of the coursebook cited in `source`. Unit descriptions are our own words;
 // never copy the book's text, examples or exercises. Contents checked against a retailer listing of the
 // 3rd edition (publisher site blocks automated reading): verify against the printed contents page.
-// Add topics to a chapter and resources below as materials are written.
-import type { ContentPack, Unit } from "@/lib/catalog/types";
+// To add a chapter lesson: build src/app/igcse/chapter-N/lesson/ and add its topics to CHAPTER_LESSON_TOPICS.
+import type { ContentPack, Resource, Unit } from "@/lib/catalog/types";
 
 export const HERRINGTON = "herrington";
+const COURSE_ID = "herrington-g9-igcse-math";
+export const IGCSE_COURSE_HREF = `/courses/${COURSE_ID}`;
+
+/** Written lessons: chapter number → [section anchor, topic title]. The lesson page renders these anchors. */
+export const CHAPTER_LESSON_TOPICS: Record<number, [string, string][]> = {
+  1: [
+    ["types-of-number", "Types of number"],
+    ["factors-multiples", "Factors, multiples, HCF and LCM"],
+    ["powers-roots", "Squares, cubes and roots"],
+    ["order-of-operations", "Order of operations"],
+    ["directed-numbers", "Directed numbers and ordering"],
+  ],
+};
+
+/** Date each chapter lesson went live (drives "Recently added") */
+const LESSON_ADDED: Record<number, string> = { 1: "2026-12-08" };
+
+const lessonHref = (n: number) => `/igcse/chapter-${n}/lesson`;
 
 /** [title (coursebook chapter title), our summary of what the chapter covers, 0580 syllabus area] */
 const CHAPTERS: [string, string, string][] = [
@@ -35,14 +53,35 @@ const CHAPTERS: [string, string, string][] = [
   ["Probability using tree diagrams and Venn diagrams", "Combined events, tree diagrams, Venn diagrams, conditional probability.", "Probability"],
 ];
 
-const units: Unit[] = CHAPTERS.map(([title, summary, area], i) => ({
-  id: `chapter-${i + 1}`,
-  number: i + 1,
-  title,
-  description: `${summary} Syllabus area: ${area}.`,
-  topics: [],
-  status: "coming-soon",
-}));
+const units: Unit[] = CHAPTERS.map(([title, summary, area], i) => {
+  const n = i + 1;
+  const topics = CHAPTER_LESSON_TOPICS[n] ?? [];
+  return {
+    id: `chapter-${n}`,
+    number: n,
+    title,
+    description: `${summary} Syllabus area: ${area}.`,
+    topics: topics.map(([id, t]) => ({ id, title: t, href: `${lessonHref(n)}#${id}` })),
+    status: topics.length > 0 ? "available" : "coming-soon",
+  };
+});
+
+const lessons: Resource[] = Object.keys(CHAPTER_LESSON_TOPICS).map((k) => {
+  const n = Number(k);
+  return {
+    id: `herrington-g9-ch${n}-lesson`,
+    kind: "lesson",
+    title: `Chapter ${n} ${CHAPTERS[n - 1][0]}: Lesson`,
+    description: CHAPTERS[n - 1][1],
+    courseId: COURSE_ID,
+    unitId: `chapter-${n}`,
+    topicIds: CHAPTER_LESSON_TOPICS[n].map(([id]) => id),
+    href: lessonHref(n),
+    status: "available",
+    hasAnswers: true,
+    addedOn: LESSON_ADDED[n] ?? "2026-12-08",
+  };
+});
 
 const herrington: ContentPack = {
   curricula: [
@@ -57,14 +96,14 @@ const herrington: ContentPack = {
   levels: [{ id: "herrington-grade-9", curriculumId: HERRINGTON, name: "Grade 9", order: 9 }],
   courses: [
     {
-      id: "herrington-g9-igcse-math",
+      id: COURSE_ID,
       curriculumId: HERRINGTON,
       subjectId: "mathematics",
       levelIds: ["herrington-grade-9"],
       title: "Grade 9 Cambridge IGCSE Mathematics",
       shortTitle: "G9 IGCSE Maths",
       description: "Cambridge IGCSE Mathematics (0580) Core and Extended. Chapters follow the order of the coursebook used in class, so you can match each lesson to your book.",
-      href: "/courses/herrington-g9-igcse-math",
+      href: IGCSE_COURSE_HREF,
       unitLabel: "Chapter",
       tracks: [
         { id: "core", label: "Core" },
@@ -84,7 +123,7 @@ const herrington: ContentPack = {
       status: "available",
     },
   ],
-  resources: [],
+  resources: lessons,
 };
 
 export default herrington;

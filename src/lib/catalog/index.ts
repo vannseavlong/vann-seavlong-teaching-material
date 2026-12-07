@@ -33,7 +33,7 @@ export const resources: Resource[] = PACKS.flatMap((p) => p.resources);
 export { subjects };
 
 /** Route prefixes a resource or course href may point at. Add one when a new route family is created. */
-const KNOWN_ROUTES = ["/aa", "/ai", "/review/", "/worksheets/", "/courses/", "/reference", "/practice"];
+const KNOWN_ROUTES = ["/aa", "/ai", "/review/", "/worksheets/", "/courses/", "/reference", "/practice", "/igcse/"];
 
 export const RESOURCE_KIND_LABEL: Record<ResourceKind, string> = {
   lesson: "Lesson",
