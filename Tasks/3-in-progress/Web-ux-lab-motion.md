@@ -2,6 +2,7 @@
 
 - **ID:** T-0080
 - **Owner:** SNLRLONG
+- **Claimed by:** Claude, 2026-12-08
 - **Started / updated:** 2026-12-08 / 2026-12-08
 - **Due:** none
 - **Tier:** T1 · one lab component under the existing `/labs/[slug]` route

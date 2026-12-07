@@ -66,6 +66,23 @@ export const labs: Lab[] = [
     ],
     addedOn: "2026-12-08",
   },
+  {
+    slug: "motion",
+    title: "Motion graphs",
+    summary: "Set the starting velocity and acceleration, then watch the object move and its displacement, velocity and acceleration graphs build up.",
+    subjectId: "physics",
+    courseIds: ["others-g10-physics"],
+    tags: ["Grade 10 Physics", "Kinematics"],
+    notice: [
+      "With constant acceleration the v-t graph is a straight line and the s-t graph is a curve (a parabola).",
+      "The gradient of the s-t graph at any moment is the velocity at that moment.",
+      "The area under the v-t graph from 0 to t is the displacement. Area below the t-axis counts as negative.",
+      "When v_i and a have opposite signs the object slows down, stops (v = 0) and turns back: look for the top or bottom of the s-t curve.",
+      "The gradient of the v-t graph is the acceleration, shown as a flat line on the a-t graph.",
+    ],
+    links: [{ label: "Grade 10 Physics: Motion worksheet", href: "/worksheets/physics-motion" }],
+    addedOn: "2026-12-08",
+  },
 ];
 
 export const getLab = (slug: string) => labs.find((l) => l.slug === slug);

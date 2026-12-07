@@ -119,10 +119,10 @@ export const sx = (f: Frame, x: number) => ((x - f.xmin) / (f.xmax - f.xmin)) * 
 export const sy = (f: Frame, y: number) => f.height - ((y - f.ymin) / (f.ymax - f.ymin)) * f.height;
 
 /** Polyline points for y = fn(x) across the frame; breaks are not handled (use for continuous functions). */
-export function plotPoints(f: Frame, fn: (x: number) => number, samples = 240): string {
+export function plotPoints(f: Frame, fn: (x: number) => number, samples = 240, from = f.xmin, to = f.xmax): string {
   const pts: string[] = [];
   for (let i = 0; i <= samples; i++) {
-    const x = f.xmin + ((f.xmax - f.xmin) * i) / samples;
+    const x = from + ((to - from) * i) / samples;
     const y = Math.max(f.ymin - 50, Math.min(f.ymax + 50, fn(x)));
     pts.push(`${sx(f, x).toFixed(1)},${sy(f, y).toFixed(1)}`);
   }
