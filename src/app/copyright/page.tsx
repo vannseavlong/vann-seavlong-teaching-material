@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { courses } from "@/lib/catalog";
-import { AUTHOR } from "@/lib/site";
+import { AUTHOR, AUTHOR_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Copyright and educational use",
@@ -35,7 +35,11 @@ export default function CopyrightPage() {
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-ink">Copyright and educational use</h1>
           <p className="mt-3 text-ink-muted max-w-[62ch]">
-            This site supports the students {AUTHOR} teaches. It is free, has no adverts and sells nothing.
+            This site supports the students{" "}
+            <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer author" className="text-accent hover:underline">
+              {AUTHOR}
+            </a>{" "}
+            teaches. It is free, has no adverts and sells nothing.
           </p>
         </div>
       </header>
@@ -132,7 +136,10 @@ export default function CopyrightPage() {
         <Section title="Corrections and removal">
           <p>
             If you own the rights to something referred to here and want a reference corrected or removed, contact{" "}
-            {AUTHOR} and it will be changed promptly.
+            <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer author" className="text-accent hover:underline">
+              {AUTHOR}
+            </a>{" "}
+            through the portfolio site and it will be changed promptly.
           </p>
         </Section>
       </div>

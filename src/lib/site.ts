@@ -10,6 +10,8 @@ export const SITE_TITLE = "Techie Club: lessons, practice and revision papers";
 export const SITE_DESCRIPTION =
   "Lessons, interactive practice, worksheets, revision papers and formula sheets for IB Diploma Mathematics AA and AI, AIA Mathematics, IGCSE Mathematics and more.";
 export const AUTHOR = "VANN Seavlong";
+/** Owner's portfolio: every mention of AUTHOR on the site links here. */
+export const AUTHOR_URL = "https://vann-seavlong.vercel.app/";
 
 /** One line under the homepage title: who the site is for. */
 export const SITE_TAGLINE = "For IB Diploma, AIA, IGCSE and Grade 10 students. Pick your course, read the lesson, practise, then test yourself with exam-style papers.";

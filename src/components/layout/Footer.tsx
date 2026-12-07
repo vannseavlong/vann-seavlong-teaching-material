@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { curricula } from "@/lib/catalog";
-import { AUTHOR, SITE_NAME } from "@/lib/site";
+import { AUTHOR, AUTHOR_URL, SITE_NAME } from "@/lib/site";
 import { LogoMark } from "@/components/ui/Logo";
 
 export default function Footer() {
@@ -39,7 +39,11 @@ export default function Footer() {
         </nav>
       </div>
       <p className="max-w-[1100px] mx-auto mt-8 pt-6 border-t border-white/10 text-white/50">
-        Created by {AUTHOR}, 2026. For educational use only. Textbook titles, syllabus names and trademarks belong to
+        Created by{" "}
+        <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer author" className="underline hover:text-white">
+          {AUTHOR}
+        </a>
+        , 2026. For educational use only. Textbook titles, syllabus names and trademarks belong to
         their owners; see <Link href="/copyright" className="underline hover:text-white">copyright and references</Link>.
       </p>
     </footer>

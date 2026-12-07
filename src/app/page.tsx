@@ -6,7 +6,7 @@ import { finderData } from "@/components/home-learn/finder-data";
 import LabCard from "@/components/labs/LabCard";
 import { labs } from "@/content/labs";
 import { courses, curricula, listResources, recentlyAdded } from "@/lib/catalog";
-import { AUTHOR, AUTHOR_BIO, AUTHOR_ROLE, SITE_TAGLINE } from "@/lib/site";
+import { AUTHOR, AUTHOR_BIO, AUTHOR_ROLE, AUTHOR_URL, SITE_TAGLINE } from "@/lib/site";
 
 const STEPS = [
   {
@@ -161,13 +161,20 @@ export default function Home() {
               {initials(AUTHOR)}
             </span>
             <div>
-              <p className="text-lg font-semibold text-ink">{AUTHOR}</p>
+              <p className="text-lg font-semibold text-ink">
+                <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer author" className="hover:text-accent hover:underline">
+                  {AUTHOR}
+                </a>
+              </p>
               <p className="text-sm text-ink-faint">{AUTHOR_ROLE}</p>
               {AUTHOR_BIO.map((p) => (
                 <p key={p} className="mt-3 max-w-[62ch] text-ink-body">
                   {p}
                 </p>
               ))}
+              <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer author" className="mt-4 inline-block text-sm font-medium text-accent hover:underline">
+                View my portfolio
+              </a>
             </div>
           </div>
         </section>
