@@ -232,3 +232,42 @@ html[data-mode="a4"] .a4-hide {
     box-shadow: none;
   }
 }
+
+/* Home hero backdrop (HeroSurface): parallax against the cursor, drifting symbols, curves drawn on load. */
+.hero-surface .hero-parallax {
+  transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -12px), 0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-surface .hero-parallax-deep {
+  transform: translate3d(calc(var(--px) * -36px), calc(var(--py) * -24px), 0);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-float {
+  animation: hero-float 7s ease-in-out infinite;
+}
+.hero-draw {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: hero-draw 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+.hero-draw-late {
+  stroke-dasharray: 6 7;
+  stroke-dashoffset: 0;
+  animation: hero-fade 1.6s ease-out 0.9s both;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+@keyframes hero-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-surface .hero-parallax,
+  .hero-surface .hero-parallax-deep { transform: none; transition: none; }
+  .hero-float, .hero-draw, .hero-draw-late { animation: none; stroke-dashoffset: 0; }
+}

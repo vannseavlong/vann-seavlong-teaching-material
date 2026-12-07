@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ResourceRow from "@/components/materials/ResourceRow";
 import CourseFinder from "@/components/home-learn/CourseFinder";
+import HeroSurface from "@/components/home-learn/HeroSurface";
 import { finderData } from "@/components/home-learn/finder-data";
 import LabCard from "@/components/labs/LabCard";
 import { labs } from "@/content/labs";
@@ -46,17 +47,17 @@ export default function Home() {
   return (
     <main className="pt-14 bg-surface min-h-screen">
       {/* Hero: what the site is */}
-      <header className="border-b border-line bg-surface-alt">
-        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <HeroSurface>
+        <div className="relative max-w-[1100px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
           <h1 className="max-w-[22ch] text-3xl sm:text-[42px] sm:leading-[1.15] font-bold text-ink">
             Maths and science lessons, practice and revision papers
           </h1>
           <p className="mt-4 max-w-[60ch] text-lg text-ink-muted">{SITE_TAGLINE}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#find" className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-strong">
+            <a href="#find" className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm shadow-accent/30 transition hover:-translate-y-0.5 hover:bg-accent-strong hover:shadow-md hover:shadow-accent/30">
               Find my course
             </a>
-            <Link href="/labs" className="rounded-md border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink hover:border-accent hover:text-accent">
+            <Link href="/labs" className="rounded-md border border-line-strong bg-surface/80 px-5 py-2.5 text-sm font-medium text-ink backdrop-blur transition hover:-translate-y-0.5 hover:border-accent hover:text-accent">
               Open the Simulation Lab
             </Link>
           </div>
@@ -70,7 +71,7 @@ export default function Home() {
             ))}
           </dl>
         </div>
-      </header>
+      </HeroSurface>
 
       {/* Course finder */}
       <section id="find" aria-labelledby="find-title" className="scroll-mt-16 border-b border-line">

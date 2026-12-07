@@ -47,13 +47,13 @@ export default function SearchButton({ entries }: { entries?: SearchEntry[] }) {
   };
 
   const trigger =
-    "flex items-center gap-2 rounded-md border border-line px-2.5 py-1.5 text-sm text-ink-faint transition-colors hover:border-line-strong hover:text-ink";
+    "flex items-center gap-2 rounded-md border border-line bg-surface-alt px-2.5 py-1.5 text-sm text-ink-faint transition-colors hover:border-line-strong hover:bg-surface hover:text-ink lg:w-72 xl:w-80";
 
   if (!entries) {
     return (
       <Link href="/search" aria-label="Search" className={trigger}>
         <HugeiconsIcon icon={Search01Icon} size={16} strokeWidth={1.8} />
-        <span className="hidden lg:inline">Search</span>
+        <span className="hidden lg:inline">Search courses, topics, papers</span>
       </Link>
     );
   }
@@ -62,8 +62,8 @@ export default function SearchButton({ entries }: { entries?: SearchEntry[] }) {
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label="Search" aria-keyshortcuts="/ Control+K" className={trigger}>
         <HugeiconsIcon icon={Search01Icon} size={16} strokeWidth={1.8} />
-        <span className="hidden lg:inline">Search</span>
-        <kbd className="hidden lg:inline rounded border border-line px-1 font-sans text-[11px]">/</kbd>
+        <span className="hidden lg:inline flex-1 truncate text-left">Search courses, topics, papers</span>
+        <kbd className="hidden lg:inline rounded border border-line bg-surface px-1.5 font-sans text-[11px]">/</kbd>
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
