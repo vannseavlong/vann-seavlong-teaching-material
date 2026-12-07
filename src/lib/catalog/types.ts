@@ -59,8 +59,24 @@ export type Course = {
   unitLabel?: "Unit" | "Chapter" | "Topic" | "Module";
   /** Optional study tracks, e.g. IB SL / HL */
   tracks?: { id: string; label: string }[];
+  /** Published book the course follows; shown as a citation on the course page */
+  source?: CourseSource;
   units: Unit[];
   status: Status;
+};
+
+/** Citation for a textbook or syllabus a course follows. Only titles and facts are used, never its text. */
+export type CourseSource = {
+  title: string;
+  authors: string[];
+  edition?: string;
+  publisher: string;
+  year: number;
+  isbn?: string;
+  /** Exam syllabus the book is written for, e.g. "Cambridge IGCSE Mathematics 0580" */
+  syllabus?: string;
+  /** What this site takes from the source, e.g. "Chapter titles and order" */
+  used: string;
 };
 
 export type ResourceKind =

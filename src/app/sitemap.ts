@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const prev = seen.get(p);
     if (!seen.has(p) || (lastModified && (!prev || lastModified > prev))) seen.set(p, lastModified);
   };
-  ["/", "/browse", "/practice", "/reference", "/worksheets", "/review", "/ib/aa-vs-ai", "/labs"].forEach((p) => add(p));
+  ["/", "/browse", "/practice", "/reference", "/worksheets", "/review", "/ib/aa-vs-ai", "/labs", "/copyright"].forEach((p) => add(p));
   labs.forEach((l) => add(labHref(l), l.addedOn));
   curricula.forEach((c) => add(`/curricula/${c.id}`));
   courses.forEach((c) => add(c.href));

@@ -1,9 +1,48 @@
-// Herrington International School (Phnom Penh, Cambridge pathway). Grade 9 follows Cambridge IGCSE Mathematics (0580),
-// textbook: Cambridge IGCSE Mathematics Core and Extended Coursebook, 3rd edition (Morrison & Hamshaw, CUP).
-// Add units to the course and resources below as materials are written.
-import type { ContentPack } from "@/lib/catalog/types";
+// Herrington International School (Phnom Penh, Cambridge pathway). Grade 9 follows Cambridge IGCSE Mathematics (0580).
+// Chapters follow the order and titles of the coursebook cited in `source`. Unit descriptions are our own words;
+// never copy the book's text, examples or exercises. Contents checked against a retailer listing of the
+// 3rd edition (publisher site blocks automated reading): verify against the printed contents page.
+// Add topics to a chapter and resources below as materials are written.
+import type { ContentPack, Unit } from "@/lib/catalog/types";
 
 export const HERRINGTON = "herrington";
+
+/** [title (coursebook chapter title), our summary of what the chapter covers, 0580 syllabus area] */
+const CHAPTERS: [string, string, string][] = [
+  ["Review of number concepts", "Types of number, multiples and factors, primes, squares, cubes and roots, order of operations, directed numbers.", "Number"],
+  ["Making sense of algebra", "Writing expressions with letters, substitution, simplifying, expanding brackets and the laws of indices.", "Algebra and graphs"],
+  ["Lines, angles and shapes", "Angle facts for lines, triangles, quadrilaterals and polygons, parallel lines, circle vocabulary and constructions.", "Geometry"],
+  ["Collecting, organising and displaying data", "Types of data, frequency tables, bar charts, pie charts, pictograms and stem-and-leaf diagrams.", "Statistics"],
+  ["Fractions, percentages and standard form", "Operations with fractions and decimals, percentage change, standard form and estimation.", "Number"],
+  ["Equations, factors and formulae", "Solving linear equations, factorising by common factors and changing the subject of a formula.", "Algebra and graphs"],
+  ["Perimeter, area and volume", "Perimeter and area of 2D shapes, circles, arcs and sectors, surface area and volume of solids.", "Mensuration"],
+  ["Introduction to probability", "Probability scale, theoretical and experimental probability, relative frequency, complementary events.", "Probability"],
+  ["Sequences, surds and sets", "Term-to-term and nth-term rules, simplifying surds, set notation and Venn diagrams.", "Number; Algebra and graphs"],
+  ["Straight lines and quadratic equations", "Gradient, y = mx + c, midpoint and length of a segment, expanding and factorising quadratics.", "Coordinate geometry; Algebra and graphs"],
+  ["Pythagoras' theorem and similar shapes", "Pythagoras' theorem in 2D, similar triangles and shapes, congruence, area and volume scale factors.", "Geometry; Trigonometry"],
+  ["Averages and measures of spread", "Mean, median, mode and range, averages from frequency tables, quartiles and interquartile range.", "Statistics"],
+  ["Understanding measurement", "Metric unit conversions, time, upper and lower bounds, conversion graphs and currency exchange.", "Number"],
+  ["Further solving of equations and inequalities", "Simultaneous linear equations, linear inequalities on a number line, regions on a graph, solving quadratics.", "Algebra and graphs"],
+  ["Scale drawings, bearings and trigonometry", "Scale drawings, three-figure bearings, sine, cosine and tangent ratios, sine and cosine rules.", "Trigonometry"],
+  ["Scatter diagrams and correlation", "Plotting bivariate data, types of correlation, lines of best fit and their use for estimates.", "Statistics"],
+  ["Managing money", "Earnings and deductions, simple and compound interest, profit and loss, discounts.", "Number"],
+  ["Curved graphs", "Graphs of quadratic, reciprocal, cubic and exponential functions, solving equations graphically, gradients of curves.", "Algebra and graphs"],
+  ["Symmetry", "Line and rotational symmetry in 2D and 3D, circle symmetry properties and angle properties of circles.", "Geometry"],
+  ["Histograms and cumulative frequency diagrams", "Grouped data, histograms with unequal class widths, cumulative frequency curves, median and quartile estimates.", "Statistics"],
+  ["Ratio, rate and proportion", "Sharing in a ratio, rates and speed, direct and inverse proportion, increasing and decreasing by a ratio.", "Number; Algebra and graphs"],
+  ["More equations, formulae and functions", "Algebraic fractions, harder rearranging, function notation, composite and inverse functions.", "Algebra and graphs"],
+  ["Transformations and vectors", "Reflection, rotation, translation and enlargement, column vectors, vector arithmetic and magnitude.", "Transformations and vectors"],
+  ["Probability using tree diagrams and Venn diagrams", "Combined events, tree diagrams, Venn diagrams, conditional probability.", "Probability"],
+];
+
+const units: Unit[] = CHAPTERS.map(([title, summary, area], i) => ({
+  id: `chapter-${i + 1}`,
+  number: i + 1,
+  title,
+  description: `${summary} Syllabus area: ${area}.`,
+  topics: [],
+  status: "coming-soon",
+}));
 
 const herrington: ContentPack = {
   curricula: [
@@ -24,13 +63,24 @@ const herrington: ContentPack = {
       levelIds: ["herrington-grade-9"],
       title: "Grade 9 Cambridge IGCSE Mathematics",
       shortTitle: "G9 IGCSE Maths",
-      description: "Cambridge IGCSE Mathematics (0580) Core and Extended, following the Morrison & Hamshaw coursebook (3rd edition).",
+      description: "Cambridge IGCSE Mathematics (0580) Core and Extended. Chapters follow the order of the coursebook used in class, so you can match each lesson to your book.",
       href: "/courses/herrington-g9-igcse-math",
+      unitLabel: "Chapter",
       tracks: [
         { id: "core", label: "Core" },
         { id: "extended", label: "Extended" },
       ],
-      units: [],
+      source: {
+        title: "Cambridge IGCSE Mathematics Core and Extended Coursebook",
+        authors: ["Karen Morrison", "Nick Hamshaw"],
+        edition: "3rd edition",
+        publisher: "Cambridge University Press",
+        year: 2023,
+        isbn: "9781009297912",
+        syllabus: "Cambridge IGCSE Mathematics 0580",
+        used: "Chapter titles and their order",
+      },
+      units,
       status: "available",
     },
   ],

@@ -10,6 +10,7 @@ import {
   getCourse,
   listResources,
   type Course,
+  type CourseSource,
   type Resource,
   type Unit,
 } from "@/lib/catalog";
@@ -104,6 +105,47 @@ function UnitBlock({ course, unit }: { course: Course; unit: Unit }) {
   );
 }
 
+/** "Morrison, K. and Hamshaw, N." style author list */
+function citeAuthors(authors: string[]) {
+  const short = authors.map((a) => {
+    const parts = a.trim().split(/\s+/);
+    const last = parts.pop();
+    return `${last}, ${parts.map((p) => `${p[0]}.`).join(" ")}`;
+  });
+  return short.length > 1 ? `${short.slice(0, -1).join(", ")} and ${short.at(-1)}` : short[0];
+}
+
+/** Citation and copyright note for a course that follows a published book. */
+function SourceNote({ source, unitLabel }: { source: CourseSource; unitLabel: string }) {
+  return (
+    <section id="reference" className="py-8 border-t border-line">
+      <h2 className="text-xl font-semibold text-ink mb-3">Reference and copyright</h2>
+      <p className="text-sm text-ink-body max-w-[72ch]">
+        {citeAuthors(source.authors)} ({source.year}). <cite>{source.title}</cite>
+        {source.edition ? ` (${source.edition})` : ""}. {source.publisher}.{source.isbn ? ` ISBN ${source.isbn}.` : ""}
+      </p>
+      <ul className="mt-3 space-y-1.5 text-sm text-ink-muted max-w-[72ch] list-disc pl-5">
+        {source.syllabus && <li>The book is written for the {source.syllabus} syllabus.</li>}
+        <li>
+          Used here: {source.used.toLowerCase()}, so each {unitLabel.toLowerCase()} matches the book. Summaries,
+          lessons, examples and practice on this site are written by the teacher; no text, examples, exercises or
+          images from the book are reproduced.
+        </li>
+        <li>
+          This site is not affiliated with or endorsed by the publisher or the school. Students should use their own
+          copy of the book.
+        </li>
+        <li>
+          For educational use only.{" "}
+          <Link href="/copyright" className="text-accent hover:underline">
+            Copyright and educational use
+          </Link>
+        </li>
+      </ul>
+    </section>
+  );
+}
+
 /**
  * Generic course page for every curriculum.
  * `meta` adds lines under the description (e.g. IB teaching hours); `children` adds course-specific blocks at the end.
@@ -132,6 +174,15 @@ export default function CoursePage({
           <p className="text-sm text-ink-faint mb-1">{courseContext(course)}</p>
           <h1 className="text-2xl sm:text-3xl font-bold text-ink">{course.title}</h1>
           <p className="mt-3 text-ink-muted max-w-[68ch]">{course.description}</p>
+          {course.source && (
+            <p className="mt-3 text-sm text-ink-muted">
+              Follows <cite className="not-italic font-medium text-ink-body">{course.source.title}</cite>
+              {course.source.edition ? ` (${course.source.edition})` : ""}, {course.source.authors.join(" and ")}.{" "}
+              <a href="#reference" className="text-accent hover:underline">
+                Reference
+              </a>
+            </p>
+          )}
           {meta && <div className="mt-3 text-sm text-ink-muted">{meta}</div>}
           {aside && <div className="mt-4">{aside}</div>}
         </div>
@@ -160,6 +211,8 @@ export default function CoursePage({
         )}
 
         {children}
+
+        {course.source && <SourceNote source={course.source} unitLabel={course.unitLabel ?? "Unit"} />}
       </div>
     </main>
   );

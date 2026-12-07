@@ -17,7 +17,7 @@ How the site organises curricula, courses and materials, and how to add content.
 |---|---|---|
 | IB DP (Grade 11, Maths AA and AI) | `src/content/ib-dp/index.ts` | Adapts `src/lib/curriculum-data.ts` (units, SL/HL topics, Lesson/Practice status), `src/lib/ai-review-papers/` and `src/lib/review-data.ts`. Holds the lesson-topic and practice-set lists. |
 | AIA (Grade 6, Grade 9 Mathematics) | `src/content/aia/index.ts` | Courses are `coming-soon` until a unit or resource is added. |
-| Herrington International School (Grade 9 Cambridge IGCSE Mathematics 0580) | `src/content/herrington/index.ts` | Follows the Morrison & Hamshaw Core and Extended Coursebook (3rd ed.). Tracks: Core, Extended. Course is empty until a unit or resource is added. |
+| Herrington International School (Grade 9 Cambridge IGCSE Mathematics 0580) | `src/content/herrington/index.ts` | Follows the Morrison & Hamshaw Core and Extended Coursebook (3rd ed.). Tracks: Core, Extended. Units are the book's 24 chapters (`chapter-N`), coming soon until written. |
 | Others | `src/content/others/index.ts` | Material outside IB DP and AIA. Worksheet facts stay in `src/lib/worksheet-data.ts`. |
 | Subjects | `src/content/subjects.ts` | Shared by all curricula. |
 
@@ -48,6 +48,9 @@ Each content file exports a `ContentPack` (`curricula`, `levels`, `courses`, `re
 
 **Move a resource to another course or curriculum**
 Change its `courseId` (and `unitId`). The URL does not change.
+
+**Course that follows a textbook**
+Set `source` on the `Course` (title, authors, edition, publisher, year, ISBN, syllabus, `used`). The course page shows a citation and a "Reference and copyright" block, and `/copyright` lists it. Use only chapter titles and order from the book; write every summary, example and question yourself.
 
 ## Rules
 - Ids are permanent: other data and saved links depend on them. Change titles freely.

@@ -34,11 +34,13 @@ export default function Footer() {
             <li><Link href="/labs" className="hover:text-white">Simulation Lab</Link></li>
             <li><Link href="/reference" className="hover:text-white">Formula sheets</Link></li>
             <li><Link href="/#about" className="hover:text-white">About the teacher</Link></li>
+            <li><Link href="/copyright" className="hover:text-white">Copyright and educational use</Link></li>
           </ul>
         </nav>
       </div>
       <p className="max-w-[1100px] mx-auto mt-8 pt-6 border-t border-white/10 text-white/50">
-        Created by {AUTHOR}, 2026.
+        Created by {AUTHOR}, 2026. For educational use only. Textbook titles, syllabus names and trademarks belong to
+        their owners; see <Link href="/copyright" className="underline hover:text-white">copyright and references</Link>.
       </p>
     </footer>
   );
