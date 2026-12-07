@@ -1,75 +1,179 @@
 import Link from "next/link";
-import CourseRow from "@/components/course/CourseRow";
 import ResourceRow from "@/components/materials/ResourceRow";
-import CurriculumPicker from "@/components/home-learn/CurriculumPicker";
-import { curricula, levelsFor, listCourses, recentlyAdded } from "@/lib/catalog";
-import { SITE_NAME } from "@/lib/site";
+import CourseFinder from "@/components/home-learn/CourseFinder";
+import { finderData } from "@/components/home-learn/finder-data";
+import LabCard from "@/components/labs/LabCard";
+import { labs } from "@/content/labs";
+import { courses, curricula, listResources, recentlyAdded } from "@/lib/catalog";
+import { AUTHOR, AUTHOR_BIO, AUTHOR_ROLE, SITE_TAGLINE } from "@/lib/site";
 
-function CurriculumPanel({ id, name }: { id: string; name: string }) {
-  const all = listCourses({ curriculum: id });
-  const groups = [
-    ...levelsFor(id).map((l) => ({ key: l.id, label: l.name, items: all.filter((c) => c.levelIds.includes(l.id)) })),
-    { key: "any", label: "Any grade", items: all.filter((c) => c.levelIds.length === 0) },
-  ].filter((g) => g.items.length > 0);
+const STEPS = [
+  {
+    title: "Lesson",
+    text: "Each topic starts with the key idea, then every formula, then worked examples step by step.",
+    href: null,
+  },
+  {
+    title: "Practice",
+    text: "Type your answers, finish the set, then unlock the model answers with the key to compare.",
+    href: "/practice",
+  },
+  {
+    title: "Revision papers",
+    text: "Exam-style papers with marks and timing. Print them or export the questions, or the questions with answers, as PDF.",
+    href: "/review",
+  },
+];
 
-  return (
-    <section aria-labelledby={`cur-${id}`} className="mb-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2">
-        <h2 id={`cur-${id}`} className="text-lg font-semibold text-ink">
-          {name}
-        </h2>
-        <span className="flex gap-4 text-sm">
-          {id === "ib-dp" && (
-            <Link href="/ib/aa-vs-ai" className="text-ink-muted hover:text-accent hover:underline">
-              AA or AI? Read the guide
-            </Link>
-          )}
-          <Link href={`/curricula/${id}`} className="font-medium text-accent hover:underline">
-            All courses
-          </Link>
-        </span>
-      </div>
-      {groups.map((g) => (
-        <div key={g.key} className="mt-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-faint">{g.label}</h3>
-          <ul>
-            {g.items.map((c) => (
-              <CourseRow key={c.id} course={c} showContext={false} />
-            ))}
-          </ul>
-        </div>
-      ))}
-    </section>
-  );
-}
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
 export default function Home() {
-  const recent = recentlyAdded(6);
-  const panels = curricula.map((c) => ({
-    id: c.id,
-    name: c.shortName,
-    node: <CurriculumPanel id={c.id} name={c.name} />,
-  }));
+  const data = finderData();
+  const materials = listResources().filter((r) => r.status === "available").length;
+  const stats = [
+    { n: curricula.length, label: "curricula" },
+    { n: courses.length, label: "courses" },
+    { n: materials, label: "materials" },
+    { n: labs.length, label: "simulation labs" },
+  ];
 
   return (
     <main className="pt-14 bg-surface min-h-screen">
+      {/* Hero: what the site is */}
       <header className="border-b border-line bg-surface-alt">
-        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
-          <h1 className="text-3xl sm:text-4xl font-bold text-ink">{SITE_NAME}</h1>
-          <p className="mt-3 text-lg text-ink-muted max-w-[60ch]">
-            Lessons, practice and revision papers for your course. Pick your curriculum to start.
-          </p>
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <h1 className="max-w-[22ch] text-3xl sm:text-[42px] sm:leading-[1.15] font-bold text-ink">
+            Maths and science lessons, practice and revision papers
+          </h1>
+          <p className="mt-4 max-w-[60ch] text-lg text-ink-muted">{SITE_TAGLINE}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#find" className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-strong">
+              Find my course
+            </a>
+            <Link href="/labs" className="rounded-md border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink hover:border-accent hover:text-accent">
+              Open the Simulation Lab
+            </Link>
+          </div>
+          <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-ink-muted">
+            {stats.map((s) => (
+              <div key={s.label} className="flex items-baseline gap-1.5">
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="text-xl font-semibold text-ink tabular-nums">{s.n}</dd>
+                <span aria-hidden>{s.label}</span>
+              </div>
+            ))}
+          </dl>
         </div>
       </header>
 
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0">
-          <CurriculumPicker panels={panels} />
+      {/* Course finder */}
+      <section id="find" aria-labelledby="find-title" className="scroll-mt-16 border-b border-line">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-12">
+          <h2 id="find-title" className="text-2xl font-bold text-ink">
+            Find your course
+          </h2>
+          <p className="mt-2 text-ink-muted">Three choices and you are in your course.</p>
+          <div className="mt-8">
+            <CourseFinder data={data} />
+          </div>
+          <p className="mt-8 text-sm text-ink-muted">
+            Choosing between IB Maths AA and AI?{" "}
+            <Link href="/ib/aa-vs-ai" className="text-accent hover:underline">
+              Read the guide
+            </Link>
+            . Prefer a full list?{" "}
+            <Link href="/browse" className="text-accent hover:underline">
+              Browse all courses
+            </Link>
+            .
+          </p>
         </div>
+      </section>
 
-        <aside aria-labelledby="recent" className="min-w-0">
+      {/* How a course is organised */}
+      <section aria-labelledby="how-title" className="border-b border-line bg-surface-alt">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-12">
+          <h2 id="how-title" className="text-2xl font-bold text-ink">
+            How each course is organised
+          </h2>
+          <p className="mt-2 text-ink-muted">Every unit follows the same order, so you always know what comes next.</p>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="rounded-lg border border-line bg-surface p-5">
+                <p className="flex items-center gap-2.5 text-base font-semibold text-ink">
+                  <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-accent text-sm font-semibold text-accent">
+                    {i + 1}
+                  </span>
+                  {s.title}
+                </p>
+                <p className="mt-2 text-sm text-ink-muted">{s.text}</p>
+                {s.href && (
+                  <Link href={s.href} className="mt-3 inline-block text-sm font-medium text-accent hover:underline">
+                    See all {s.title.toLowerCase()}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Simulation Lab teaser */}
+      <section aria-labelledby="labs-title" className="border-b border-line">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="labs-title" className="text-2xl font-bold text-ink">
+              Simulation Lab
+            </h2>
+            <Link href="/labs" className="text-sm font-medium text-accent hover:underline">
+              See all labs
+            </Link>
+          </div>
+          <p className="mt-2 text-ink-muted">Move a slider and see the graph change. Each lab links back to its lesson.</p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {labs.slice(0, 3).map((l) => (
+              <li key={l.slug}>
+                <LabCard lab={l} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* About and recently added */}
+      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <section id="about" aria-labelledby="about-title" className="scroll-mt-16">
+          <h2 id="about-title" className="text-2xl font-bold text-ink">
+            About the teacher
+          </h2>
+          <div className="mt-6 flex gap-5">
+            <span
+              aria-hidden
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xl font-semibold text-white"
+            >
+              {initials(AUTHOR)}
+            </span>
+            <div>
+              <p className="text-lg font-semibold text-ink">{AUTHOR}</p>
+              <p className="text-sm text-ink-faint">{AUTHOR_ROLE}</p>
+              {AUTHOR_BIO.map((p) => (
+                <p key={p} className="mt-3 max-w-[62ch] text-ink-body">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="recent-title">
           <div className="flex items-baseline justify-between border-b border-line pb-2">
-            <h2 id="recent" className="text-lg font-semibold text-ink">
+            <h2 id="recent-title" className="text-lg font-semibold text-ink">
               Recently added
             </h2>
             <Link href="/practice" className="text-sm font-medium text-accent hover:underline">
@@ -77,11 +181,11 @@ export default function Home() {
             </Link>
           </div>
           <ul>
-            {recent.map((r) => (
+            {recentlyAdded(3).map((r) => (
               <ResourceRow key={r.id} r={r} showCourse />
             ))}
           </ul>
-        </aside>
+        </section>
       </div>
     </main>
   );

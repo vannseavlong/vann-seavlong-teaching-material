@@ -2,6 +2,7 @@
 
 - **ID:** T-0078
 - **Owner:** SNLRLONG
+- **Claimed by:** Claude, 2026-12-08
 - **Started / updated:** 2026-12-08 / 2026-12-08
 - **Due:** none
 - **Tier:** T2 · replaces the homepage, new shared CourseFinder component
