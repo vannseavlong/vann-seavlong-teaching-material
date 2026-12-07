@@ -1,4 +1,5 @@
-// Herrington International School (Phnom Penh, Cambridge pathway). Grade 9 follows IGCSE Mathematics.
+// Herrington International School (Phnom Penh, Cambridge pathway). Grade 9 follows Cambridge IGCSE Mathematics (0580),
+// textbook: Cambridge IGCSE Mathematics Core and Extended Coursebook, 3rd edition (Morrison & Hamshaw, CUP).
 // Add units to the course and resources below as materials are written.
 import type { ContentPack } from "@/lib/catalog/types";
 
@@ -10,7 +11,7 @@ const herrington: ContentPack = {
       id: HERRINGTON,
       name: "Herrington International School",
       shortName: "Herrington",
-      description: "Cambridge pathway: IGCSE Mathematics for Grade 9.",
+      description: "Cambridge IGCSE Mathematics (0580), Core and Extended, for Grade 9.",
       order: 3,
     },
   ],
@@ -21,10 +22,14 @@ const herrington: ContentPack = {
       curriculumId: HERRINGTON,
       subjectId: "mathematics",
       levelIds: ["herrington-grade-9"],
-      title: "Grade 9 IGCSE Mathematics",
+      title: "Grade 9 Cambridge IGCSE Mathematics",
       shortTitle: "G9 IGCSE Maths",
-      description: "Lessons and practice following the IGCSE Mathematics textbook used at Herrington International School.",
+      description: "Cambridge IGCSE Mathematics (0580) Core and Extended, following the Morrison & Hamshaw coursebook (3rd edition).",
       href: "/courses/herrington-g9-igcse-math",
+      tracks: [
+        { id: "core", label: "Core" },
+        { id: "extended", label: "Extended" },
+      ],
       units: [],
       status: "available",
     },

@@ -18,7 +18,8 @@ A new Grade 9 student is from Herrington International School (https://www.his.e
 - [x] `npm run build` and `npm run lint` pass
 
 ## Notes
-- The school site says "Cambridge Pathway" but does not name the IGCSE syllabus (0580 or 0980) or the exam board. Confirm with the student's textbook before writing units.
+- Textbook confirmed by the owner: Cambridge IGCSE Mathematics Core and Extended Coursebook, 3rd edition (Karen Morrison, Nick Hamshaw, CUP) → syllabus 0580. Course carries Core / Extended tracks (like IB SL / HL).
 - Skipped G3 new tests: data-only change; the catalog integrity check runs in the build.
 
 ## Feedback
+- 2026-12-08: owner sent the textbook cover. Course renamed to Grade 9 Cambridge IGCSE Mathematics, syllabus 0580 and coursebook named, Core/Extended tracks added.

@@ -17,7 +17,7 @@ How the site organises curricula, courses and materials, and how to add content.
 |---|---|---|
 | IB DP (Grade 11, Maths AA and AI) | `src/content/ib-dp/index.ts` | Adapts `src/lib/curriculum-data.ts` (units, SL/HL topics, Lesson/Practice status), `src/lib/ai-review-papers/` and `src/lib/review-data.ts`. Holds the lesson-topic and practice-set lists. |
 | AIA (Grade 6, Grade 9 Mathematics) | `src/content/aia/index.ts` | Courses are `coming-soon` until a unit or resource is added. |
-| Herrington International School (Grade 9 IGCSE Mathematics) | `src/content/herrington/index.ts` | Cambridge pathway. Course is empty until a unit or resource is added. |
+| Herrington International School (Grade 9 Cambridge IGCSE Mathematics 0580) | `src/content/herrington/index.ts` | Follows the Morrison & Hamshaw Core and Extended Coursebook (3rd ed.). Tracks: Core, Extended. Course is empty until a unit or resource is added. |
 | Others | `src/content/others/index.ts` | Material outside IB DP and AIA. Worksheet facts stay in `src/lib/worksheet-data.ts`. |
 | Subjects | `src/content/subjects.ts` | Shared by all curricula. |
 
