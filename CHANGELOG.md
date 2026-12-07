@@ -2,6 +2,13 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-08 [Web] Home hero backdrop, wider search, portfolio links
+- Owner: SNLRLONG · Task: Tasks/5-done/Web-home-hero-backdrop.md · Commits: dda5891, 513c105
+- Home hero: graph-paper grid, plotted sine and parabola, drifting maths symbols; cursor spotlight brightens the grid and the curves move with a slight parallax. Off on touch and under reduced motion.
+- Navbar search trigger widened (288px lg, 320px xl) with placeholder text and `/` hint.
+- Owner name links to the portfolio (`AUTHOR_URL`) in the footer, home About ("View my portfolio"), copyright page and author metadata.
+- Needs: none
+
 ## 2026-12-08 [Web] Herrington Grade 9: coursebook chapters, citation and copyright page
 - Owner: SNLRLONG · Task: Tasks/5-done/Web-herrington-units.md · Commit: 651eb72
 - Grade 9 Cambridge IGCSE Mathematics now lists the 24 chapters of the Morrison & Hamshaw Core and Extended Coursebook (3rd ed.) with own summaries and 0580 syllabus areas.
