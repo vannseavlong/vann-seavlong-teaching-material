@@ -46,6 +46,12 @@ Each content file exports a `ContentPack` (`curricula`, `levels`, `courses`, `re
 3. Import it and add it to `PACKS` in `src/lib/catalog/index.ts`.
 4. `npm run build`; it appears on Home, Browse, search and the footer.
 
+**Add a weekly Student Pack (Herrington G9)**
+1. Build the week's `data.py` as usual (PDF pipeline in the project files, `Grade-9/_build`).
+2. `pip install sympy`, then `python3 scripts/packs/export_pack.py <dir with data.py and mk.py> src/content/herrington/packs/<id>.json --id <id> --week-start YYYY-MM-DD --week "Week of ..." --title "..." --chapters 1 2`. Never edit the JSON by hand.
+3. Import the JSON in `RAW` in `src/lib/packs/index.ts`; add the student PDF to `public/packs/` and `PDF` (never the answer key); add the go-live date to `PACK_ADDED` in `src/content/herrington/index.ts`.
+4. `npm run build` (fails if the pack data is inconsistent). Pages: `/igcse/packs/<id>` (cover), `/lesson-N`, `/quiz`, `/all`; A4 mode and Print (A4) give the PDF layout.
+
 **Move a resource to another course or curriculum**
 Change its `courseId` (and `unitId`). The URL does not change.
 

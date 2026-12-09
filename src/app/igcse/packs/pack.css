@@ -1,0 +1,226 @@
+/* Weekly Student Pack (src/components/packs/PackViews.tsx).
+   Web mode: responsive page, lesson accent on small markers, no writing space.
+   A4 mode (html[data-mode="a4"]) and print: the PDF layout from Grade-9/_build/render.py
+   (mm units, fixed columns, writing boxes, page break before each lesson). */
+
+.pk-wrap { background: var(--color-surface-alt, #f8fafc); min-height: 100vh; }
+.pk-sheet { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.pk { --a: #2563eb; --al: #eff4ff; --am: #c7d7fe; font-size: 0.95rem; line-height: 1.55; color: #1e293b; }
+.pk b { font-weight: 650; }
+.pk h1, .pk h2 { color: #0f2a4a; margin: 0; }
+
+/* shared bits */
+.pk-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 0.1rem 0.5rem; border-radius: 999px; vertical-align: middle; }
+.pk-core { background: #e2e8f0; color: #334155; }
+.pk-ext { background: #0f2a4a; color: #fff; }
+.pk-ref { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--a); background: var(--al); border-radius: 6px; padding: 0.05rem 0.4rem; vertical-align: middle; }
+.pk-keep { break-inside: avoid; }
+.pk-head, .pk-sect { break-after: avoid; }
+.pk-a4-only, .pk-al, .pk-wbox, .pk-wl { display: none; }
+
+/* cover */
+.pk-cover { display: flex; flex-direction: column; gap: 1.5rem; }
+.pk-cover-top { background: #0f2a4a; color: #fff; border-radius: 16px; padding: 2rem 1.75rem 1.6rem; }
+.pk-kicker { font-size: 0.75rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; font-weight: 600; }
+.pk-cover-top h1 { color: #fff; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.12; margin: 0.8rem 0 0.6rem; font-weight: 750; }
+.pk-sub { font-size: 1rem; opacity: .9; }
+.pk-book { margin-top: 1rem; font-size: 0.8rem; opacity: .75; }
+.pk-cover h2 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+.pk-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.8rem; }
+.pk-step { border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.9rem; background: #fff; }
+.pk-step .pk-n { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #0f2a4a; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; margin-bottom: 0.4rem; }
+.pk-contents { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; }
+.pk-crow { display: grid; grid-template-columns: 2rem 6.5rem 1fr auto; align-items: center; padding: 0.7rem 1rem; border-top: 1px solid #eef2f7; gap: 0.6rem; color: inherit; text-decoration: none; }
+a.pk-crow:hover { background: #f8fafc; }
+.pk-crow:first-child { border-top: 0; }
+.pk-dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; }
+.pk-day { font-weight: 600; color: #475569; }
+.pk-crow .pk-tt { font-weight: 600; color: #0f2a4a; }
+.pk-secs { color: #64748b; font-size: 0.8rem; text-align: right; }
+.pk-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.85rem; color: #475569; }
+@media (max-width: 640px) {
+  .pk-crow { grid-template-columns: 2rem 1fr; }
+  .pk-crow .pk-tt { grid-column: 2; }
+  .pk-secs { grid-column: 2; text-align: left; }
+}
+
+/* lesson */
+.pk-lesson + .pk-lesson, .pk-cover + .pk-lesson { margin-top: 3rem; }
+.pk-banner { background: #0f2a4a; color: #fff; border-radius: 14px; padding: 1.2rem 1.4rem; display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; align-items: center; }
+.pk-num { width: 3.4rem; height: 3.4rem; border-radius: 12px; background: var(--a); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.pk-num small { font-size: 0.55rem; letter-spacing: .12em; text-transform: uppercase; opacity: .9; font-weight: 600; }
+.pk-num span { font-size: 1.4rem; font-weight: 750; }
+.pk-banner h1 { color: #fff; font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.2; font-weight: 720; }
+.pk-meta { font-size: 0.85rem; opacity: .9; margin-top: 0.3rem; }
+.pk-objective { margin-top: 1rem; border-radius: 12px; background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid var(--a); padding: 0.8rem 1.1rem; }
+.pk-objective b { color: #0f2a4a; }
+.pk-sect { margin-top: 2rem; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.6rem; break-after: avoid; scroll-margin-top: 6rem; }
+.pk-sect h2 { font-size: 1.25rem; font-weight: 720; }
+.pk-bar { width: 4px; height: 1.3rem; border-radius: 3px; background: var(--a); }
+.pk-ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.7rem; }
+.pk-idea { border: 1px solid #e2e8f0; border-radius: 11px; padding: 0.75rem 0.85rem; background: #fff; break-inside: avoid; }
+.pk-term { font-weight: 700; color: #0f2a4a; }
+.pk-mean { font-size: 0.88rem; color: #334155; margin: 0.15rem 0 0.4rem; }
+.pk-ex { background: #f8fafc; border-radius: 7px; padding: 0.35rem 0.5rem; font-size: 0.9rem; overflow-x: auto; }
+.pk-tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
+.pk-tip { border-radius: 11px; background: #fffbeb; border: 1px solid #fde68a; padding: 0.75rem 0.85rem; font-size: 0.88rem; break-inside: avoid; }
+.pk-tip .pk-tt { font-weight: 700; color: #92400e; font-size: 0.75rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 0.2rem; }
+.pk-example { border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 0.8rem; break-inside: avoid; overflow: hidden; background: #fff; }
+.pk-example .pk-hd { background: #f8fafc; padding: 0.55rem 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; border-bottom: 1px solid #eef2f7; }
+.pk-no { font-weight: 750; color: var(--a); }
+.pk-hd .pk-ti { font-weight: 650; color: #0f2a4a; }
+.pk-bd { padding: 0.7rem 1rem 0.8rem; overflow-x: auto; }
+.pk-bd ol { margin: 0.45rem 0 0.55rem; padding-left: 1.5rem; list-style: decimal; }
+.pk-bd li { margin: 0.15rem 0; }
+.pk-final { display: inline-block; background: #0f2a4a; color: #fff; border-radius: 8px; padding: 0.3rem 0.75rem; font-weight: 600; }
+
+/* practice */
+.pk-set { margin-bottom: 1.6rem; scroll-margin-top: 6rem; }
+.pk-set-hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin: 1.2rem 0 0.3rem; }
+.pk-code { font-weight: 800; color: #fff; background: var(--a); border-radius: 7px; padding: 0.1rem 0.55rem; font-size: 0.85rem; }
+.pk-set-hd .pk-ti { font-weight: 700; font-size: 1.05rem; color: #0f2a4a; }
+.pk-intro { font-size: 0.88rem; color: #475569; margin-bottom: 0.5rem; }
+.pk-grid { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.pk-qbox { border: 1px solid #dbe3ee; border-radius: 10px; padding: 0.6rem 0.75rem; display: flex; flex-direction: column; background: #fff; break-inside: avoid; overflow-x: auto; }
+.pk-qn { font-weight: 750; color: var(--a); margin-right: 0.4rem; }
+.pk-qbox .pk-sp { flex: 1; }
+.pk-vlabel { font-weight: 700; color: var(--a); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .04em; margin-right: 0.3rem; }
+.pk-answers { margin-top: 0.6rem; }
+.pk-answers-body { margin-top: 0.4rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+.pk-answers-body ol { list-style: decimal; padding-left: 1.4rem; display: grid; gap: 0.2rem; }
+.pk-chal { border: 1.5px solid var(--am); border-radius: 13px; padding: 0.9rem 1rem; margin-bottom: 1rem; background: #fff; }
+.pk-chal .pk-hd { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 0.25rem; }
+.pk-chal .pk-hd .pk-ti { font-weight: 720; color: #0f2a4a; font-size: 1.05rem; }
+.pk-stem { font-size: 0.9rem; margin-bottom: 0.6rem; }
+
+/* repeat practice */
+.pk-time { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 0.88rem; margin: 0.2rem 0 0.7rem; color: #334155; }
+.pk-rpr { display: grid; grid-template-columns: 2rem 1fr; gap: 0.3rem 0.8rem; border: 1px solid #dbe3ee; border-radius: 10px; padding: 0.6rem 0.8rem; margin-bottom: 0.5rem; background: #fff; break-inside: avoid; }
+.pk-rpr > div:nth-child(n + 3) { grid-column: 2; }
+.pk-rph { display: none; }
+.pk-rpr .pk-no { color: var(--a); font-weight: 700; }
+.pk-rpr .pk-sk { font-weight: 600; color: #0f2a4a; }
+.pk-round { display: inline-block; min-width: 5rem; font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+@media (min-width: 768px) {
+  .pk-rpr { grid-template-columns: 2rem 11rem repeat(3, 1fr); }
+  .pk-rpr > div:nth-child(n + 3) { grid-column: auto; }
+  .pk-round { display: none; }
+  .pk-rph { display: grid; background: #0f2a4a; color: #fff; font-weight: 650; font-size: 0.85rem; }
+}
+
+/* homework */
+.pk-hwq { display: grid; grid-template-columns: 1.8rem 1fr; margin-bottom: 0.6rem; break-inside: avoid; }
+.pk-hwq .pk-n { font-weight: 750; color: var(--a); }
+
+/* quiz */
+.pk-lines { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+.pk-line { border-bottom: 1.4px solid #94a3b8; padding-bottom: 0.3rem; font-weight: 600; color: #0f2a4a; height: 2.6rem; display: flex; align-items: flex-end; }
+.pk-quiz .pk-lines { margin: 1rem 0; }
+.pk-qq { border: 1px solid #dbe3ee; border-radius: 10px; padding: 0.65rem 0.85rem; margin-top: 0.6rem; break-inside: avoid; display: flex; flex-direction: column; background: #fff; }
+.pk-top { display: flex; gap: 0.5rem; align-items: baseline; }
+.pk-qtext { flex: 1; }
+.pk-marks { font-size: 0.78rem; font-weight: 700; color: #0f2a4a; background: #f1f5f9; border-radius: 6px; padding: 0.05rem 0.45rem; white-space: nowrap; }
+
+/* ===================== A4 mode: the PDF layout ===================== */
+html[data-mode="a4"] .pk-wrap { background: #e5e7eb; }
+html[data-mode="a4"] .pk-sheet { width: 210mm; max-width: 100%; margin: 1.5rem auto; padding: 13mm; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+html[data-mode="a4"] .pk { font-size: 10.2pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html[data-mode="a4"] .pk .katex { font-size: 1.08em; }
+html[data-mode="a4"] .pk-a4-only { display: grid; }
+html[data-mode="a4"] .pk-al { display: flex; border-bottom: 1.2px solid #b6c2d2; height: 6mm; font-size: 8pt; color: #94a3b8; align-items: flex-end; padding-bottom: .5mm; }
+html[data-mode="a4"] .pk-wbox { display: block; margin-top: 1.6mm; height: 15mm; border: 1px dashed #c3cedc; border-radius: 7px; }
+html[data-mode="a4"] .pk-wl { display: block; border-bottom: 1.2px solid #b6c2d2; height: 9mm; }
+
+html[data-mode="a4"] .pk-cover { gap: 7mm; }
+html[data-mode="a4"] .pk-cover-top { padding: 14mm 12mm 11mm; }
+html[data-mode="a4"] .pk-kicker { font-size: 9.5pt; }
+html[data-mode="a4"] .pk-cover-top h1 { font-size: 27pt; margin: 4mm 0 3mm; letter-spacing: -.01em; }
+html[data-mode="a4"] .pk-sub { font-size: 12pt; }
+html[data-mode="a4"] .pk-book { margin-top: 6mm; font-size: 9.5pt; }
+html[data-mode="a4"] .pk-cover h2 { font-size: 12.5pt; margin-bottom: 2.5mm; }
+html[data-mode="a4"] .pk-lines { padding: 0 2mm; gap: 8mm; }
+html[data-mode="a4"] .pk-line { height: 11mm; padding-bottom: 1.5mm; }
+html[data-mode="a4"] .pk-steps { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+html[data-mode="a4"] .pk-step { padding: 4mm; background: #f8fafc; }
+html[data-mode="a4"] .pk-step .pk-n { width: 7mm; height: 7mm; font-size: 9.5pt; margin-bottom: 2mm; }
+html[data-mode="a4"] .pk-crow { grid-template-columns: 9mm 24mm 1fr 34mm; padding: 2.6mm 4mm; gap: 2mm; }
+html[data-mode="a4"] .pk-crow .pk-tt { grid-column: auto; }
+html[data-mode="a4"] .pk-secs { grid-column: auto; text-align: right; font-size: 9pt; }
+html[data-mode="a4"] .pk-dot { width: 6mm; height: 6mm; font-size: 9pt; }
+html[data-mode="a4"] .pk-legend { display: block; font-size: 9.5pt; }
+html[data-mode="a4"] .pk-legend > span { display: inline-block; margin-right: 7mm; }
+html[data-mode="a4"] .pk-tag { font-size: 7.6pt; padding: .5mm 2mm; }
+html[data-mode="a4"] .pk-ref { font-size: 8.4pt; padding: .3mm 1.6mm; }
+
+html[data-mode="a4"] .pk-lesson + .pk-lesson, html[data-mode="a4"] .pk-cover + .pk-lesson { margin-top: 10mm; }
+html[data-mode="a4"] .pk-banner { background: var(--a); padding: 6mm 7mm 5.5mm; grid-template-columns: 16mm 1fr; gap: 4mm; }
+html[data-mode="a4"] .pk-num { width: 15mm; height: 15mm; background: rgba(255,255,255,.18); }
+html[data-mode="a4"] .pk-num small { font-size: 6.8pt; }
+html[data-mode="a4"] .pk-num span { font-size: 19pt; }
+html[data-mode="a4"] .pk-banner h1 { font-size: 17pt; }
+html[data-mode="a4"] .pk-meta { font-size: 9.3pt; margin-top: 1.2mm; }
+html[data-mode="a4"] .pk-objective { margin-top: 4mm; background: var(--al); border: 0; border-left: 5px solid var(--a); padding: 3.4mm 5mm; }
+html[data-mode="a4"] .pk-objective b { color: var(--a); }
+html[data-mode="a4"] .pk-sect { margin-top: 6mm; margin-bottom: 2.5mm; gap: 2.5mm; }
+html[data-mode="a4"] .pk-sect h2 { font-size: 13pt; }
+html[data-mode="a4"] .pk-bar { height: 5.5mm; }
+html[data-mode="a4"] .pk-ideas, html[data-mode="a4"] .pk-tips { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+html[data-mode="a4"] .pk-tips { margin-top: 3.5mm; }
+html[data-mode="a4"] .pk-idea { border-color: var(--am); padding: 3mm 3.4mm; }
+html[data-mode="a4"] .pk-term { color: var(--a); font-size: 9.6pt; }
+html[data-mode="a4"] .pk-mean { font-size: 9pt; margin: .6mm 0 1.4mm; }
+html[data-mode="a4"] .pk-ex { background: var(--al); padding: 1.4mm 2mm; font-size: 9pt; }
+html[data-mode="a4"] .pk-tip { padding: 3mm 3.4mm; font-size: 9pt; }
+html[data-mode="a4"] .pk-tip .pk-tt { font-size: 8.4pt; margin-bottom: .8mm; }
+html[data-mode="a4"] .pk-example { margin-bottom: 3.2mm; }
+html[data-mode="a4"] .pk-example .pk-hd { background: var(--al); padding: 2.4mm 4mm; gap: 2.5mm; border: 0; }
+html[data-mode="a4"] .pk-bd { padding: 2.8mm 4mm 3.2mm; }
+html[data-mode="a4"] .pk-bd ol { margin: 1.8mm 0 2.2mm; padding-left: 6mm; }
+html[data-mode="a4"] .pk-final { background: var(--a); padding: 1.2mm 3mm; }
+html[data-mode="a4"] .pk-final .katex { color: #fff; }
+
+html[data-mode="a4"] .pk-set { margin-bottom: 0; }
+html[data-mode="a4"] .pk-set-hd { margin: 5mm 0 1mm; gap: 2.5mm; }
+html[data-mode="a4"] .pk-code { font-size: 9.5pt; padding: .4mm 2.2mm; }
+html[data-mode="a4"] .pk-set-hd .pk-ti { font-size: 11.2pt; }
+html[data-mode="a4"] .pk-intro { font-size: 9.4pt; margin-bottom: 2mm; }
+html[data-mode="a4"] .pk-grid { gap: 2.6mm; margin-bottom: 2.6mm; }
+html[data-mode="a4"] .pk-c1 { grid-template-columns: 1fr; }
+html[data-mode="a4"] .pk-c2 { grid-template-columns: repeat(2, 1fr); }
+html[data-mode="a4"] .pk-c3 { grid-template-columns: repeat(3, 1fr); }
+html[data-mode="a4"] .pk-c4 { grid-template-columns: repeat(4, 1fr); }
+html[data-mode="a4"] .pk-qbox { min-height: var(--wh, 19mm); padding: 2.4mm 3mm 2.2mm; overflow: visible; }
+html[data-mode="a4"] .pk-qbox .pk-qt { font-size: 9.6pt; }
+html[data-mode="a4"] .pk-chal { padding: 3.5mm 4mm 1mm; margin-bottom: 4mm; background: linear-gradient(var(--al), #fff 28mm); }
+html[data-mode="a4"] .pk-chal .pk-hd .pk-ti { font-size: 11pt; }
+html[data-mode="a4"] .pk-stem { font-size: 9.5pt; margin-bottom: 2.5mm; }
+html[data-mode="a4"] .pk-vlabel { font-size: 8.4pt; }
+
+html[data-mode="a4"] .pk-time { gap: 8mm; font-size: 9.3pt; margin: 1mm 0 3mm; }
+html[data-mode="a4"] .pk-time b { color: var(--a); }
+html[data-mode="a4"] .pk-rpr { grid-template-columns: 8mm 30mm 1fr 1fr 1fr; gap: 0; padding: 0; margin: 0; border-radius: 0; border-top: 0; font-size: 9.5pt; }
+html[data-mode="a4"] .pk-rpr > div { padding: 2mm 2.6mm; grid-column: auto; }
+html[data-mode="a4"] .pk-rpr > div + div { border-left: 1px solid #e5eaf1; }
+html[data-mode="a4"] .pk-rph { display: grid; background: var(--a); color: #fff; border: 0; border-radius: 10px 10px 0 0; }
+html[data-mode="a4"] .pk-rph > div + div { border-left-color: rgba(255,255,255,.25); }
+html[data-mode="a4"] .pk-rpr .pk-no, html[data-mode="a4"] .pk-rpr .pk-sk { background: var(--al); }
+html[data-mode="a4"] .pk-round { display: none; }
+html[data-mode="a4"] .pk-hwq { grid-template-columns: 7mm 1fr; margin-bottom: 2.4mm; }
+html[data-mode="a4"] .pk-quiz .pk-lines { margin: 4mm 0; }
+html[data-mode="a4"] .pk-qq { min-height: var(--wh, 20mm); padding: 2.6mm 3.4mm; margin-top: 2.6mm; }
+html[data-mode="a4"] .pk-qq .pk-sp { flex: 1; }
+html[data-mode="a4"] .pk-marks { font-size: 8.6pt; }
+
+/* ===================== Print: only the sheet, page per lesson, footer ===================== */
+@media print {
+  body:has(.pk-sheet) *:not(:has(.pk-sheet), .pk-sheet, .pk-sheet *) { display: none !important; }
+  body:has(.pk-sheet), body:has(.pk-sheet) :has(.pk-sheet) {
+    background: #fff !important; padding: 0 !important; margin: 0 !important; width: auto !important;
+    max-width: none !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important;
+  }
+  .pk-sheet, html[data-mode="a4"] .pk-sheet { page: pack; width: auto; max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  .pk-page { break-before: page; }
+  /* A margin after a forced break pushes later blocks to the next page in Chrome. */
+  .pk .pk-lesson + .pk-lesson, .pk .pk-cover + .pk-lesson { margin-top: 0; }
+  .pk-sheet .pk > :first-child { break-before: auto; }
+}
