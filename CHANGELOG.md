@@ -2,6 +2,13 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-09 [Web] Herrington Grade 9: weekly Student Pack pages (web + A4)
+- Owner: SNLRLONG · Task: Tasks/5-done/Web-herrington-g9-pack.md · Commit: 8519d85 (PR #20)
+- Week of 7 to 11 Dec 2026 Student Pack at `/igcse/packs/g9-2026-12-07`: cover, 5 lesson pages, Friday quiz and whole-pack view, built from `data.py` via `scripts/packs/export_pack.py`.
+- Web mode is responsive with "Show answers" per practice set; A4 mode and Print (A4) give the PDF layout with writing boxes, a page per lesson and a "Page x of y" footer.
+- Pack listed on the Herrington course page, `/practice` and search; student PDF download (answer key not published).
+- Needs: none
+
 ## 2026-12-08 [Web] Herrington Grade 9 IGCSE: Chapter 1 lesson
 - Owner: SNLRLONG · Task: Tasks/5-done/Web-herrington-ch1-lesson.md · Commit: e76e3fc
 - New lesson `/igcse/chapter-1/lesson` (Review of number concepts): types of number; factors, multiples, HCF and LCM; squares, cubes and roots; order of operations; directed numbers. Original examples and practice with hidden solutions.
