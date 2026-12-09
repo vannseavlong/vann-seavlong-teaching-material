@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Pack } from "@/lib/packs/types";
-import { lessonPart, packHref, PART_ALL, PART_QUIZ } from "@/lib/packs";
+import { hasGames, lessonPart, packHref, PART_ALL, PART_GAMES, PART_QUIZ } from "@/lib/packs";
 import { IGCSE_COURSE_HREF } from "@/content/herrington";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +9,7 @@ const LESSON_SECTIONS: [string, string][] = [
   ["ideas", "Key ideas"],
   ["examples", "Examples"],
   ["practice", "Practice"],
+  ["games", "Games"],
   ["challenge", "Challenge"],
   ["repeat", "Repeat"],
   ["homework", "Homework"],
@@ -20,10 +21,13 @@ export default function PackHeader({ pack, current, children }: { pack: Pack; cu
   const parts: [string | null, string][] = [
     [null, "Contents"],
     ...pack.lessons.map((l): [string, string] => [lessonPart(l.n), `${l.day.slice(0, 3)} · Lesson ${l.n}`]),
+    ...(hasGames(pack) ? [[PART_GAMES, "Games"] as [string, string]] : []),
     [PART_QUIZ, "Quiz"],
     [PART_ALL, "Whole pack"],
   ];
   const isLesson = current?.startsWith("lesson-");
+  const lesson = pack.lessons.find((l) => lessonPart(l.n) === current);
+  const sections = LESSON_SECTIONS.filter(([id]) => id !== "games" || (lesson?.games?.length ?? 0) > 0);
   return (
     <div className="print:hidden border-b border-line bg-white px-6 pt-24 pb-4">
       <div className="mx-auto flex max-w-[1000px] flex-col gap-3">
@@ -38,7 +42,9 @@ export default function PackHeader({ pack, current, children }: { pack: Pack; cu
           › <span className="text-ink">{pack.week}</span>
         </nav>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-xl font-bold text-ink">Student Pack: {pack.title}</h1>
+          <h1 className="text-xl font-bold text-ink">
+            {pack.tier === "foundation" ? "Foundation Pack" : "Student Pack"}: {pack.title}
+          </h1>
           {children}
         </div>
         <nav aria-label="Pack parts" className="flex flex-wrap gap-2 text-sm">
@@ -58,7 +64,7 @@ export default function PackHeader({ pack, current, children }: { pack: Pack; cu
         </nav>
         {isLesson && (
           <nav aria-label="Sections in this lesson" className="a4-hide flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            {LESSON_SECTIONS.map(([id, label]) => (
+            {sections.map(([id, label]) => (
               <a key={id} href={`#${id}`} className="text-aa-primary hover:underline">
                 {label}
               </a>

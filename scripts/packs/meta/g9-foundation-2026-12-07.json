@@ -1,0 +1,17 @@
+{
+ "tier": "foundation",
+ "cover": {
+  "kicker": "Cambridge IGCSE Mathematics 0580 · Foundation Pack",
+  "lines": ["Grade 9 Foundation booster", "Number basics"],
+  "sub": "Week of 7 to 11 December 2026 · Arithmetic, BIDMAS, number facts, fractions, decimals and percentages",
+  "howTo": [
+   {"title": "Read and follow.", "text": "Read the key ideas and tips, then copy each worked example step by step. No calculator all week."},
+   {"title": "Practise and play.", "text": "Work through each set from easy to harder, then try the games. Show your working and write the answer on the line."},
+   {"title": "Repeat and review.", "text": "Do Repeat practice Round A in class, B next lesson, C at home. Try to be faster and more accurate each time."}
+  ],
+  "quizRow": {"title": "Weekly quiz on the whole week", "secs": "All lessons"}
+ },
+ "quizTitle": "Weekly quiz: number basics",
+ "quizScope": "All five lessons",
+ "quizNote": "All questions are Core. No calculator."
+}

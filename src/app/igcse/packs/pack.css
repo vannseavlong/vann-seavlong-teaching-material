@@ -1,6 +1,7 @@
 /* Weekly Student Pack (src/components/packs/PackViews.tsx).
    Web mode: responsive page, lesson accent on small markers, no writing space.
    A4 mode (html[data-mode="a4"]) and print: the PDF layout from Grade-9/_build/render.py
+   (Foundation pack: Grade-9/Foundation-Week-2026-12-07/_build/frender.py)
    (mm units, fixed columns, writing boxes, page break before each lesson). */
 
 .pk-wrap { background: var(--color-surface-alt, #f8fafc); min-height: 100vh; }
@@ -121,6 +122,93 @@ a.pk-crow:hover { background: #f8fafc; }
 .pk-qtext { flex: 1; }
 .pk-marks { font-size: 0.78rem; font-weight: 700; color: #0f2a4a; background: #f1f5f9; border-radius: 6px; padding: 0.05rem 0.45rem; white-space: nowrap; }
 
+/* foundation: figures beside worked examples (HTML/SVG from the pack build) */
+.pk-exg { display: grid; gap: 1rem; }
+@media (min-width: 768px) { .pk-exg:not(.pk-wide) { grid-template-columns: 1fr auto; align-items: center; } }
+.pk-exfig { display: flex; flex-direction: column; gap: 0.6rem; align-items: center; min-width: 0; }
+.pk-wide .pk-exfig { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.pk-fg { background: #fbfcfe; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.6rem 0.8rem; max-width: 100%; overflow-x: auto; }
+.pk-fg svg, .pk-qlay svg, .pk-rlay svg { max-width: 100%; height: auto; display: block; }
+.pk-fg .fnote { font-size: 0.8rem; color: #475569; margin-top: 0.35rem; max-width: 22rem; }
+.pk-fg table { border-collapse: collapse; }
+.pk-fg table.pv th { font-size: 0.65rem; color: #475569; background: var(--al); padding: 0.25rem 0.35rem; border: 1px solid #cbd5e1; font-weight: 650; max-width: 4rem; }
+.pk-fg table.pv td { border: 1px solid #cbd5e1; text-align: center; font-size: 1.2rem; font-weight: 600; height: 2rem; min-width: 2.2rem; }
+.pk-fg table.pv td.hi, .pk-fg table.ml td.hi { background: #fde68a; color: #92400e; font-weight: 700; }
+.pk-fg table.sg { font-size: 0.88rem; }
+.pk-fg table.sg th { background: var(--al); color: #0f2a4a; padding: 0.25rem 0.6rem; border: 1px solid #cbd5e1; }
+.pk-fg table.sg td { border: 1px solid #cbd5e1; padding: 0.25rem 0.6rem; text-align: center; }
+.pk-fg table.sg td.p { color: #16a34a; font-weight: 700; }
+.pk-fg table.sg td.n { color: #dc2626; font-weight: 700; }
+.pk-fg td.nt { color: #64748b; font-size: 0.8rem; text-align: left; }
+.pk-fg table.stk { font-size: 1rem; }
+.pk-fg table.stk td { padding: 0.25rem 0.4rem; vertical-align: middle; }
+.pk-fg table.stk td.eq { color: #64748b; }
+.pk-fg table.ml { font-size: 0.85rem; }
+.pk-fg table.ml th { background: var(--al); padding: 0.2rem 0.4rem; border: 1px solid #cbd5e1; }
+.pk-fg table.ml td { border: 1px solid #cbd5e1; padding: 0.2rem 0.4rem; text-align: center; min-width: 1.6rem; }
+.pk-fg .cut { font-size: 2rem; font-weight: 650; letter-spacing: .06em; text-align: center; }
+.pk-fg .cut .bar { color: #dc2626; margin: 0 0.25rem; }
+.pk-fg .cut .dc { color: #94a3b8; }
+.pk-print { display: none; }
+.pk-qlay { display: flex; justify-content: center; margin: 0.4rem 0 0.1rem; }
+.pk-rlay { margin-top: 0.3rem; display: flex; justify-content: center; }
+
+/* typed answer check (web only) */
+.pk-check { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.5rem; }
+.pk-check input { width: 9rem; max-width: 100%; border: 1px solid #cbd5e1; border-radius: 7px; padding: 0.2rem 0.5rem; font-size: 0.9rem; background: #fff; }
+.pk-check input:focus, .pk-play input:focus { outline: 2px solid var(--a); outline-offset: 0; border-color: transparent; }
+.pk-check button, .pk-btn { border: 1px solid #cbd5e1; border-radius: 7px; padding: 0.2rem 0.7rem; font-size: 0.82rem; font-weight: 600; color: #0f2a4a; background: #f8fafc; cursor: pointer; }
+.pk-check button:hover, .pk-btn:hover { background: #eef2f7; }
+.pk-check button:disabled { opacity: .5; cursor: default; }
+.pk-verdict { font-size: 0.82rem; font-weight: 600; }
+.pk-check input.pk-ok { border-color: #16a34a; background: #f0fdf4; }
+.pk-check input.pk-no-ok { border-color: #dc2626; background: #fef2f2; }
+.pk-check:has(.pk-ok) .pk-verdict { color: #15803d; }
+.pk-check:has(.pk-no-ok) .pk-verdict { color: #b91c1c; }
+.pk-rpr .pk-check input { width: 7rem; }
+
+/* games */
+.pk-gm { background: #16a34a; color: #fff; }
+.pk-game { border: 1.5px dashed var(--a); border-radius: 13px; padding: 0.9rem 1rem 0.8rem; margin-bottom: 1rem; background: #fff; scroll-margin-top: 6rem; }
+.pk-game .pk-hd { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 0.25rem; }
+.pk-game .pk-hd .pk-ti { font-weight: 720; color: #0f2a4a; font-size: 1.05rem; }
+.pk-game .pk-stem { color: #334155; }
+.pk-cgrid { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.pk-cq { border: 1px solid #dbe3ee; border-radius: 9px; padding: 0.45rem 0.6rem; display: flex; align-items: center; gap: 0.45rem; min-height: 3rem; background: #fff; }
+.pk-cqt { flex: 1; }
+.pk-eq { color: #64748b; }
+.pk-cq input { width: 4.5rem; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.2rem 0.4rem; font-size: 0.95rem; text-align: center; }
+.pk-letter, .pk-lbox, .pk-mbox { width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--a); border-radius: 6px; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #0f2a4a; font-size: 1.05rem; background: #fff; }
+.pk-cq.pk-ok, .pk-play td.pk-ok, .pk-tot.pk-ok, .pk-mbox.pk-ok { background: #f0fdf4; border-color: #16a34a; }
+.pk-cq.pk-no-ok, .pk-play td.pk-no-ok, .pk-tot.pk-no-ok, .pk-mbox.pk-no-ok { background: #fef2f2; border-color: #dc2626; }
+.pk-keyrow { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.7rem 0; font-size: 0.88rem; align-items: center; }
+.pk-keyrow span { border-radius: 6px; background: var(--al); padding: 0.1rem 0.5rem; }
+.pk-msg-label { font-weight: 650; font-size: 0.9rem; }
+.pk-msg { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: flex-end; margin: 0.4rem 0 0.6rem; }
+.pk-mcell { display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; color: #64748b; gap: 0.1rem; }
+.pk-mgap { width: 1.4rem; }
+.pk-mword { display: flex; gap: inherit; }
+.pk-gctl { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.pk-btn-main { background: #0f2a4a; color: #fff; border-color: #0f2a4a; }
+.pk-btn-main:hover { background: #1e3a5f; }
+.pk-gstatus { font-size: 0.85rem; color: #475569; }
+.pk-win { color: #15803d; font-weight: 700; }
+.pk-scroll { overflow-x: auto; }
+.pk-gg { border-collapse: collapse; margin: 0.3rem 0 0.5rem; }
+.pk-gg td, .pk-gg th { border: 1.2px solid #b6c2d2; width: 3.2rem; height: 2.5rem; text-align: center; }
+.pk-gg th { background: var(--al); color: var(--a); font-weight: 750; }
+.pk-gg th.pk-x { background: var(--a); color: #fff; }
+.pk-play td input { width: 100%; height: 100%; border: 0; background: transparent; text-align: center; font-size: 1rem; padding: 0.2rem; }
+.pk-timer { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.pk-mags { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.pk-mag table { border-collapse: collapse; }
+.pk-mag td { border: 1.5px solid var(--a); width: 3rem; height: 3rem; text-align: center; font-size: 1.15rem; font-weight: 600; }
+.pk-mag .pk-tot { font-size: 0.88rem; margin-top: 0.4rem; color: #334155; display: flex; gap: 0.4rem; align-items: center; border: 1px solid transparent; border-radius: 6px; padding: 0.1rem 0.2rem; }
+.pk-tot input { width: 4rem; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.15rem 0.3rem; text-align: center; }
+.pk-fdp { border-collapse: collapse; width: 100%; min-width: 20rem; }
+.pk-fdp th { background: var(--a); color: #fff; padding: 0.4rem; font-weight: 650; }
+.pk-fdp td { border: 1.2px solid #b6c2d2; height: 2.6rem; text-align: center; width: 33%; }
+
 /* ===================== A4 mode: the PDF layout ===================== */
 html[data-mode="a4"] .pk-wrap { background: #e5e7eb; }
 html[data-mode="a4"] .pk-sheet { width: 210mm; max-width: 100%; margin: 1.5rem auto; padding: 13mm; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
@@ -210,6 +298,49 @@ html[data-mode="a4"] .pk-quiz .pk-lines { margin: 4mm 0; }
 html[data-mode="a4"] .pk-qq { min-height: var(--wh, 20mm); padding: 2.6mm 3.4mm; margin-top: 2.6mm; }
 html[data-mode="a4"] .pk-qq .pk-sp { flex: 1; }
 html[data-mode="a4"] .pk-marks { font-size: 8.6pt; }
+
+html[data-mode="a4"] .pk-print { display: block; }
+html[data-mode="a4"] .pk-cover-tight { gap: 5.5mm; }
+html[data-mode="a4"] .pk-cover-tight .pk-cover-top { padding: 11mm 12mm 9mm; }
+html[data-mode="a4"] .pk-cover-tight .pk-crow { padding: 2.2mm 4mm; }
+html[data-mode="a4"] .pk-qlay { display: flex; margin: 1.5mm 0 .5mm; }
+html[data-mode="a4"] .pk-rlay { display: flex; margin-top: 1.2mm; }
+html[data-mode="a4"] .pk-haslay { min-height: 0; }
+html[data-mode="a4"] .pk-exg:not(.pk-wide) { grid-template-columns: 1fr auto; gap: 5mm; align-items: center; }
+html[data-mode="a4"] .pk-exfig { gap: 2.5mm; }
+html[data-mode="a4"] .pk-fg { padding: 2.5mm 3.5mm; max-width: 98mm; overflow: visible; }
+html[data-mode="a4"] .pk-wide .pk-fg { max-width: none; }
+html[data-mode="a4"] .pk-fg .fnote { font-size: 8.4pt; margin-top: 1.4mm; max-width: 88mm; }
+html[data-mode="a4"] .pk-fg table.pv th { font-size: 7pt; padding: 1mm 1.4mm; max-width: 16mm; }
+html[data-mode="a4"] .pk-fg table.pv td { font-size: 13pt; height: 8mm; min-width: 9mm; }
+html[data-mode="a4"] .pk-fg table.sg { font-size: 9.3pt; }
+html[data-mode="a4"] .pk-fg table.sg th, html[data-mode="a4"] .pk-fg table.sg td { padding: 1mm 2.4mm; }
+html[data-mode="a4"] .pk-fg td.nt { font-size: 8.4pt; }
+html[data-mode="a4"] .pk-fg table.stk { font-size: 10.5pt; }
+html[data-mode="a4"] .pk-fg table.stk td { padding: 1.1mm 1.6mm; }
+html[data-mode="a4"] .pk-fg table.ml { font-size: 9pt; }
+html[data-mode="a4"] .pk-fg table.ml th, html[data-mode="a4"] .pk-fg table.ml td { padding: .8mm 1.6mm; }
+html[data-mode="a4"] .pk-fg table.ml td { min-width: 6.5mm; }
+html[data-mode="a4"] .pk-fg .cut { font-size: 22pt; }
+html[data-mode="a4"] .pk-game { padding: 3.5mm 4mm 2mm; margin-bottom: 4mm; break-inside: avoid; }
+html[data-mode="a4"] .pk-game .pk-hd { gap: 2.5mm; margin-bottom: 1mm; }
+html[data-mode="a4"] .pk-game .pk-hd .pk-ti { font-size: 11pt; }
+html[data-mode="a4"] .pk-cq { padding: 2mm 2.6mm; gap: 2mm; min-height: 13mm; }
+html[data-mode="a4"] .pk-lbox { width: 9mm; height: 9mm; }
+html[data-mode="a4"] .pk-mbox { width: 8mm; height: 8mm; }
+html[data-mode="a4"] .pk-keyrow { gap: 1.6mm; margin: 2.5mm 0; font-size: 9pt; }
+html[data-mode="a4"] .pk-keyrow span { padding: .6mm 2mm; }
+html[data-mode="a4"] .pk-msg-label { font-size: 9.4pt; }
+html[data-mode="a4"] .pk-msg { gap: 1.4mm; margin: 2mm 0; }
+html[data-mode="a4"] .pk-mcell { font-size: 7.6pt; }
+html[data-mode="a4"] .pk-mgap { width: 6mm; }
+html[data-mode="a4"] .pk-gg { margin: 1mm 0 2mm; }
+html[data-mode="a4"] .pk-gg td, html[data-mode="a4"] .pk-gg th { width: 13mm; height: 10mm; font-size: 10.5pt; }
+html[data-mode="a4"] .pk-mags { gap: 10mm; flex-wrap: nowrap; }
+html[data-mode="a4"] .pk-mag td { width: 12mm; height: 12mm; font-size: 12pt; }
+html[data-mode="a4"] .pk-mag .pk-tot { font-size: 9pt; margin-top: 1.5mm; }
+html[data-mode="a4"] .pk-fdp th { padding: 1.6mm; }
+html[data-mode="a4"] .pk-fdp td { height: 10mm; font-size: 10.5pt; }
 
 /* ===================== Print: only the sheet, page per lesson, footer ===================== */
 @media print {

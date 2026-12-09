@@ -51,6 +51,7 @@ Each content file exports a `ContentPack` (`curricula`, `levels`, `courses`, `re
 2. `pip install sympy`, then `python3 scripts/packs/export_pack.py <dir with data.py and mk.py> src/content/herrington/packs/<id>.json --id <id> --week-start YYYY-MM-DD --week "Week of ..." --title "..." --chapters 1 2`. Never edit the JSON by hand.
 3. Import the JSON in `RAW` in `src/lib/packs/index.ts`; add the student PDF to `public/packs/` and `PDF` (never the answer key); add the go-live date to `PACK_ADDED` in `src/content/herrington/index.ts`.
 4. `npm run build` (fails if the pack data is inconsistent). Pages: `/igcse/packs/<id>` (cover), `/lesson-N`, `/quiz`, `/all`; A4 mode and Print (A4) give the PDF layout.
+5. Foundation packs (`fdata.py` with figures and games): add `--module fdata --path <dir with mk.py> --meta scripts/packs/meta/<id>.json` (cover and quiz wording). Games get a `/games` page; code breaker, times-table grid, magic squares and FDP table are playable in web mode.
 
 **Move a resource to another course or curriculum**
 Change its `courseId` (and `unitId`). The URL does not change.

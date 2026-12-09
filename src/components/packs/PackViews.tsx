@@ -5,8 +5,11 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import { PackTex, PackText } from "./PackText";
+import { GameTag, GameView, PackHtml, gameAnswers } from "./PackGames";
+import AnswerCheck from "./AnswerCheck";
 import type { Accent, Pack, PackLesson, PackQA, PackSet } from "@/lib/packs/types";
-import { lessonPart, packHref, PART_ALL, PART_QUIZ } from "@/lib/packs";
+import { gameId, lessonPart, packHref, PART_ALL, PART_GAMES, PART_QUIZ } from "@/lib/packs";
+import { answerSpec } from "@/lib/packs/check";
 
 const ACCENT: Record<Accent | "navy", [string, string, string]> = {
   blue: ["#2563eb", "#eff4ff", "#c7d7fe"],
@@ -62,16 +65,22 @@ function AnswerList({ items, start = 1, label = "Show answers" }: { items: strin
   );
 }
 
-function QBox({ n, qa, h, label }: { n: number; qa: PackQA; h: number; label?: ReactNode }) {
+function QBox({ n, qa, h, label, checkLabel }: { n: number; qa: PackQA; h: number; label?: ReactNode; checkLabel: string }) {
+  const spec = answerSpec(qa.a, qa.q);
   return (
-    <div className="pk-qbox" style={{ "--wh": `${writeMm(qa.h ?? h)}mm` } as CSSProperties}>
+    <div
+      className={qa.lay ? "pk-qbox pk-haslay" : "pk-qbox"}
+      style={qa.lay ? undefined : ({ "--wh": `${writeMm(qa.h ?? h)}mm` } as CSSProperties)}
+    >
       <div className="pk-qt">
         <span className="pk-qn">{n}</span>
         {label}
         <PackText text={qa.q} />
       </div>
+      {qa.lay && <PackHtml className="pk-qlay pk-print" html={qa.lay} />}
       <div className="pk-sp" />
-      <AnswerLine />
+      {spec && <AnswerCheck spec={spec} label={`${checkLabel} question ${n}`} />}
+      {!qa.noline && <AnswerLine />}
     </div>
   );
 }
@@ -96,7 +105,7 @@ function PracticeSet({ s }: { s: PackSet }) {
       </div>
       <div className={`pk-grid pk-c${s.cols}`}>
         {s.items.map((it, i) => (
-          <QBox key={i} n={i + 1} qa={it} h={s.h} />
+          <QBox key={i} n={i + 1} qa={it} h={s.h} checkLabel={`Set ${s.code}`} />
         ))}
       </div>
       <AnswerList items={s.items.map((it) => it.a)} />
@@ -104,7 +113,7 @@ function PracticeSet({ s }: { s: PackSet }) {
   );
 }
 
-function repeatRow(r: PackLesson["repeat"][number], i: number) {
+function repeatRow(r: PackLesson["repeat"][number], i: number, lay: string[] | null | undefined) {
   return (
     <div key={i} className="pk-rpr">
       <div className="pk-no">{i + 1}</div>
@@ -115,11 +124,17 @@ function repeatRow(r: PackLesson["repeat"][number], i: number) {
         <div key={k}>
           <span className="pk-round">Round {String.fromCharCode(65 + k)}</span>
           <PackTex tex={rd.qTex} />
-          <div className="pk-wbox" />
+          {lay ? <PackHtml className="pk-rlay pk-print" html={lay[k]} /> : <div className="pk-wbox" />}
+          <RepeatCheck aTex={rd.aTex} label={`${r.skill} round ${String.fromCharCode(65 + k)}`} />
         </div>
       ))}
     </div>
   );
+}
+
+function RepeatCheck({ aTex, label }: { aTex: string; label: string }) {
+  const spec = answerSpec(aTex.includes("\\text{ r }") ? aTex : `$${aTex}$`);
+  return spec ? <AnswerCheck spec={spec} label={label} /> : null;
 }
 
 function homeworkItem(q: PackQA, i: number) {
@@ -146,7 +161,7 @@ export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson
         <div>
           <h1>{L.title}</h1>
           <div className="pk-meta">
-            {L.day} {L.date} · {L.chapter} · Sections {L.secs}
+            {L.day} {L.date} · {L.refs ?? `${L.chapter} · Sections ${L.secs}`}
           </div>
         </div>
       </div>
@@ -192,18 +207,27 @@ export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson
             <Ref sec={e.sec} />
             {e.ext && <Tag ext />}
           </div>
-          <div className="pk-bd">
-            <PackText text={e.q} />
-            <ol>
-              {e.steps.map((st, j) => (
-                <li key={j}>
-                  <PackText text={st} />
-                </li>
-              ))}
-            </ol>
-            <span className="pk-final">
-              Answer: <PackText text={e.ans} />
-            </span>
+          <div className={e.figs ? `pk-bd pk-exg${e.wide ? " pk-wide" : ""}` : "pk-bd"}>
+            <div>
+              <PackText text={e.q} />
+              <ol>
+                {e.steps.map((st, j) => (
+                  <li key={j}>
+                    <PackText text={st} />
+                  </li>
+                ))}
+              </ol>
+              <span className="pk-final">
+                Answer: <PackText text={e.ans} />
+              </span>
+            </div>
+            {e.figs && (
+              <div className="pk-exfig">
+                {e.figs.map((f, j) => (
+                  <PackHtml key={j} className="pk-fg" html={f} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
         );
@@ -222,6 +246,8 @@ export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson
       {L.sets.map((s) => (
         <PracticeSet key={s.code} s={s} />
       ))}
+
+      {L.games && L.games.length > 0 && <LessonGames lesson={L} />}
 
       <Sect id="challenge" title="Challenge" />
       {L.challenges.map((c, ci) => (
@@ -244,6 +270,7 @@ export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson
                 n={k + 1}
                 qa={v}
                 h={20}
+                checkLabel={`${c.title} version ${String.fromCharCode(65 + k)}`}
                 label={<span className="pk-vlabel">Version {String.fromCharCode(65 + k)} </span>}
               />
             ))}
@@ -273,9 +300,9 @@ export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson
           <div>Round B</div>
           <div>Round C</div>
         </div>
-        {L.repeat.length > 0 && repeatRow(L.repeat[0], 0)}
+        {L.repeat.length > 0 && repeatRow(L.repeat[0], 0, L.repeatLay?.[0])}
       </div>
-      {L.repeat.slice(1).map((r, i) => repeatRow(r, i + 1))}
+      {L.repeat.slice(1).map((r, i) => repeatRow(r, i + 1, L.repeatLay?.[i + 1]))}
       <AnswerList
         label="Show repeat practice answers"
         items={L.repeat.map((r) => r.rounds.map((rd, k) => `${String.fromCharCode(65 + k)}: $${rd.aTex}$`).join("   "))}
@@ -286,6 +313,58 @@ export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson
         {L.homework.length > 0 && homeworkItem(L.homework[0], 0)}
       </div>
       {L.homework.slice(1).map((q, i) => homeworkItem(q, i + 1))}
+    </section>
+  );
+}
+
+function LessonGames({ lesson: L, heading = true }: { lesson: PackLesson; heading?: boolean }) {
+  return (
+    <>
+      {heading && <Sect id="games" title="Game time" />}
+      {(L.games ?? []).map((g, gi) => {
+        const answers = gameAnswers(g);
+        return (
+          <div key={gi}>
+            <GameView g={g} lessonN={L.n} id={gameId(L.n, g.title)} />
+            {answers && <AnswerList items={answers} />}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+/** Every game of the week on one page, grouped by lesson. */
+export function GamesView({ pack }: { pack: Pack }) {
+  return (
+    <section className="pk-lesson pk-page" style={accentStyle("navy")} aria-label="Games">
+      <div className="pk-banner">
+        <div className="pk-num">
+          <small>Week</small>
+          <span>G</span>
+        </div>
+        <div>
+          <h1>Game time: all the games of the week</h1>
+          <div className="pk-meta">
+            {pack.week} · Type your answers to play. Code breaker letters appear as you type.
+          </div>
+        </div>
+      </div>
+      {pack.lessons
+        .filter((L) => L.games && L.games.length > 0)
+        .map((L) => (
+          <div key={L.n} style={accentStyle(L.accent)}>
+            <div className="pk-sect">
+              <div className="pk-bar" />
+              <h2>
+                <Link href={`${packHref(pack.id)}/${lessonPart(L.n)}`} className="hover:underline">
+                  Lesson {L.n}: {L.title}
+                </Link>
+              </h2>
+            </div>
+            <LessonGames lesson={L} heading={false} />
+          </div>
+        ))}
     </section>
   );
 }
@@ -302,9 +381,9 @@ export function QuizView({ pack }: { pack: Pack }) {
           <span>Q</span>
         </div>
         <div>
-          <h1>Weekly quiz: Chapters {pack.chapters.join(" and ")}</h1>
+          <h1>{pack.quizTitle ?? `Weekly quiz: Chapters ${pack.chapters.join(" and ")}`}</h1>
           <div className="pk-meta">
-            {last.day} {last.date} · Sections {secs} · Non-calculator · {pack.quizMinutes} minutes
+            {last.day} {last.date} · {pack.quizScope ?? `Sections ${secs}`} · Non-calculator · {pack.quizMinutes} minutes
           </div>
         </div>
       </div>
@@ -313,7 +392,8 @@ export function QuizView({ pack }: { pack: Pack }) {
         <div className="pk-line">Score ______ / {pack.coreTotal}</div>
       </div>
       <div className="pk-objective">
-        <b>Marks:</b> Core total <b>{pack.coreTotal}</b>.{" "}
+        <b>Marks:</b> {pack.quizNote ? "Total" : "Core total"} <b>{pack.coreTotal}</b>.{" "}
+        {pack.quizNote && <>{pack.quizNote} </>}
         {extQ.length > 0 && (
           <>
             Question {extQ.join(", ")} {extQ.length > 1 ? "are" : "is"} Extended: +{pack.extTotal} marks (out of{" "}
@@ -355,28 +435,45 @@ export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: 
       color: ACCENT[L.accent][0],
       day: `${L.day} ${L.date.split(" ")[0]}`,
       title: L.title,
-      secs: `Sections ${L.secs}`,
+      secs: /^\d/.test(L.secs) ? `Sections ${L.secs}` : L.secs,
     })),
     {
       key: PART_QUIZ,
       dot: "Q",
       color: ACCENT.navy[0],
       day: `${last.day} ${last.date.split(" ")[0]}`,
-      title: `Weekly quiz, Chapters ${pack.chapters.join(" and ")}`,
-      secs: `Sections ${first.secs.split(" to ")[0]} to ${last.secs.split(" to ").pop()}`,
+      title: pack.cover?.quizRow.title ?? `Weekly quiz, Chapters ${pack.chapters.join(" and ")}`,
+      secs: pack.cover?.quizRow.secs ?? `Sections ${first.secs.split(" to ")[0]} to ${last.secs.split(" to ").pop()}`,
     },
   ];
+  const howTo = pack.cover?.howTo ?? [
+    { title: "Read and follow.", text: "Read the key ideas and tips, then follow each worked example step by step." },
+    {
+      title: "Practise in the boxes.",
+      text: "Work through each set from easy to harder. Show your working and write the answer on the line.",
+    },
+    {
+      title: "Repeat and review.",
+      text: "Do Repeat practice Round A in class, B next lesson, C at home. Try to be faster and more accurate each time.",
+    },
+  ];
+  const games = pack.lessons.some((L) => (L.games?.length ?? 0) > 0);
+  const hasExt = pack.extTotal > 0 || pack.lessons.some((L) => L.sets.some((s) => s.ext) || L.examples.some((e) => e.ext));
+  const hasBasics = pack.lessons.some((L) => L.sets.some((s) => s.sec === "Basics"));
   return (
-    <section className="pk-cover" style={accentStyle("navy")}>
+    <section className={pack.tier ? "pk-cover pk-cover-tight" : "pk-cover"} style={accentStyle("navy")}>
       <div className="pk-cover-top">
-        <div className="pk-kicker">Cambridge IGCSE Mathematics 0580 · Student Pack</div>
+        <div className="pk-kicker">{pack.cover?.kicker ?? "Cambridge IGCSE Mathematics 0580 · Student Pack"}</div>
         <h1>
-          Grade 9 Mathematics
-          <br />
-          {pack.title}
+          {(pack.cover?.lines ?? ["Grade 9 Mathematics", pack.title]).map((line, i) => (
+            <span key={i}>
+              {i > 0 && <br />}
+              {line}
+            </span>
+          ))}
         </h1>
         <div className="pk-sub">
-          {pack.week} · Coursebook Chapter {pack.chapters.join(" and Chapter ")}
+          {pack.cover?.sub ?? `${pack.week} · Coursebook Chapter ${pack.chapters.join(" and Chapter ")}`}
         </div>
         <div className="pk-book">{BOOK}</div>
       </div>
@@ -387,20 +484,12 @@ export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: 
       <div>
         <h2>How to use this pack</h2>
         <div className="pk-steps">
-          <div className="pk-step">
-            <div className="pk-n">1</div>
-            <b>Read and follow.</b> Read the key ideas and tips, then follow each worked example step by step.
-          </div>
-          <div className="pk-step">
-            <div className="pk-n">2</div>
-            <b>Practise in the boxes.</b> Work through each set from easy to harder. Show your working and write the
-            answer on the line.
-          </div>
-          <div className="pk-step">
-            <div className="pk-n">3</div>
-            <b>Repeat and review.</b> Do Repeat practice Round A in class, B next lesson, C at home. Try to be faster
-            and more accurate each time.
-          </div>
+          {howTo.map((st, i) => (
+            <div key={i} className="pk-step">
+              <div className="pk-n">{i + 1}</div>
+              <b>{st.title}</b> {st.text}
+            </div>
+          ))}
         </div>
       </div>
       <div>
@@ -435,12 +524,24 @@ export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: 
           <span>
             <Tag ext={false} /> Everyone does this
           </span>
-          <span>
-            <Tag ext /> Extended tier only. Skip if you are Core.
-          </span>
+          {hasExt && (
+            <span>
+              <Tag ext /> Extended tier only. Skip if you are Core.
+            </span>
+          )}
+          {games && (
+            <span>
+              <GameTag /> Puzzle or game{linkParts ? " (playable on the Games page)" : ""}
+            </span>
+          )}
           <span>
             <span className="pk-ref">[1.3]</span> Section in your coursebook
           </span>
+          {hasBasics && (
+            <span>
+              <span className="pk-ref">[Basics]</span> Skill from before the coursebook
+            </span>
+          )}
         </div>
       </div>
     </section>
@@ -449,11 +550,11 @@ export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: 
 
 /** Page footer for print: pack title, week, Page x of y (Chrome supports @page margin boxes). */
 export function PackPrintStyle({ pack }: { pack: Pack }) {
-  const label = `IGCSE Mathematics 0580 Student Pack · ${pack.week}`.replace(/["\\]/g, "");
+  const label = `IGCSE Mathematics 0580 ${pack.tier === "foundation" ? "Foundation Pack" : "Student Pack"} · ${pack.week}`.replace(/["\\]/g, "");
   const css = `@page pack { size: A4; margin: 13mm 13mm 16mm 13mm;
   @bottom-left { content: "${label}"; font: 8pt Inter, sans-serif; color: #64748b; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Inter, sans-serif; color: #64748b; } }`;
   return <style dangerouslySetInnerHTML={{ __html: css }} />;
 }
 
-export { PART_ALL };
+export { PART_ALL, PART_GAMES };

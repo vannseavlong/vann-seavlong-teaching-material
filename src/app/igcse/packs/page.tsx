@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { packHref, packQuestionCount, packs } from "@/lib/packs";
+import { hasGames, packHref, packQuestionCount, packs } from "@/lib/packs";
 import { IGCSE_COURSE_HREF } from "@/content/herrington";
 
 export const metadata: Metadata = {
@@ -22,9 +22,12 @@ export default function PacksIndex() {
         {packs.map((p) => (
           <li key={p.id}>
             <Link href={packHref(p.id)} className="flex flex-wrap items-baseline justify-between gap-2 px-5 py-4 hover:bg-surface-alt">
-              <span className="font-semibold text-ink">{p.title}</span>
+              <span className="font-semibold text-ink">
+                {p.tier === "foundation" ? "Foundation Pack" : "Student Pack"}: {p.title}
+              </span>
               <span className="text-sm text-ink-muted">
                 {p.week} · Chapters {p.chapters.join(" and ")} · {p.lessons.length} lessons, {packQuestionCount(p)} practice questions
+                {hasGames(p) ? " and games" : ""}
               </span>
             </Link>
           </li>
