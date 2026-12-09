@@ -4,7 +4,7 @@ export const DEFAULT_MODE: DisplayMode = "web";
 export const MODE_PARAM = "mode";
 
 /** A4 mode exists only on worksheets, review pages and weekly packs. */
-export const A4_PATH_PREFIXES = ["/worksheets", "/review", "/igcse/packs"];
+export const A4_PATH_PREFIXES = ["/worksheets", "/review", "/igcse/packs", "/aia/packs"];
 
 export function supportsA4(pathname: string): boolean {
   return A4_PATH_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));

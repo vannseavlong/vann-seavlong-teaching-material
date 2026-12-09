@@ -12,3 +12,6 @@ export function byWord(message: string, cells: ReactNode[]) {
   });
   return out;
 }
+
+/** Key numbers with thin-space groups from 10 000 up, as printed in the packs (49 600 stays 49 600). */
+export const fmtInt = (n: number) => (Math.abs(n) >= 10000 ? n.toLocaleString("en-US").replace(/,/g, "\u2009") : String(n));

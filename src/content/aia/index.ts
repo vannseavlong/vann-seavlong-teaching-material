@@ -2,6 +2,7 @@
 import type { ContentPack, Resource } from "@/lib/catalog/types";
 import { aiaTests } from "@/lib/aia-tests";
 import { paperMarks } from "@/lib/ai-review-papers/types";
+import { hasGames, packHref, packQuestionCount, packsFor } from "@/lib/packs";
 
 export const AIA = "aia";
 
@@ -20,6 +21,25 @@ const testResources: Resource[] = aiaTests.map(({ courseId, addedOn, calculator,
   hasAnswers: true,
   printable: true,
   addedOn,
+}));
+
+/** Date each weekly pack went live (drives "Recently added"); falls back to the week start. */
+const PACK_ADDED: Record<string, string> = { "g6-2026-12-07": "2026-12-09" };
+
+/** Grade 6 weekly Student Packs (src/lib/packs, course "aia-g6"). */
+const g6Packs: Resource[] = packsFor("aia-g6").map((p) => ({
+  id: `aia-g6-pack-${p.weekStart}`,
+  kind: "worksheet",
+  title: `Student Pack: ${p.title} (${p.week})`,
+  description: `Warm-up check, ${p.lessons.length} daily lessons with key ideas, worked examples, practice sets${hasGames(p) ? ", a code breaker game in every lesson" : ""}, challenges, repeat practice and homework, plus a Friday quiz.`,
+  courseId: "aia-g6-math",
+  href: packHref(p.id),
+  status: "available",
+  hasAnswers: true,
+  printable: true,
+  calculator: false,
+  questionCount: packQuestionCount(p),
+  addedOn: PACK_ADDED[p.id] ?? p.weekStart,
 }));
 
 const aia: ContentPack = {
@@ -62,7 +82,7 @@ const aia: ContentPack = {
       status: "available",
     },
   ],
-  resources: testResources,
+  resources: [...testResources, ...g6Packs],
 };
 
 export default aia;

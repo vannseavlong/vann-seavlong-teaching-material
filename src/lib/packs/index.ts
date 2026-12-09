@@ -1,18 +1,55 @@
-// Weekly Student Packs for Herrington Grade 9 IGCSE. Each JSON file is generated from data.py
-// (scripts/packs/export_pack.py); add a pack by exporting it and listing it in RAW below.
-import type { Pack } from "./types";
+// Weekly Student Packs: Herrington Grade 9 IGCSE (/igcse/packs) and AIA Grade 6 (/aia/packs).
+// Each JSON file is generated from data.py (scripts/packs/export_pack.py); add a pack by exporting
+// it and listing it in RAW below. The pack's `course` (default igcse) picks its route and labels.
+import type { Pack, PackCourseKey } from "./types";
 import g9_2026_12_07 from "@/content/herrington/packs/g9-2026-12-07.json";
 import g9_foundation_2026_12_07 from "@/content/herrington/packs/g9-foundation-2026-12-07.json";
+import g6_2026_12_07 from "@/content/aia/packs/g6-2026-12-07.json";
 
-export type { Pack } from "./types";
+export type { Pack, PackCourseKey } from "./types";
 
-const RAW: unknown[] = [g9_2026_12_07, g9_foundation_2026_12_07];
+const RAW: unknown[] = [g9_2026_12_07, g9_foundation_2026_12_07, g6_2026_12_07];
 
 /** Official print PDFs (student copy only; answer keys stay off the site). */
 const PDF: Record<string, string> = {
   "g9-2026-12-07": "/packs/G9-Student-Pack-2026-12-07.pdf",
   "g9-foundation-2026-12-07": "/packs/G9-Foundation-Student-Pack-2026-12-07.pdf",
+  "g6-2026-12-07": "/packs/G6-Student-Pack-2026-12-07.pdf",
 };
+
+export type PackCourse = {
+  /** Route of the pack list; a pack lives at base/<id> */
+  base: string;
+  /** Course page and its title (breadcrumb) */
+  courseHref: string;
+  courseTitle: string;
+  /** Print footer and page titles, e.g. "IGCSE Mathematics 0580" */
+  label: string;
+  /** Core / Extended tags and coursebook section refs */
+  tiers: boolean;
+};
+
+export const PACK_COURSES: Record<PackCourseKey, PackCourse> = {
+  igcse: {
+    base: "/igcse/packs",
+    courseHref: "/courses/herrington-g9-igcse-math",
+    courseTitle: "Grade 9 Cambridge IGCSE Mathematics",
+    label: "IGCSE Mathematics 0580",
+    tiers: true,
+  },
+  "aia-g6": {
+    base: "/aia/packs",
+    courseHref: "/courses/aia-g6-math",
+    courseTitle: "Grade 6 Mathematics",
+    label: "Grade 6 Mathematics",
+    tiers: false,
+  },
+};
+
+export const packCourse = (p: Pack): PackCourse => PACK_COURSES[p.course ?? "igcse"];
+
+/** "Foundation Pack" or "Student Pack" */
+export const packKind = (p: Pack) => (p.tier === "foundation" ? "Foundation Pack" : "Student Pack");
 
 const ACCENTS = new Set(["blue", "teal", "amber", "purple", "pink"]);
 
@@ -51,22 +88,33 @@ function assertPack(p: Pack): Pack {
 
 export const packs: Pack[] = (RAW as Pack[]).map((p) => ({ ...assertPack(p), pdf: PDF[p.id] })).sort((a, b) => b.weekStart.localeCompare(a.weekStart));
 
-export function getPack(id: string): Pack | undefined {
-  return packs.find((p) => p.id === id);
+export function getPack(id: string, course?: PackCourseKey): Pack | undefined {
+  return packs.find((p) => p.id === id && (!course || (p.course ?? "igcse") === course));
 }
 
-export const PACKS_BASE = "/igcse/packs";
-export const packHref = (id: string) => `${PACKS_BASE}/${id}`;
+export const packsFor = (course: PackCourseKey) => packs.filter((p) => (p.course ?? "igcse") === course);
+
+export const packHref = (id: string) => {
+  const p = packs.find((x) => x.id === id);
+  return `${p ? packCourse(p).base : PACK_COURSES.igcse.base}/${id}`;
+};
 export const PART_ALL = "all";
 export const PART_QUIZ = "quiz";
 export const PART_GAMES = "games";
+export const PART_WARMUP = "warm-up";
 export const lessonPart = (n: number) => `lesson-${n}`;
 
 export const hasGames = (p: Pack) => p.lessons.some((l) => (l.games?.length ?? 0) > 0);
 
-/** Every printable part of a pack: lesson-1..n, games (when the pack has any), quiz, all. */
+/** Every printable part of a pack: warm-up (Grade 6), lesson-1..n, games (when the pack has any), quiz, all. */
 export function packParts(p: Pack): string[] {
-  return [...p.lessons.map((l) => lessonPart(l.n)), ...(hasGames(p) ? [PART_GAMES] : []), PART_QUIZ, PART_ALL];
+  return [
+    ...(p.warmup?.length ? [PART_WARMUP] : []),
+    ...p.lessons.map((l) => lessonPart(l.n)),
+    ...(hasGames(p) ? [PART_GAMES] : []),
+    PART_QUIZ,
+    PART_ALL,
+  ];
 }
 
 /** Anchor id of a game inside its lesson, e.g. lesson-1-code-breaker. */

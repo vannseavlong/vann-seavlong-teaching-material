@@ -5,7 +5,7 @@ import katex from "katex";
 import { PackTex, PackText } from "./PackText";
 import { CodeBreaker, FdpTable, MagicSquares, TimesGrid } from "./PackGamesClient";
 import AnswerCheck from "./AnswerCheck";
-import { byWord } from "./byWord";
+import { byWord, fmtInt } from "./byWord";
 import type { PackGame, PackQA } from "@/lib/packs/types";
 import { answerSpec } from "@/lib/packs/check";
 
@@ -29,7 +29,7 @@ function codePrint(g: Extract<PackGame, { kind: "code" }>) {
   let n = 0;
   return (
     <Print>
-      <div className="pk-grid pk-c3">
+      <div className={`pk-grid ${g.wide ? "pk-c2" : "pk-c3"}`}>
         {g.items.map((it, i) => (
           <div key={i} className="pk-cq">
             <span className="pk-qn">{i + 1}</span>
@@ -44,7 +44,7 @@ function codePrint(g: Extract<PackGame, { kind: "code" }>) {
         <b>Key:</b>
         {g.key.map((k) => (
           <span key={k.a}>
-            {k.a} = <b>{k.c}</b>
+            {fmtInt(k.a)} = <b>{k.c}</b>
           </span>
         ))}
       </div>
@@ -104,6 +104,7 @@ export function GameView({ g, lessonN, id }: { g: PackGame; lessonN: number; id:
             answers={g.items.map((it) => it.a)}
             keyPairs={g.key}
             message={g.message}
+            wide={g.wide}
           />
         </div>
       </>

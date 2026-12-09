@@ -8,7 +8,7 @@ import { PackTex, PackText } from "./PackText";
 import { GameTag, GameView, PackHtml, gameAnswers } from "./PackGames";
 import AnswerCheck from "./AnswerCheck";
 import type { Accent, Pack, PackLesson, PackQA, PackSet } from "@/lib/packs/types";
-import { gameId, lessonPart, packHref, PART_ALL, PART_GAMES, PART_QUIZ } from "@/lib/packs";
+import { gameId, lessonPart, packCourse, packHref, packKind, PART_ALL, PART_GAMES, PART_QUIZ, PART_WARMUP } from "@/lib/packs";
 import { answerSpec } from "@/lib/packs/check";
 
 const ACCENT: Record<Accent | "navy", [string, string, string]> = {
@@ -34,8 +34,10 @@ function Tag({ ext }: { ext: boolean }) {
   return ext ? <span className="pk-tag pk-ext">Extended</span> : <span className="pk-tag pk-core">Core</span>;
 }
 
+/** Coursebook section [1.3], or "Lesson 2" (Grade 6 quiz); nothing when the pack has no sections. */
 function Ref({ sec }: { sec: string }) {
-  return <span className="pk-ref">[{sec}]</span>;
+  if (!sec) return null;
+  return <span className="pk-ref">{sec.startsWith("Lesson") ? sec : `[${sec}]`}</span>;
 }
 
 function Sect({ id, title }: { id?: string; title: string }) {
@@ -85,7 +87,7 @@ function QBox({ n, qa, h, label, checkLabel }: { n: number; qa: PackQA; h: numbe
   );
 }
 
-function PracticeSet({ s }: { s: PackSet }) {
+function PracticeSet({ s, tiers }: { s: PackSet; tiers: boolean }) {
   return (
     <div id={`set-${s.code.toLowerCase()}`} className="pk-set">
       <div className="pk-keep pk-head">
@@ -95,7 +97,7 @@ function PracticeSet({ s }: { s: PackSet }) {
             <PackText text={s.title} />
           </span>
           <Ref sec={s.sec} />
-          <Tag ext={s.ext} />
+          {tiers && <Tag ext={s.ext} />}
         </div>
         {s.intro && (
           <div className="pk-intro">
@@ -143,14 +145,21 @@ function homeworkItem(q: PackQA, i: number) {
       <div className="pk-n">{i + 1}</div>
       <div>
         <PackText text={q.q} />
-        <div className="pk-wl" />
-        <div className="pk-wl" />
+        {q.lay ? (
+          <PackHtml className="pk-qlay pk-print" html={q.lay} />
+        ) : (
+          <>
+            <div className="pk-wl" />
+            <div className="pk-wl" />
+          </>
+        )}
       </div>
     </div>
   );
 }
 
 export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson }) {
+  const { tiers } = packCourse(pack);
   return (
     <section className="pk-lesson pk-page" style={accentStyle(L.accent)} aria-label={`Lesson ${L.n}`}>
       <div className="pk-banner">
@@ -206,6 +215,7 @@ export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson
             </span>
             <Ref sec={e.sec} />
             {e.ext && <Tag ext />}
+            {e.easy && <span className="pk-tag pk-easy">Easy start</span>}
           </div>
           <div className={e.figs ? `pk-bd pk-exg${e.wide ? " pk-wide" : ""}` : "pk-bd"}>
             <div>
@@ -244,7 +254,7 @@ export function LessonView({ pack, lesson: L }: { pack: Pack; lesson: PackLesson
 
       <Sect id="practice" title="Practice" />
       {L.sets.map((s) => (
-        <PracticeSet key={s.code} s={s} />
+        <PracticeSet key={s.code} s={s} tiers={tiers} />
       ))}
 
       {L.games && L.games.length > 0 && <LessonGames lesson={L} />}
@@ -369,6 +379,38 @@ export function GamesView({ pack }: { pack: Pack }) {
   );
 }
 
+/** Monday baseline check (Grade 6). Answers behind Reveal on the web; the module list stays in the tutor key. */
+export function WarmupView({ pack }: { pack: Pack }) {
+  const items = pack.warmup ?? [];
+  const first = pack.lessons[0];
+  return (
+    <section className="pk-lesson pk-page" style={accentStyle("navy")} aria-label="Warm-up check">
+      <div className="pk-banner">
+        <div className="pk-num">
+          <small>{first.day.slice(0, 3)}</small>
+          <span>W</span>
+        </div>
+        <div>
+          <h1>Warm-up check</h1>
+          <div className="pk-meta">
+            {first.day} {first.date} · {items.length} questions · About 15 minutes
+          </div>
+        </div>
+      </div>
+      <div className="pk-objective">
+        <b>This is not a test.</b> It shows your tutor what you already know. Try every question. If you are not sure,
+        write what you think or leave it and move on.
+      </div>
+      <div className="pk-grid pk-c2" style={{ marginTop: "0.8rem" }}>
+        {items.map((w, i) => (
+          <QBox key={i} n={i + 1} qa={{ q: w.q, a: w.a }} h={22} checkLabel="Warm-up" />
+        ))}
+      </div>
+      <AnswerList items={items.map((w) => w.a)} />
+    </section>
+  );
+}
+
 export function QuizView({ pack }: { pack: Pack }) {
   const secs = `${pack.lessons[0].secs.split(" to ")[0]} to ${pack.lessons[pack.lessons.length - 1].secs.split(" to ").pop()}`;
   const extQ = pack.quiz.map((q, i) => (q.ext ? i + 1 : 0)).filter(Boolean);
@@ -406,7 +448,7 @@ export function QuizView({ pack }: { pack: Pack }) {
         <div
           key={i}
           className="pk-qq"
-          style={{ "--wh": `${Math.round(q.h * 1.45) + 8}mm` } as CSSProperties}
+          style={{ "--wh": q.lay ? "0mm" : `${Math.round(q.h * 1.45) + 8}mm` } as CSSProperties}
         >
           <div className="pk-top">
             <span className="pk-qn">{i + 1}</span>
@@ -417,6 +459,7 @@ export function QuizView({ pack }: { pack: Pack }) {
               {q.m} mark{q.m > 1 ? "s" : ""}
             </span>
           </div>
+          {q.lay && <PackHtml className="pk-qlay pk-print" html={q.lay} />}
           <div className="pk-sp" />
           <AnswerLine />
         </div>
@@ -428,14 +471,27 @@ export function QuizView({ pack }: { pack: Pack }) {
 export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: boolean }) {
   const first = pack.lessons[0];
   const last = pack.lessons[pack.lessons.length - 1];
+  const { tiers } = packCourse(pack);
   const rows = [
+    ...(pack.warmup?.length
+      ? [
+          {
+            key: PART_WARMUP,
+            dot: "W",
+            color: ACCENT.navy[0],
+            day: `${first.day} ${first.date.split(" ")[0]}`,
+            title: "Warm-up check",
+            secs: "Start of the week",
+          },
+        ]
+      : []),
     ...pack.lessons.map((L) => ({
       key: lessonPart(L.n),
       dot: String(L.n),
       color: ACCENT[L.accent][0],
       day: `${L.day} ${L.date.split(" ")[0]}`,
       title: L.title,
-      secs: /^\d/.test(L.secs) ? `Sections ${L.secs}` : L.secs,
+      secs: L.short ?? (/^\d/.test(L.secs) ? `Sections ${L.secs}` : L.secs),
     })),
     {
       key: PART_QUIZ,
@@ -475,7 +531,7 @@ export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: 
         <div className="pk-sub">
           {pack.cover?.sub ?? `${pack.week} · Coursebook Chapter ${pack.chapters.join(" and Chapter ")}`}
         </div>
-        <div className="pk-book">{BOOK}</div>
+        <div className="pk-book">{pack.cover?.book ?? BOOK}</div>
       </div>
       <div className="pk-lines pk-a4-only">
         <div className="pk-line">Name</div>
@@ -521,9 +577,24 @@ export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: 
       <div>
         <h2>Legend</h2>
         <div className="pk-legend">
-          <span>
-            <Tag ext={false} /> Everyone does this
-          </span>
+          {tiers && (
+            <span>
+              <Tag ext={false} /> Everyone does this
+            </span>
+          )}
+          {!tiers && (
+            <>
+              <span>
+                <span className="pk-code pk-code-sm">Set 1A</span> Lesson 1, skill A. Each set practises one skill.
+              </span>
+              <span>
+                <b>Spot the mistake</b> Find what went wrong and put it right.
+              </span>
+              <span>
+                <span className="pk-vlabel">Version A</span> Challenge cards: the same idea with new numbers. Try at least two.
+              </span>
+            </>
+          )}
           {hasExt && (
             <span>
               <Tag ext /> Extended tier only. Skip if you are Core.
@@ -534,9 +605,11 @@ export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: 
               <GameTag /> Puzzle or game{linkParts ? " (playable on the Games page)" : ""}
             </span>
           )}
-          <span>
-            <span className="pk-ref">[1.3]</span> Section in your coursebook
-          </span>
+          {tiers && (
+            <span>
+              <span className="pk-ref">[1.3]</span> Section in your coursebook
+            </span>
+          )}
           {hasBasics && (
             <span>
               <span className="pk-ref">[Basics]</span> Skill from before the coursebook
@@ -550,7 +623,7 @@ export function CoverView({ pack, linkParts = true }: { pack: Pack; linkParts?: 
 
 /** Page footer for print: pack title, week, Page x of y (Chrome supports @page margin boxes). */
 export function PackPrintStyle({ pack }: { pack: Pack }) {
-  const label = `IGCSE Mathematics 0580 ${pack.tier === "foundation" ? "Foundation Pack" : "Student Pack"} · ${pack.week}`.replace(/["\\]/g, "");
+  const label = `${packCourse(pack).label} ${packKind(pack)} · ${pack.week}`.replace(/["\\]/g, "");
   const css = `@page pack { size: A4; margin: 13mm 13mm 16mm 13mm;
   @bottom-left { content: "${label}"; font: 8pt Inter, sans-serif; color: #64748b; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Inter, sans-serif; color: #64748b; } }`;

@@ -1,0 +1,18 @@
+{
+ "course": "aia-g6",
+ "cover": {
+  "kicker": "Mathematics · Student Pack",
+  "lines": ["Grade 6 Mathematics", "Whole numbers and place value"],
+  "sub": "Week of 7 to 11 December 2026 · Module 1: Whole numbers and place value",
+  "book": "Warm-up check, five lessons and a weekly quiz. No calculators this week.",
+  "howTo": [
+   {"title": "Read and follow.", "text": "Read the key ideas and tips. Then follow each worked example one step at a time."},
+   {"title": "Practise in the boxes.", "text": "Each set starts easy and gets harder. Show your working and write the answer on the line."},
+   {"title": "Repeat and review.", "text": "Do Repeat practice Round A in the lesson, B at the start of the next lesson and C at home. Try to be faster each time."}
+  ],
+  "quizRow": {"title": "Weekly quiz", "secs": "Lessons 1 to 5"}
+ },
+ "quizTitle": "Weekly quiz: Whole numbers and place value",
+ "quizScope": "Lessons 1 to 5",
+ "quizNote": "Answer every question. You can get marks for a correct method."
+}

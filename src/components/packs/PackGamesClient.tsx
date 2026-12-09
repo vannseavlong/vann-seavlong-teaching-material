@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { checkInput, type CheckSpec } from "@/lib/packs/check";
 import { cn } from "@/lib/utils";
-import { byWord } from "./byWord";
+import { byWord, fmtInt } from "./byWord";
 
 const toInt = (s: string) => {
   const t = s.trim().replace(/[\s,]/g, "").replace(/−/g, "-");
@@ -37,7 +37,9 @@ export function CodeBreaker({
   answers,
   keyPairs,
   message,
+  wide = false,
 }: {
+  wide?: boolean;
   questions: ReactNode[];
   answers: number[];
   keyPairs: { a: number; c: string }[];
@@ -70,7 +72,7 @@ export function CodeBreaker({
 
   return (
     <div className="pk-play">
-      <div className="pk-cgrid">
+      <div className={cn("pk-cgrid", wide && "pk-cgrid-wide")}>
         {questions.map((q, i) => (
           <label key={i} className={cn("pk-cq", checked && vals[i] && (correct[i] ? "pk-ok" : "pk-no-ok"))}>
             <span className="pk-qn">{i + 1}</span>
@@ -99,7 +101,7 @@ export function CodeBreaker({
         <b>Key:</b>
         {keyPairs.map((k) => (
           <span key={k.a}>
-            {k.a} = <b>{k.c}</b>
+            {fmtInt(k.a)} = <b>{k.c}</b>
           </span>
         ))}
       </div>

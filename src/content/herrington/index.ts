@@ -4,7 +4,7 @@
 // 3rd edition (publisher site blocks automated reading): verify against the printed contents page.
 // To add a chapter lesson: build src/app/igcse/chapter-N/lesson/ and add its topics to CHAPTER_LESSON_TOPICS.
 import type { ContentPack, Resource, Unit } from "@/lib/catalog/types";
-import { hasGames, packHref, packQuestionCount, packs } from "@/lib/packs";
+import { hasGames, packHref, packQuestionCount, packsFor } from "@/lib/packs";
 
 export const HERRINGTON = "herrington";
 const COURSE_ID = "herrington-g9-igcse-math";
@@ -88,7 +88,7 @@ const lessons: Resource[] = Object.keys(CHAPTER_LESSON_TOPICS).map((k) => {
 const PACK_ADDED: Record<string, string> = { "g9-2026-12-07": "2026-12-09", "g9-foundation-2026-12-07": "2026-12-09" };
 
 /** Weekly Student Packs (src/lib/packs): one resource per week, filed under its first chapter. */
-const weeklyPacks: Resource[] = packs.map((p) => ({
+const weeklyPacks: Resource[] = packsFor("igcse").map((p) => ({
   id: `herrington-g9-pack-${p.weekStart}${p.tier ? `-${p.tier}` : ""}`,
   kind: "worksheet",
   title: `${p.tier === "foundation" ? "Foundation Pack" : "Student Pack"}: ${p.title} (${p.week})`,

@@ -52,6 +52,7 @@ Each content file exports a `ContentPack` (`curricula`, `levels`, `courses`, `re
 3. Import the JSON in `RAW` in `src/lib/packs/index.ts`; add the student PDF to `public/packs/` and `PDF` (never the answer key); add the go-live date to `PACK_ADDED` in `src/content/herrington/index.ts`.
 4. `npm run build` (fails if the pack data is inconsistent). Pages: `/igcse/packs/<id>` (cover), `/lesson-N`, `/quiz`, `/all`; A4 mode and Print (A4) give the PDF layout.
 5. Foundation packs (`fdata.py` with figures and games): add `--module fdata --path <dir with mk.py> --meta scripts/packs/meta/<id>.json` (cover and quiz wording). Games get a `/games` page; code breaker, times-table grid, magic squares and FDP table are playable in web mode.
+6. Grade 6 packs (AIA Grade 6, route `/aia/packs/<id>`): copy `Grade-6/_build` to `/tmp/g6k`, then `python3 scripts/packs/export_pack.py /tmp/g6k src/content/aia/packs/<id>.json --meta scripts/packs/meta/<id>.json --games scripts/packs/games/<id>.py --id <id> ... --chapters <module>`. The meta sets `"course": "aia-g6"` (route, breadcrumb, no Core/Extended tags); the games file holds the web-only code breakers (answers computed, decoys are common mistakes). Add the go-live date to `PACK_ADDED` in `src/content/aia/index.ts`. Extra page: `/warm-up` (Monday check).
 
 **Move a resource to another course or curriculum**
 Change its `courseId` (and `unitId`). The URL does not change.

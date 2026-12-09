@@ -26,6 +26,8 @@ export type PackExample = {
   figs?: string[];
   /** Figures go under the steps, full width */
   wide?: boolean;
+  /** "Easy start" example (Grade 6) */
+  easy?: boolean;
 };
 
 /** Foundation pack games. Code breaker: each answer is looked up in the key to give one letter of the message. */
@@ -37,6 +39,8 @@ export type PackGame =
       items: { qTex: string; a: number }[];
       key: { a: number; c: string }[];
       message: string;
+      /** Long questions: two columns (web and print) */
+      wide?: boolean;
     }
   | { kind: "grid"; title: string; stem: string; rows: number[]; cols: number[] }
   | { kind: "magic"; title: string; stem: string; squares: { sq: number[][]; total: number; blanks: [number, number][] }[] }
@@ -81,14 +85,31 @@ export type PackLesson = {
   challenges: PackChallenge[];
   repeat: PackRepeat[];
   homework: PackQA[];
-  /** Coursebook reference line for the banner (Foundation); default "chapter · Sections secs" */
+  /** Coursebook reference line for the banner (Foundation, Grade 6 focus); default "chapter · Sections secs" */
   refs?: string;
+  /** Short topic name for the cover contents (Grade 6) */
+  short?: string;
   games?: PackGame[];
   /** Per repeat row: three blank column layouts (A4 only) or null */
   repeatLay?: (string[] | null)[];
 };
 
-export type PackQuizQuestion = { sec: string; m: number; h: number; q: string; a: string; ext: boolean };
+export type PackQuizQuestion = {
+  sec: string;
+  m: number;
+  h: number;
+  q: string;
+  a: string;
+  ext: boolean;
+  /** Squared paper for working (SVG), A4 only */
+  lay?: string;
+};
+
+/** Monday baseline check (Grade 6): mod is the curriculum module the question checks. */
+export type PackWarmup = { q: string; a: string; mod: string };
+
+/** Course a pack belongs to: decides its route, breadcrumb and print footer (src/lib/packs/index.ts). */
+export type PackCourseKey = "igcse" | "aia-g6";
 
 export type Pack = {
   id: string;
@@ -102,6 +123,9 @@ export type Pack = {
   extTotal: number;
   lessons: PackLesson[];
   quiz: PackQuizQuestion[];
+  /** Default "igcse" */
+  course?: PackCourseKey;
+  warmup?: PackWarmup[];
   /** Student PDF under public/, set in src/lib/packs/index.ts (not part of the export) */
   pdf?: string;
   /** Foundation booster pack (fewer topics, games, no Extended tier) */
@@ -111,6 +135,8 @@ export type Pack = {
     kicker: string;
     lines: string[];
     sub: string;
+    /** Line under the subtitle; default the IGCSE coursebook */
+    book?: string;
     howTo: { title: string; text: string }[];
     quizRow: { title: string; secs: string };
   };

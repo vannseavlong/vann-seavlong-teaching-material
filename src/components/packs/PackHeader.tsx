@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Pack } from "@/lib/packs/types";
-import { hasGames, lessonPart, packHref, PART_ALL, PART_GAMES, PART_QUIZ } from "@/lib/packs";
-import { IGCSE_COURSE_HREF } from "@/content/herrington";
+import { hasGames, lessonPart, packCourse, packHref, packKind, PART_ALL, PART_GAMES, PART_QUIZ, PART_WARMUP } from "@/lib/packs";
 import { cn } from "@/lib/utils";
 
 const LESSON_SECTIONS: [string, string][] = [
@@ -18,8 +17,10 @@ const LESSON_SECTIONS: [string, string][] = [
 /** Breadcrumb, pack part switcher and (on a lesson) section links. Never printed. */
 export default function PackHeader({ pack, current, children }: { pack: Pack; current: string | null; children?: ReactNode }) {
   const base = packHref(pack.id);
+  const course = packCourse(pack);
   const parts: [string | null, string][] = [
     [null, "Contents"],
+    ...(pack.warmup?.length ? [[PART_WARMUP, "Mon · Warm-up"] as [string, string]] : []),
     ...pack.lessons.map((l): [string, string] => [lessonPart(l.n), `${l.day.slice(0, 3)} · Lesson ${l.n}`]),
     ...(hasGames(pack) ? [[PART_GAMES, "Games"] as [string, string]] : []),
     [PART_QUIZ, "Quiz"],
@@ -32,18 +33,18 @@ export default function PackHeader({ pack, current, children }: { pack: Pack; cu
     <div className="print:hidden border-b border-line bg-white px-6 pt-24 pb-4">
       <div className="mx-auto flex max-w-[1000px] flex-col gap-3">
         <nav className="text-sm text-ink-muted">
-          <Link href={IGCSE_COURSE_HREF} className="hover:underline">
-            Grade 9 Cambridge IGCSE Mathematics
+          <Link href={course.courseHref} className="hover:underline">
+            {course.courseTitle}
           </Link>{" "}
           ›{" "}
-          <Link href="/igcse/packs" className="hover:underline">
+          <Link href={course.base} className="hover:underline">
             Weekly packs
           </Link>{" "}
           › <span className="text-ink">{pack.week}</span>
         </nav>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-xl font-bold text-ink">
-            {pack.tier === "foundation" ? "Foundation Pack" : "Student Pack"}: {pack.title}
+            {packKind(pack)}: {pack.title}
           </h1>
           {children}
         </div>
