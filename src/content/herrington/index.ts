@@ -4,6 +4,7 @@
 // 3rd edition (publisher site blocks automated reading): verify against the printed contents page.
 // To add a chapter lesson: build src/app/igcse/chapter-N/lesson/ and add its topics to CHAPTER_LESSON_TOPICS.
 import type { ContentPack, Resource, Unit } from "@/lib/catalog/types";
+import { packHref, packQuestionCount, packs } from "@/lib/packs";
 
 export const HERRINGTON = "herrington";
 const COURSE_ID = "herrington-g9-igcse-math";
@@ -83,6 +84,26 @@ const lessons: Resource[] = Object.keys(CHAPTER_LESSON_TOPICS).map((k) => {
   };
 });
 
+/** Date each weekly pack went live (drives "Recently added"); falls back to the week start. */
+const PACK_ADDED: Record<string, string> = { "g9-2026-12-07": "2026-12-09" };
+
+/** Weekly Student Packs (src/lib/packs): one resource per week, filed under its first chapter. */
+const weeklyPacks: Resource[] = packs.map((p) => ({
+  id: `herrington-g9-pack-${p.weekStart}`,
+  kind: "worksheet",
+  title: `Student Pack: ${p.title} (${p.week})`,
+  description: `Chapters ${p.chapters.join(" and ")}. ${p.lessons.length} daily lessons with key ideas, worked examples, practice sets, challenges, repeat practice and homework, plus a Friday quiz.`,
+  courseId: COURSE_ID,
+  unitId: `chapter-${p.chapters[0]}`,
+  href: packHref(p.id),
+  status: "available",
+  hasAnswers: true,
+  printable: true,
+  calculator: false,
+  questionCount: packQuestionCount(p),
+  addedOn: PACK_ADDED[p.id] ?? p.weekStart,
+}));
+
 const herrington: ContentPack = {
   curricula: [
     {
@@ -123,7 +144,7 @@ const herrington: ContentPack = {
       status: "available",
     },
   ],
-  resources: lessons,
+  resources: [...lessons, ...weeklyPacks],
 };
 
 export default herrington;
