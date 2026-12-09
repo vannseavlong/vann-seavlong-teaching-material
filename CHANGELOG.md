@@ -2,6 +2,12 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-09 [Web] New og:image (social share card)
+- Owner: SNLRLONG · Task: none (small change) · Commit: f6a829c
+- Share image for links (Open Graph and Twitter) now matches the home hero: light graph paper, sine and parabola, faint maths symbols, logo, homepage headline, a FormulaBox-style quadratic formula card, course chips (IB Diploma, AIA, IGCSE, Grade 10) and author.
+- Uses Inter (subset, bundled in `src/app/_og/`) and KaTeX fonts.
+- Needs: none
+
 ## 2026-12-09 [Web] Herrington Grade 9: weekly Student Pack pages (web + A4)
 - Owner: SNLRLONG · Task: Tasks/5-done/Web-herrington-g9-pack.md · Commit: 8519d85 (PR #20)
 - Week of 7 to 11 Dec 2026 Student Pack at `/igcse/packs/g9-2026-12-07`: cover, 5 lesson pages, Friday quiz and whole-pack view, built from `data.py` via `scripts/packs/export_pack.py`.
