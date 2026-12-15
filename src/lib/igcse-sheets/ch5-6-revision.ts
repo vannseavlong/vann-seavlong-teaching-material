@@ -27,7 +27,7 @@ const paper: AiReviewPaper = {
       "Check the answers only after you finish a section.",
       "(E) marks Extended content.",
     ],
-    backHref: "/courses/herrington-g9-igcse-math#chapter-5",
+    backHref: "/courses/herrington-g9-igcse-math",
     backLabel: "← Back to course",
   },
 

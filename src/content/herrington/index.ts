@@ -65,7 +65,7 @@ const units: Unit[] = CHAPTERS.map(([title, summary, area], i) => {
     title,
     description: `${summary} Syllabus area: ${area}.`,
     topics: topics.map(([id, t]) => ({ id, title: t, href: `${lessonHref(n)}#${id}` })),
-    status: topics.length > 0 || igcseSheets.some((s) => s.chapters.includes(n)) ? "available" : "coming-soon",
+    status: topics.length > 0 ? "available" : "coming-soon",
   };
 });
 
@@ -106,14 +106,13 @@ const weeklyPacks: Resource[] = packsFor("igcse").map((p) => ({
   addedOn: PACK_ADDED[p.id] ?? p.weekStart,
 }));
 
-/** Practice sheets (src/lib/igcse-sheets), filed under their first chapter. */
-const sheets: Resource[] = igcseSheets.map(({ chapters, addedOn, calculator, paper }) => ({
+/** Practice worksheets (src/lib/igcse-sheets): course-level, not filed under a chapter. */
+const sheets: Resource[] = igcseSheets.map(({ addedOn, calculator, paper }) => ({
   id: `herrington-g9-${paper.slug}`,
   kind: "worksheet",
   title: paper.title,
-  description: `Chapters ${chapters.join(" and ")}: key vocabulary, explanations, solved examples and practice for each section, then mixed exam-style practice.`,
+  description: `${paper.topic}: key vocabulary, explanations, solved examples and practice for each section, then mixed exam-style practice.`,
   courseId: COURSE_ID,
-  unitId: `chapter-${chapters[0]}`,
   href: sheetHref(paper.slug),
   status: "available",
   marks: paperMarks(paper),
