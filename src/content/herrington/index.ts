@@ -5,6 +5,8 @@
 // To add a chapter lesson: build src/app/igcse/chapter-N/lesson/ and add its topics to CHAPTER_LESSON_TOPICS.
 import type { ContentPack, Resource, Unit } from "@/lib/catalog/types";
 import { hasGames, packHref, packQuestionCount, packsFor } from "@/lib/packs";
+import { igcseSheets, sheetHref } from "@/lib/igcse-sheets";
+import { paperMarks } from "@/lib/ai-review-papers/types";
 
 export const HERRINGTON = "herrington";
 const COURSE_ID = "herrington-g9-igcse-math";
@@ -63,7 +65,7 @@ const units: Unit[] = CHAPTERS.map(([title, summary, area], i) => {
     title,
     description: `${summary} Syllabus area: ${area}.`,
     topics: topics.map(([id, t]) => ({ id, title: t, href: `${lessonHref(n)}#${id}` })),
-    status: topics.length > 0 ? "available" : "coming-soon",
+    status: topics.length > 0 || igcseSheets.some((s) => s.chapters.includes(n)) ? "available" : "coming-soon",
   };
 });
 
@@ -102,6 +104,25 @@ const weeklyPacks: Resource[] = packsFor("igcse").map((p) => ({
   calculator: false,
   questionCount: packQuestionCount(p),
   addedOn: PACK_ADDED[p.id] ?? p.weekStart,
+}));
+
+/** Practice sheets (src/lib/igcse-sheets), filed under their first chapter. */
+const sheets: Resource[] = igcseSheets.map(({ chapters, addedOn, calculator, paper }) => ({
+  id: `herrington-g9-${paper.slug}`,
+  kind: "worksheet",
+  title: paper.title,
+  description: `Chapters ${chapters.join(" and ")}: key vocabulary, explanations, solved examples and practice for each section, then mixed exam-style practice.`,
+  courseId: COURSE_ID,
+  unitId: `chapter-${chapters[0]}`,
+  href: sheetHref(paper.slug),
+  status: "available",
+  marks: paperMarks(paper),
+  questionCount: paper.questions.length,
+  durationMinutes: paper.minutes,
+  calculator,
+  hasAnswers: true,
+  printable: true,
+  addedOn,
 }));
 
 const herrington: ContentPack = {
@@ -144,7 +165,7 @@ const herrington: ContentPack = {
       status: "available",
     },
   ],
-  resources: [...lessons, ...weeklyPacks],
+  resources: [...lessons, ...weeklyPacks, ...sheets],
 };
 
 export default herrington;

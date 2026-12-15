@@ -2,6 +2,12 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-15 [Web] Herrington Grade 9: Chapters 5 and 6 Revision Pack
+- Owner: SNLRLONG · Task: none (small change) · Commit: see git log
+- New practice sheet `/igcse/sheets/ch5-6-revision` from the printed class pack: vocabulary, explanation, solved examples and practice for 5.1 to 5.4 and 6.1 to 6.3, then mixed exam-style practice (26 marks). Show Answer per part, Export PDF.
+- Listed under Chapter 5 on the G9 IGCSE course page, `/practice` and search. New sheets: add a file in `src/lib/igcse-sheets/`.
+- Needs: none
+
 ## 2026-12-09 [Web] New og:image (social share card)
 - Owner: SNLRLONG · Task: none (small change) · Commit: f6a829c
 - Share image for links (Open Graph and Twitter) now matches the home hero: light graph paper, sine and parabola, faint maths symbols, logo, homepage headline, a FormulaBox-style quadratic formula card, course chips (IB Diploma, AIA, IGCSE, Grade 10) and author.
