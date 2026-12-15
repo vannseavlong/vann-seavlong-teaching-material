@@ -3,6 +3,8 @@ import Link from "next/link";
 import PrintButton from "./PrintButton";
 import ExportPdfButton from "./ExportPdfButton";
 import { AnswerReveal, AnswerToggleButton, MaskedAnswer, ShowAllAnswersButton } from "./AnswerReveal";
+import AnswerCheck from "./AnswerCheck";
+import type { AnswerCheckSpec } from "@/lib/answer-check";
 
 // ─── Shared building blocks for Review paper pages (exercise + answer sheet) ──
 // Used by src/app/review/[paper]/page.tsx. Keep this file dependency-free so
@@ -80,7 +82,7 @@ export function PartBlock({
 }
 
 /** Blank ruled working space + answer line. The worked solution (`answerId`) follows directly below via `AnswerPart`. */
-export function WorkSpace({ lines = 3, answerId }: { lines?: number; answerId?: string }) {
+export function WorkSpace({ lines = 3, answerId, check }: { lines?: number; answerId?: string; check?: AnswerCheckSpec }) {
   return (
     <div className="ml-10 mb-2">
       <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50/60 px-4 py-3 a4:rounded-none a4:border-0 a4:p-0 print:rounded-none print:border-0 print:p-0">
@@ -88,7 +90,12 @@ export function WorkSpace({ lines = 3, answerId }: { lines?: number; answerId?: 
           <div key={i} className="border-b border-slate-200 h-7 last:border-b-0" />
         ))}
       </div>
-      <div className="flex items-center gap-2 mt-2">
+      {check && answerId && (
+        <div className="mt-2">
+          <AnswerCheck spec={check} id={answerId} />
+        </div>
+      )}
+      <div className={`flex items-center gap-2 mt-2 ${check ? "hidden a4:flex print:flex" : ""}`}>
         <span className="text-xs font-bold text-navy-900">Answer:</span>
         <div className="flex-1 border-b-2 border-slate-300 h-6" />
       </div>

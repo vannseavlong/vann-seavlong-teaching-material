@@ -111,13 +111,34 @@ function ExplainBlockView({ b, index }: { b: ExplainBlock; index: number }) {
           <p className="text-sm font-medium text-navy-900 mb-2">
             <RichText text={ex.q} />
           </p>
-          <div className="space-y-1 text-sm text-slate-700">
-            {ex.steps.map((st, si) => (
-              <div key={si}>
-                <RichText text={st} />
-              </div>
-            ))}
-          </div>
+          {ex.key && (
+            <p className="text-xs text-slate-600 mb-2 rounded-md bg-white border border-slate-200 px-2.5 py-1.5">
+              <span className="font-semibold text-navy-900">Colour key: </span>
+              <RichText text={ex.key} />
+            </p>
+          )}
+          {ex.numbered ? (
+            <ol className="space-y-2 text-sm text-slate-700">
+              {ex.steps.map((st, si) => (
+                <li key={si} className="flex gap-2.5">
+                  <span className="mt-0.5 flex h-5 min-w-5 flex-shrink-0 items-center justify-center rounded-full bg-aa-primary px-1 text-[11px] font-bold text-white a4:bg-white a4:text-black a4:border a4:border-black">
+                    {si + 1}
+                  </span>
+                  <div className="min-w-0 flex-1 overflow-x-auto">
+                    <RichText text={st} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div className="space-y-1 text-sm text-slate-700">
+              {ex.steps.map((st, si) => (
+                <div key={si}>
+                  <RichText text={st} />
+                </div>
+              ))}
+            </div>
+          )}
           <p className="text-sm font-bold text-navy-900 mt-2">
             Answer: <RichText text={ex.answer} />
           </p>
@@ -232,7 +253,7 @@ export default function DataPaper({ paper }: { paper: AiReviewPaper }) {
                         <PartBlock letter={p.l} sub={p.sub} marks={p.marks}>
                           <RichText text={p.q} />
                         </PartBlock>
-                        <WorkSpace lines={p.lines ?? 3} answerId={id} />
+                        <WorkSpace lines={p.lines ?? 3} answerId={id} check={p.check} />
                       </div>
                       <AnswerPart id={id} letter={p.l} sub={p.sub} marks={p.marks} restate={p.restate}>
                         {p.steps.map((s, i) => (

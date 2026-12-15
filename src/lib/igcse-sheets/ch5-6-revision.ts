@@ -1,7 +1,13 @@
 import type { AiReviewPaper } from "@/lib/ai-review-papers/types";
 import { part } from "@/lib/ai-review-papers/build";
+import type { AnswerCheckSpec } from "@/lib/answer-check";
 
 const m = String.raw;
+
+// Colours for step-by-step worked examples (KaTeX \textcolor). Each example's key says what each colour marks.
+const B = (s: string) => m`\textcolor{#2563eb}{${s}}`; // blue
+const O = (s: string) => m`\textcolor{#ea580c}{${s}}`; // orange
+const G = (s: string) => m`\textcolor{#059669}{${s}}`; // green
 
 // Herrington Grade 9 IGCSE: Revision Pack for Chapters 5 and 6 (from the printed class pack).
 // Interleaved: each section's vocabulary, explanation and solved examples, then its practice,
@@ -20,11 +26,11 @@ const paper: AiReviewPaper = {
     heroCourse: "Grade 9 Cambridge IGCSE Mathematics",
     sheetCourse: "Cambridge IGCSE Mathematics 0580",
     sheetLevel: "Grade 9 Revision: Chapters 5 and 6",
-    note: "Revise one topic at a time: learn the vocabulary, read the explanation, cover and retry the solved examples, then do the practice. Tap Show Answer only after you finish.",
+    note: "Revise one topic at a time: learn the vocabulary, read the explanation, cover and retry the solved examples, then do the practice. Type each answer and press Check; tap Show Answer for the worked solution.",
     instructions: [
       "Revise one topic at a time: vocabulary, explanation, solved examples, then practice.",
       "Try every question without a calculator first, and show your working.",
-      "Check the answers only after you finish a section.",
+      "On the website, type each answer in the box and press Check. Use Show Answer for the worked solution.",
       "(E) marks Extended content.",
     ],
     backHref: "/courses/herrington-g9-igcse-math",
@@ -56,17 +62,38 @@ const paper: AiReviewPaper = {
       examples: [
         {
           q: m`Simplify \(\dfrac{84}{126}\).`,
-          steps: [m`The HCF of 84 and 126 is 42, so \(\dfrac{84}{126} = \dfrac{84 \div 42}{126 \div 42}\).`],
+          numbered: true,
+          key: m`\(${B(m`\text{HCF}`)}\) is what you divide by; \(${O(m`\text{result}`)}\) is the simplified fraction.`,
+          steps: [
+            m`Write each number as a product of primes: \(84 = 2^2 \times 3 \times 7\) and \(126 = 2 \times 3^2 \times 7\).`,
+            m`The HCF uses the shared primes with the lower powers: \(2 \times 3 \times 7 = ${B(m`42`)}\).`,
+            m`Divide the top and the bottom by the HCF: \(\dfrac{84 \div ${B(m`42`)}}{126 \div ${B(m`42`)}} = \dfrac{${O(m`2`)}}{${O(m`3`)}}\).`,
+            "Check: 2 and 3 have no common factor except 1, so the fraction is in simplest form.",
+          ],
           answer: m`\(\tfrac23\)`,
         },
         {
           q: m`Write \(3\tfrac47\) as an improper fraction, and \(\tfrac{47}{9}\) as a mixed number.`,
-          steps: [m`\(3\tfrac47 = \dfrac{3 \times 7 + 4}{7} = \dfrac{25}{7}\)`, m`\(47 \div 9 = 5\) remainder 2, so \(\dfrac{47}{9} = 5\tfrac29\).`],
+          numbered: true,
+          key: m`\(${B(m`\text{whole number}`)}\), \(${G(m`\text{numerator}`)}\), \(${O(m`\text{denominator}`)}\).`,
+          steps: [
+            m`Multiply the whole number by the denominator: \(${B(m`3`)} \times ${O(m`7`)} = 21\).`,
+            m`Add the numerator: \(21 + ${G(m`4`)} = 25\). Keep the same denominator: \(${B(m`3`)}\tfrac{${G(m`4`)}}{${O(m`7`)}} = \dfrac{25}{${O(m`7`)}}\).`,
+            m`For \(\tfrac{47}{9}\), divide the top by the bottom: \(47 \div ${O(m`9`)} = ${B(m`5`)}\) remainder \(${G(m`2`)}\).`,
+            m`The quotient is the whole number and the remainder goes over the same denominator: \(\tfrac{47}{9} = ${B(m`5`)}\tfrac{${G(m`2`)}}{${O(m`9`)}}\).`,
+          ],
           answer: m`\(\tfrac{25}{7}\) and \(5\tfrac29\)`,
         },
         {
           q: m`Write \(\tfrac58,\ \tfrac{7}{12},\ \tfrac23\) in ascending order.`,
-          steps: [m`With denominator 24 they are \(\tfrac{15}{24},\ \tfrac{14}{24},\ \tfrac{16}{24}\).`],
+          numbered: true,
+          key: m`\(${B(m`\text{common denominator}`)}\), \(${O(m`\text{new numerators}`)}\).`,
+          steps: [
+            m`Find the lowest common denominator of 8, 12 and 3: the smallest number all three divide into is \(${B(m`24`)}\).`,
+            m`Rewrite each fraction over \(${B(m`24`)}\): \(\tfrac58 = \tfrac{5 \times 3}{8 \times 3} = \tfrac{${O(m`15`)}}{${B(m`24`)}}\), \(\tfrac{7}{12} = \tfrac{${O(m`14`)}}{${B(m`24`)}}\), \(\tfrac23 = \tfrac{${O(m`16`)}}{${B(m`24`)}}\).`,
+            m`With the same denominator, compare the numerators: \(${O(m`14`)} < ${O(m`15`)} < ${O(m`16`)}\).`,
+            "Write the original fractions in that order.",
+          ],
           answer: m`\(\tfrac{7}{12},\ \tfrac58,\ \tfrac23\)`,
         },
       ],
@@ -92,22 +119,47 @@ const paper: AiReviewPaper = {
       examples: [
         {
           q: m`Work out \(2\tfrac13 + 1\tfrac34\).`,
-          steps: [m`\[\tfrac73 + \tfrac74 = \tfrac{28}{12} + \tfrac{21}{12} = \tfrac{49}{12}\]`],
+          numbered: true,
+          key: m`\(${B(m`\text{common denominator}`)}\), \(${O(m`\text{numerators}`)}\), \(${G(m`\text{whole number}`)}\).`,
+          steps: [
+            m`Change mixed numbers to improper fractions: \(2\tfrac13 = \tfrac73\) and \(1\tfrac34 = \tfrac74\).`,
+            m`The lowest common denominator of 3 and 4 is \(${B(m`12`)}\): \(\tfrac{7 \times 4}{3 \times 4} + \tfrac{7 \times 3}{4 \times 3} = \tfrac{${O(m`28`)}}{${B(m`12`)}} + \tfrac{${O(m`21`)}}{${B(m`12`)}}\).`,
+            m`Add the numerators only; the denominator stays \(${B(m`12`)}\): \(\tfrac{${O(m`28`)} + ${O(m`21`)}}{${B(m`12`)}} = \tfrac{49}{${B(m`12`)}}\).`,
+            m`Change back to a mixed number: \(49 \div 12 = ${G(m`4`)}\) remainder 1, so \(${G(m`4`)}\tfrac{1}{12}\).`,
+          ],
           answer: m`\(4\tfrac{1}{12}\)`,
         },
         {
           q: m`Work out \(\tfrac{8}{15} \times \tfrac{25}{32}\).`,
-          steps: [m`Cancel 8 with 32, and 25 with 15: \(\tfrac13 \times \tfrac54\).`],
+          numbered: true,
+          key: m`\(${B(m`\text{first cancel (by 8)}`)}\), \(${O(m`\text{second cancel (by 5)}`)}\).`,
+          steps: [
+            m`Cancel \(${B(m`8`)}\) with \(${B(m`32`)}\) (divide both by 8): \(\tfrac{${B(m`1`)}}{15} \times \tfrac{25}{${B(m`4`)}}\).`,
+            m`Cancel \(${O(m`25`)}\) with \(${O(m`15`)}\) (divide both by 5): \(\tfrac{1}{${O(m`3`)}} \times \tfrac{${O(m`5`)}}{4}\).`,
+            m`Multiply tops and multiply bottoms: \(\tfrac{1 \times 5}{3 \times 4} = \tfrac{5}{12}\).`,
+          ],
           answer: m`\(\tfrac{5}{12}\)`,
         },
         {
           q: m`Work out \(3\tfrac12 \div 1\tfrac34\).`,
-          steps: [m`\[\tfrac72 \div \tfrac74 = \tfrac72 \times \tfrac47 = 2\]`],
+          numbered: true,
+          key: m`\(${B(m`\text{reciprocal}`)}\) of the second fraction.`,
+          steps: [
+            m`Change to improper fractions: \(\tfrac72 \div \tfrac74\).`,
+            m`Keep the first fraction, change \(\div\) to \(\times\), and flip the second: \(\tfrac72 \times ${B(m`\tfrac47`)}\).`,
+            m`Cancel 7 with 7, and 2 with 4: \(\tfrac{1}{1} \times \tfrac{2}{1} = 2\).`,
+          ],
           answer: "2",
         },
         {
           q: m`Work out \(\left(\tfrac23 - \tfrac14\right) \div \tfrac56\).`,
-          steps: [m`Brackets first: \(\tfrac{8}{12} - \tfrac{3}{12} = \tfrac{5}{12}\).`, m`Then \(\tfrac{5}{12} \times \tfrac65 = \tfrac12\).`],
+          numbered: true,
+          key: m`\(${B(m`\text{brackets result}`)}\), \(${O(m`\text{reciprocal}`)}\).`,
+          steps: [
+            m`Brackets first, with common denominator 12: \(\tfrac{8}{12} - \tfrac{3}{12} = ${B(m`\tfrac{5}{12}`)}\).`,
+            m`Divide by multiplying by the reciprocal: \(${B(m`\tfrac{5}{12}`)} \times ${O(m`\tfrac65`)}\).`,
+            m`Cancel 5 with 5, and 6 with 12: \(\tfrac{1}{2} \times \tfrac{1}{1} = \tfrac12\).`,
+          ],
           answer: m`\(\tfrac12\)`,
         },
       ],
@@ -134,13 +186,40 @@ const paper: AiReviewPaper = {
         m`Percentage change, where the change is compared with the original value: \[\text{percentage change} = \frac{\text{change}}{\text{original}} \times 100\]`,
       ],
       examples: [
-        { q: "Find 35% of 480.", steps: [m`\(0.35 \times 480 = 168\)`], answer: "168" },
-        { q: m`A price rises from $80 to $92. Find the percentage increase.`, steps: [m`Change \(= 12\), so \(\tfrac{12}{80} \times 100 = 15\).`], answer: "15%" },
-        { q: m`Decrease $250 by 12%.`, steps: [m`\(250 \times 0.88 = 220\)`], answer: m`$220` },
         {
-          q: m`After a 20% discount, shoes cost $64. Find the original price.`,
-          steps: [m`$64 is 80% of the original, so \(64 \div 0.8 = 80\).`],
-          answer: m`$80`,
+          q: "Find 35% of 480.",
+          numbered: true,
+          key: m`\(${B(m`\text{decimal}`)}\), \(${O(m`\text{amount}`)}\).`,
+          steps: [m`Change the percentage to a decimal: \(35 \div 100 = ${B(m`0.35`)}\).`, m`Multiply: \(${B(m`0.35`)} \times ${O(m`480`)} = 168\).`],
+          answer: "168",
+        },
+        {
+          q: "A price rises from $80 to $92. Find the percentage increase.",
+          numbered: true,
+          key: m`\(${B(m`\text{change}`)}\), \(${O(m`\text{original}`)}\).`,
+          steps: [
+            m`Find the change: \(92 - ${O(m`80`)} = ${B(m`12`)}\).`,
+            m`Compare the change with the original value: \(\dfrac{${B(m`12`)}}{${O(m`80`)}} \times 100 = 15\).`,
+          ],
+          answer: "15%",
+        },
+        {
+          q: "Decrease $250 by 12%.",
+          numbered: true,
+          key: m`\(${B(m`\text{multiplier}`)}\).`,
+          steps: [m`A decrease of 12% leaves \(100\% - 12\% = 88\%\), so the multiplier is \(${B(m`0.88`)}\).`, m`Multiply: \(250 \times ${B(m`0.88`)} = 220\).`],
+          answer: "$220",
+        },
+        {
+          q: "After a 20% discount, shoes cost $64. Find the original price.",
+          numbered: true,
+          key: m`\(${B(m`\text{multiplier}`)}\), \(${O(m`\text{new price}`)}\).`,
+          steps: [
+            m`After a 20% discount you pay 80% of the price, so the multiplier is \(${B(m`0.8`)}\).`,
+            m`Original \(\times ${B(m`0.8`)} = ${O(m`64`)}\). Undo the multiplication by dividing: \(${O(m`64`)} \div ${B(m`0.8`)} = 80\).`,
+            m`Check: \(80 \times 0.8 = 64\). Do not take 20% of $64: the 20% is of the original price.`,
+          ],
+          answer: "$80",
         },
       ],
     },
@@ -166,22 +245,45 @@ const paper: AiReviewPaper = {
       examples: [
         {
           q: "Write 45 200 000 and 0.000 306 in standard form.",
-          steps: ["Move the decimal point until the number part is between 1 and 10, and count the places."],
+          numbered: true,
+          key: m`\(${B(m`a`)}\) is between 1 and 10; \(${O(m`n`)}\) counts the places the point moves.`,
+          steps: [
+            m`Put the point after the first non-zero digit: \(${B(m`4.52`)}\). The point moves 7 places, and the number is large, so \(${O(m`n = 7`)}\): \(${B(m`4.52`)} \times 10^{${O(m`7`)}}\).`,
+            m`For 0.000 306 the first non-zero digit gives \(${B(m`3.06`)}\). The point moves 4 places, and the number is less than 1, so \(${O(m`n = -4`)}\): \(${B(m`3.06`)} \times 10^{${O(m`-4`)}}\).`,
+          ],
           answer: m`\(4.52 \times 10^7\) and \(3.06 \times 10^{-4}\)`,
         },
         {
           q: m`Work out \((3 \times 10^5) \times (4 \times 10^{-2})\).`,
-          steps: [m`\[(3 \times 4) \times 10^{5 + (-2)} = 12 \times 10^3\]`, m`12 is not between 1 and 10: \(12 \times 10^3 = 1.2 \times 10^4\).`],
+          numbered: true,
+          key: m`\(${B(m`\text{number parts}`)}\), \(${O(m`\text{powers of 10}`)}\).`,
+          steps: [
+            m`Group the parts: \((${B(m`3`)} \times ${B(m`4`)}) \times (${O(m`10^5`)} \times ${O(m`10^{-2}`)})\).`,
+            m`Multiply the numbers and add the powers: \(${B(m`12`)} \times 10^{${O(m`5 + (-2)`)}} = ${B(m`12`)} \times 10^{${O(m`3`)}}\).`,
+            m`12 is not between 1 and 10: \(12 = 1.2 \times 10^1\), so the answer is \(1.2 \times 10^{3 + 1} = 1.2 \times 10^4\).`,
+          ],
           answer: m`\(1.2 \times 10^4\)`,
         },
         {
           q: m`Work out \((8.4 \times 10^7) \div (2.1 \times 10^3)\).`,
-          steps: [m`\[(8.4 \div 2.1) \times 10^{7-3} = 4 \times 10^4\]`],
+          numbered: true,
+          key: m`\(${B(m`\text{number parts}`)}\), \(${O(m`\text{powers of 10}`)}\).`,
+          steps: [
+            m`Divide the numbers: \(${B(m`8.4 \div 2.1 = 4`)}\).`,
+            m`Subtract the powers: \(10^{${O(m`7 - 3`)}} = 10^{${O(m`4`)}}\).`,
+            m`\(${B(m`4`)} \times 10^{${O(m`4`)}}\): 4 is between 1 and 10, so this is in standard form.`,
+          ],
           answer: m`\(4 \times 10^4\)`,
         },
         {
           q: m`Work out \(5.6 \times 10^4 + 7 \times 10^3\).`,
-          steps: [m`\[5.6 \times 10^4 + 0.7 \times 10^4 = 6.3 \times 10^4\]`],
+          numbered: true,
+          key: m`\(${B(m`\text{rewritten term}`)}\) with the same power \(${O(m`10^4`)}\).`,
+          steps: [
+            m`Write both with the same power of 10: \(7 \times 10^3 = ${B(m`0.7`)} \times ${O(m`10^4`)}\).`,
+            m`Add the number parts: \(5.6 + ${B(m`0.7`)} = 6.3\).`,
+            m`Keep the power: \(6.3 \times ${O(m`10^4`)}\).`,
+          ],
           answer: m`\(6.3 \times 10^4\)`,
         },
       ],
@@ -209,12 +311,47 @@ const paper: AiReviewPaper = {
         "Step 5: substitute your answer back to check it.",
       ],
       examples: [
-        { q: m`Solve \(5x - 7 = 18\).`, steps: [m`\(5x = 25\)`], answer: m`\(x = 5\)` },
-        { q: m`Solve \(7x + 4 = 3x + 24\).`, steps: [m`\(7x - 3x = 24 - 4\), so \(4x = 20\).`], answer: m`\(x = 5\)` },
-        { q: m`Solve \(3(2x - 1) = 4(x + 3)\).`, steps: [m`\(6x - 3 = 4x + 12\), then \(2x = 15\).`], answer: m`\(x = 7.5\)` },
+        {
+          q: m`Solve \(5x - 7 = 18\).`,
+          numbered: true,
+          key: m`\(${B(m`\text{done to both sides}`)}\).`,
+          steps: [m`Undo \(-7\) by adding 7 to both sides: \(5x = 18 ${B(m`+ 7`)} = 25\).`, m`Undo \(\times 5\) by dividing both sides by 5: \(x = 25 ${B(m`\div 5`)} = 5\).`, m`Check: \(5(5) - 7 = 18\). ✓`],
+          answer: m`\(x = 5\)`,
+        },
+        {
+          q: m`Solve \(7x + 4 = 3x + 24\).`,
+          numbered: true,
+          key: m`\(${B(m`x\text{ terms}`)}\), \(${O(m`\text{numbers}`)}\).`,
+          steps: [
+            m`Subtract \(3x\) from both sides to collect the \(x\) terms on the left: \(${B(m`7x - 3x`)} + 4 = 24\), so \(${B(m`4x`)} + 4 = 24\).`,
+            m`Subtract 4 from both sides: \(${B(m`4x`)} = ${O(m`24 - 4`)} = ${O(m`20`)}\).`,
+            m`Divide by 4: \(x = 5\).`,
+            m`Check: \(7(5) + 4 = 39\) and \(3(5) + 24 = 39\). ✓`,
+          ],
+          answer: m`\(x = 5\)`,
+        },
+        {
+          q: m`Solve \(3(2x - 1) = 4(x + 3)\).`,
+          numbered: true,
+          key: m`\(${B(m`x\text{ terms}`)}\), \(${O(m`\text{numbers}`)}\).`,
+          steps: [
+            m`Expand both brackets: \(${B(m`6x`)} ${O(m`- 3`)} = ${B(m`4x`)} ${O(m`+ 12`)}\).`,
+            m`Collect \(x\) on the left and numbers on the right: \(${B(m`6x - 4x`)} = ${O(m`12 + 3`)}\), so \(2x = 15\).`,
+            m`Divide by 2: \(x = 7.5\).`,
+            m`Check: \(3(15 - 1) = 42\) and \(4(7.5 + 3) = 42\). ✓`,
+          ],
+          answer: m`\(x = 7.5\)`,
+        },
         {
           q: m`Solve \(\dfrac{x + 2}{3} + \dfrac{x + 1}{4} = 5\).`,
-          steps: [m`Multiply by 12: \(4(x + 2) + 3(x + 1) = 60\).`, m`Then \(7x + 11 = 60\), so \(7x = 49\).`],
+          numbered: true,
+          key: m`\(${B(m`\text{LCD} = 12`)}\) multiplies every term.`,
+          steps: [
+            m`The lowest common denominator of 3 and 4 is 12. Multiply every term by \(${B(m`12`)}\): \(${B(m`12`)} \times \dfrac{x + 2}{3} = 4(x + 2)\), \(${B(m`12`)} \times \dfrac{x + 1}{4} = 3(x + 1)\), \(${B(m`12`)} \times 5 = 60\).`,
+            m`So \(4(x + 2) + 3(x + 1) = 60\). Expand: \(4x + 8 + 3x + 3 = 60\).`,
+            m`Collect like terms: \(7x + 11 = 60\), so \(7x = 49\) and \(x = 7\).`,
+            m`Check: \(\tfrac93 + \tfrac84 = 3 + 2 = 5\). ✓`,
+          ],
           answer: m`\(x = 7\)`,
         },
       ],
@@ -241,19 +378,60 @@ const paper: AiReviewPaper = {
       },
       points: ["Expand your answer to check it.", m`To solve a quadratic equal to 0, factorise, then set each bracket equal to 0.`],
       examples: [
-        { q: m`Factorise fully \(12x + 18\) and \(15a^2b - 10ab^2\).`, steps: ["HCFs are 6 and 5ab."], answer: m`\(6(2x + 3)\) and \(5ab(3a - 2b)\)` },
-        { q: m`Factorise fully \(6x^3 - 9x^2 + 3xy\).`, steps: ["The HCF is 3x."], answer: m`\(3x(2x^2 - 3x + y)\)` },
+        {
+          q: m`Factorise fully \(12x + 18\) and \(15a^2b - 10ab^2\).`,
+          numbered: true,
+          key: m`\(${B(m`\text{HCF}`)}\) goes outside the bracket; \(${O(m`\text{what is left}`)}\) goes inside.`,
+          steps: [
+            m`The HCF of 12 and 18 is \(${B(m`6`)}\). Divide each term: \(12x \div 6 = ${O(m`2x`)}\), \(18 \div 6 = ${O(m`3`)}\). So \(12x + 18 = ${B(m`6`)}(${O(m`2x + 3`)})\).`,
+            m`For \(15a^2b - 10ab^2\): numbers HCF 5, and both terms contain \(a\) and \(b\), so the HCF is \(${B(m`5ab`)}\).`,
+            m`Divide each term: \(15a^2b \div 5ab = ${O(m`3a`)}\), \(10ab^2 \div 5ab = ${O(m`2b`)}\). So \(${B(m`5ab`)}(${O(m`3a - 2b`)})\).`,
+          ],
+          answer: m`\(6(2x + 3)\) and \(5ab(3a - 2b)\)`,
+        },
+        {
+          q: m`Factorise fully \(6x^3 - 9x^2 + 3xy\).`,
+          numbered: true,
+          key: m`\(${B(m`\text{HCF}`)}\), \(${O(m`\text{terms left inside}`)}\).`,
+          steps: [
+            m`HCF of 6, 9 and 3 is 3, and every term contains \(x\): HCF \(= ${B(m`3x`)}\).`,
+            m`Divide each term by \(${B(m`3x`)}\): \(${O(m`2x^2`)}\), \(${O(m`-3x`)}\), \(${O(m`+y`)}\).`,
+            m`Write \(${B(m`3x`)}(${O(m`2x^2 - 3x + y`)})\). Expand to check: \(6x^3 - 9x^2 + 3xy\). ✓`,
+          ],
+          answer: m`\(3x(2x^2 - 3x + y)\)`,
+        },
         {
           q: m`(E) Factorise \(2xy - 6x - 5y + 15\).`,
-          steps: [m`\[2x(y - 3) - 5(y - 3)\]`],
+          numbered: true,
+          key: m`\(${B(m`\text{first pair's factor}`)}\), \(${O(m`\text{second pair's factor}`)}\), \(${G(m`\text{common bracket}`)}\).`,
+          steps: [
+            m`Split into two pairs: \((2xy - 6x) + (-5y + 15)\).`,
+            m`Factorise each pair: \(${B(m`2x`)}${G(m`(y - 3)`)} ${O(m`- 5`)}${G(m`(y - 3)`)}\). Take \(-5\) out so the brackets match.`,
+            m`Take out the common bracket: \(${G(m`(y - 3)`)}(${B(m`2x`)} ${O(m`- 5`)})\).`,
+          ],
           answer: m`\((y - 3)(2x - 5)\)`,
         },
         {
           q: m`(E) Factorise \(x^2 + 7x + 12\) and \(x^2 - 2x - 15\).`,
-          steps: [m`3 and 4 multiply to 12 and add to 7. \(-5\) and 3 multiply to \(-15\) and add to \(-2\).`],
+          numbered: true,
+          key: m`Two numbers that multiply to \(${B(m`c`)}\) and add to \(${O(m`b`)}\).`,
+          steps: [
+            m`For \(x^2 ${O(m`+ 7`)}x ${B(m`+ 12`)}\): \(3 \times 4 = ${B(m`12`)}\) and \(3 + 4 = ${O(m`7`)}\), so \((x + 3)(x + 4)\).`,
+            m`For \(x^2 ${O(m`- 2`)}x ${B(m`- 15`)}\): \(-5 \times 3 = ${B(m`-15`)}\) and \(-5 + 3 = ${O(m`-2`)}\), so \((x - 5)(x + 3)\).`,
+            m`Check by expanding: \((x - 5)(x + 3) = x^2 + 3x - 5x - 15 = x^2 - 2x - 15\). ✓`,
+          ],
           answer: m`\((x + 3)(x + 4)\) and \((x - 5)(x + 3)\)`,
         },
-        { q: m`(E) Factorise \(x^2 - 49\).`, steps: [m`\(x^2 - 7^2\) is a difference of two squares.`], answer: m`\((x - 7)(x + 7)\)` },
+        {
+          q: m`(E) Factorise \(x^2 - 49\).`,
+          numbered: true,
+          key: m`\(${B(m`a`)}\) and \(${O(m`b`)}\) in \(a^2 - b^2 = (a - b)(a + b)\).`,
+          steps: [
+            m`Both terms are squares and they are subtracted: \(x^2 - 49 = ${B(m`x`)}^2 - ${O(m`7`)}^2\).`,
+            m`Use \(a^2 - b^2 = (a - b)(a + b)\) with \(a = ${B(m`x`)}\), \(b = ${O(m`7`)}\): \((${B(m`x`)} - ${O(m`7`)})(${B(m`x`)} + ${O(m`7`)})\).`,
+          ],
+          answer: m`\((x - 7)(x + 7)\)`,
+        },
       ],
     },
     {
@@ -276,17 +454,49 @@ const paper: AiReviewPaper = {
         "If the new subject appears twice, collect those terms on one side and factorise.",
       ],
       examples: [
-        { q: m`Make \(t\) the subject of \(v = u + at\).`, steps: [m`\(v - u = at\)`], answer: m`\(t = \dfrac{v - u}{a}\)` },
-        { q: m`Make \(r\) the subject of \(A = \pi r^2\), where \(r > 0\).`, steps: [m`\(r^2 = \dfrac{A}{\pi}\)`], answer: m`\(r = \sqrt{\dfrac{A}{\pi}}\)` },
-        { q: m`Make \(x\) the subject of \(y = \dfrac{x + 5}{3}\).`, steps: [m`\(3y = x + 5\)`], answer: m`\(x = 3y - 5\)` },
+        {
+          q: m`Make \(t\) the subject of \(v = u + at\).`,
+          numbered: true,
+          key: m`\(${B(m`\text{inverse operation, both sides}`)}\); \(${O(m`t`)}\) is the new subject.`,
+          steps: [m`Subtract \(u\) from both sides: \(v ${B(m`- u`)} = a${O(m`t`)}\).`, m`Divide both sides by \(a\): \(${O(m`t`)} = \dfrac{v - u}{${B(m`a`)}}\).`],
+          answer: m`\(t = \dfrac{v - u}{a}\)`,
+        },
+        {
+          q: m`Make \(r\) the subject of \(A = \pi r^2\), where \(r > 0\).`,
+          numbered: true,
+          key: m`\(${B(m`\text{inverse operation}`)}\); \(${O(m`r`)}\) is the new subject.`,
+          steps: [m`Divide both sides by \(\pi\): \(${O(m`r`)}^2 = \dfrac{A}{${B(m`\pi`)}}\).`, m`Undo the square with a square root. \(r\) is a length, so take the positive root: \(${O(m`r`)} = ${B(m`\sqrt{\dfrac{A}{\pi}}`)}\).`],
+          answer: m`\(r = \sqrt{\dfrac{A}{\pi}}\)`,
+        },
+        {
+          q: m`Make \(x\) the subject of \(y = \dfrac{x + 5}{3}\).`,
+          numbered: true,
+          key: m`\(${B(m`\text{inverse operation}`)}\); \(${O(m`x`)}\) is the new subject.`,
+          steps: [m`Clear the fraction: multiply both sides by 3: \(${B(m`3`)}y = ${O(m`x`)} + 5\).`, m`Subtract 5 from both sides: \(${O(m`x`)} = 3y ${B(m`- 5`)}\).`],
+          answer: m`\(x = 3y - 5\)`,
+        },
         {
           q: m`(E) Make \(l\) the subject of \(T = 2\pi\sqrt{\dfrac{l}{g}}\).`,
-          steps: [m`\(\dfrac{T}{2\pi} = \sqrt{\dfrac{l}{g}}\). Square both sides: \(\dfrac{T^2}{4\pi^2} = \dfrac{l}{g}\).`],
+          numbered: true,
+          key: m`\(${B(m`\text{inverse operation}`)}\); \(${O(m`l`)}\) is the new subject.`,
+          steps: [
+            m`Divide both sides by \(2\pi\): \(\dfrac{T}{${B(m`2\pi`)}} = \sqrt{\dfrac{${O(m`l`)}}{g}}\).`,
+            m`Square both sides to remove the root: \(\dfrac{T^2}{${B(m`4\pi^2`)}} = \dfrac{${O(m`l`)}}{g}\).`,
+            m`Multiply both sides by \(g\): \(${O(m`l`)} = \dfrac{${B(m`g`)}T^2}{4\pi^2}\).`,
+          ],
           answer: m`\(l = \dfrac{gT^2}{4\pi^2}\)`,
         },
         {
           q: m`(E) Make \(x\) the subject of \(y = \dfrac{x + 2}{x - 3}\).`,
-          steps: [m`\(y(x - 3) = x + 2\), then \(xy - x = 3y + 2\), then \(x(y - 1) = 3y + 2\).`],
+          numbered: true,
+          key: m`\(${O(m`x\text{ terms}`)}\) are collected, then \(x\) is \(${B(m`\text{factorised out}`)}\).`,
+          steps: [
+            m`Multiply both sides by \((x - 3)\): \(y(x - 3) = x + 2\).`,
+            m`Expand: \(${O(m`xy`)} - 3y = ${O(m`x`)} + 2\).`,
+            m`Collect the \(x\) terms on one side: \(${O(m`xy - x`)} = 3y + 2\).`,
+            m`Factorise out \(x\): \(${B(m`x(y - 1)`)} = 3y + 2\).`,
+            m`Divide by \((y - 1)\): \(x = \dfrac{3y + 2}{y - 1}\).`,
+          ],
           answer: m`\(x = \dfrac{3y + 2}{y - 1}\)`,
         },
       ],
@@ -470,5 +680,83 @@ const paper: AiReviewPaper = {
     },
   ],
 };
+
+// ─── Answer checks (web Check button), keyed by question number + part letter ──
+const num = (values: number[], extra: Partial<Extract<AnswerCheckSpec, { kind: "num" }>> = {}): AnswerCheckSpec => ({ kind: "num", values, ...extra });
+const simp = (v: number) => num([v], { form: "simplest" });
+const std = (v: number) => num([v], { form: "standard" });
+const expr = (answer: string, vars: string[], factorised = false): AnswerCheckSpec => ({ kind: "expr", answer, vars, factorised });
+const fac = (answer: string, vars: string[]) => expr(answer, vars, true);
+
+const CHECKS: Record<string, AnswerCheckSpec> = {
+  "1a": simp(3 / 4),
+  "1b": simp(2 / 3),
+  "1c": num([43 / 8], { form: "improper" }),
+  "1d": num([59 / 11], { form: "mixed" }),
+  "1e": num([27]),
+  "1f": num([13 / 20, 7 / 10, 3 / 4, 4 / 5], { ordered: true, hint: "Type the four fractions in order, separated by commas." }),
+  "2a": simp(19 / 24),
+  "2b": simp(23 / 15),
+  "2c": simp(9 / 2),
+  "2d": simp(3 / 2),
+  "2e": simp(2 / 3),
+  "2f": num([120], { hint: "Type the amount left in dollars." }),
+  "3a": num([37.5, 3 / 8], { form: "simplest", hint: "Type the percentage, then the fraction, separated by a comma." }),
+  "3b": num([117]),
+  "3c": num([45], { hint: "Type the percentage." }),
+  "3d": num([15], { hint: "Type the percentage." }),
+  "3e": num([450]),
+  "3f": num([400], { hint: "Type the rent in dollars." }),
+  "4a": std(7.08e6),
+  "4b": std(5.2e-5),
+  "4c": num([0.0039], { hint: "Type an ordinary number." }),
+  "4d": std(3e10),
+  "4e": std(3e-8),
+  "4f": std(5.8e5),
+  "4g": num([500], { hint: "Type the time in seconds (an ordinary number or standard form)." }),
+  "5a": num([6]),
+  "5b": num([-4]),
+  "5c": num([7]),
+  "5d": num([11]),
+  "5e": num([7]),
+  "5f": num([20]),
+  "5g": num([6, 75], { ordered: true, hint: "Type x, then the area in cm², separated by a comma." }),
+  "6a": fac("7(2y-3)", ["y"]),
+  "6b": fac("3x(3x+2)", ["x"]),
+  "6c": fac("4ab(2a-3+b)", ["a", "b"]),
+  "6d": fac("(p+2)(q+4)", ["p", "q"]),
+  "6e": fac("(c-2d)(3a+b)", ["a", "b", "c", "d"]),
+  "6f": fac("(x+4)(x+5)", ["x"]),
+  "6g": fac("(x-2)(x-6)", ["x"]),
+  "6h": fac("(x+7)(x-4)", ["x"]),
+  "6i": fac("(2x-5)(2x+5)", ["x"]),
+  "6j": num([4, -6], { hint: "Type both solutions, separated by a comma." }),
+  "6k": num([0, 7], { hint: "Type both solutions, separated by a comma." }),
+  "7a": expr("(y+7)/4", ["y"]),
+  "7b": expr("C/(2pi)", ["C"]),
+  "7c": expr("P/2-l", ["P", "l"]),
+  "7d": expr("V/(pi r^2)", ["V", "r"]),
+  "7e": expr("(v^2-u^2)/(2a)", ["v", "u", "a"]),
+  "7f": expr("(y^2-1)/3", ["y"]),
+  "7g": expr("(d-b)/(a-c)", ["a", "b", "c", "d"]),
+  "7h": expr("2p/(3-p)", ["p"]),
+  "8": simp(2 / 3),
+  "9": num([26460]),
+  "10": num([60], { hint: "Type the price in dollars." }),
+  "11": std(5e9),
+  "12": num([7]),
+  "13": fac("6xy(3x-4y)", ["x", "y"]),
+  "14": fac("(2x-y)(m+3)", ["m", "x", "y"]),
+  "15": fac("(x-5)(x+4)", ["x"]),
+  "16": expr("2A/h-b", ["A", "h", "b"]),
+  "17a": { kind: "eq", answer: "2x-7=61", vars: ["x"] },
+  "17b": num([34, 27], { ordered: true, hint: "Type Robert's age, then Hannah's, separated by a comma." }),
+};
+
+for (const q of paper.questions)
+  for (const p of q.parts) {
+    const c = CHECKS[`${q.n}${p.l === "•" ? "" : p.l}`];
+    if (c) p.check = c;
+  }
 
 export default paper;

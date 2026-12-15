@@ -2,6 +2,12 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-15 [Web] G9 IGCSE revision sheet: colour step-by-step examples and Check answers
+- Owner: SNLRLONG · Task: none (small change) · Commit: see git log
+- Every worked example on `/igcse/sheets/ch5-6-revision` is now numbered steps with colour-coded maths and a colour key.
+- Every practice part has an answer box with a Check button (web only; print and A4 keep the answer line). Checker in `src/lib/answer-check.ts`: numbers (fractions, mixed numbers, standard form, with form rules), algebra by numerical equivalence (factorised form required where asked), equations up to a multiple. Any paper part can opt in with `check`.
+- Needs: none
+
 ## 2026-12-15 [Web] Herrington Grade 9: Chapters 5 and 6 Revision Pack
 - Owner: SNLRLONG · Task: none (small change) · Commit: see git log
 - New practice sheet `/igcse/sheets/ch5-6-revision` from the printed class pack: vocabulary, explanation, solved examples and practice for 5.1 to 5.4 and 6.1 to 6.3, then mixed exam-style practice (26 marks). Show Answer per part, Export PDF.

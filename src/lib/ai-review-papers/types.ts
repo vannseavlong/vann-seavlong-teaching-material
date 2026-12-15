@@ -1,6 +1,7 @@
 // Types and helpers for the AI SL summative revision papers.
 // Text conventions (see RichText in DataPaper.tsx): \( ... \) inline KaTeX; \[ ... \] display KaTeX, either the whole string or inside text (renders on its own line).
 // Plain "$" is a dollar sign. `final` strings are plain text (no LaTeX).
+import type { AnswerCheckSpec } from "@/lib/answer-check";
 
 export type ReviewPart = {
   /** Part letter, or "•" for an unlettered question */
@@ -21,6 +22,8 @@ export type ReviewPart = {
   /** Plain-text final answer */
   final: string;
   note?: string;
+  /** Web answer box with a Check button (src/lib/answer-check.ts); print keeps the answer line */
+  check?: AnswerCheckSpec;
 };
 
 export type ReviewTable = {
@@ -75,7 +78,15 @@ export type PaperFrame = {
 };
 
 /** Worked example shown in full (not hidden) in an explanation block */
-export type ExplainExample = { q: string; steps: string[]; answer: string };
+export type ExplainExample = {
+  q: string;
+  steps: string[];
+  answer: string;
+  /** Show steps as numbered "Step n" rows */
+  numbered?: boolean;
+  /** Colour key shown above the steps (text with \( \) maths, e.g. coloured terms) */
+  key?: string;
+};
 
 /** Teaching block shown before the questions on an "Explain & Practice" sheet */
 export type ExplainBlock = {
