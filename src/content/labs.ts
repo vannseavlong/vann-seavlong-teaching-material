@@ -83,6 +83,24 @@ export const labs: Lab[] = [
     links: [{ label: "Grade 10 Physics: Motion worksheet", href: "/worksheets/physics-motion" }],
     addedOn: "2026-12-08",
   },
+  {
+    slug: "divide-it",
+    title: "Divide it: division game",
+    summary: "Deal sweets onto plates, then solve long division one step at a time: Divide, Multiply, Subtract, Bring down. Six levels with stars.",
+    subjectId: "mathematics",
+    courseIds: ["aia-g6-math"],
+    tags: ["Grade 6", "Division"],
+    notice: [
+      "Sharing equally: every plate gets one each round. Stop when there are fewer sweets left than plates.",
+      "The sweets left in the pile are the remainder. The remainder is always smaller than the number you divide by.",
+      "Long division repeats four steps: Divide, Multiply, Subtract, Bring down. Only the lit step is active.",
+      "If the number is too small to divide, write 0 in the answer and still bring down the next digit.",
+      "Check every answer: answer × divisor + remainder = the starting number.",
+    ],
+    links: [{ label: "Grade 6 Mathematics", href: "/courses/aia-g6-math" }],
+    externalHref: "/games/divide-it.html",
+    addedOn: "2026-12-17",
+  },
 ];
 
 export const getLab = (slug: string) => labs.find((l) => l.slug === slug);
