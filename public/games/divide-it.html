@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divide it</title>
+<meta name="claude:search" content="A tap-to-play division game for a Grade 6 learner. It starts with dealing sweets onto plates, adds leftovers, then teaches long division as a four-step loop (Divide, Multiply, Subtract, Bring down) with one step lit at a time, a number pad, picture hints and stars. Bright yellow board game look with big numbers and very little text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf3f,#1b2130);--board:light-dark(#fff,#262e40);--soft:light-dark(#fff6d6,#20283a);--ink:light-dark(#1d2433,#f3f5fa);--mut:light-dark(#8a8f9c,#8d97ab);--line:light-dark(#e6e1d3,#3a4458);
+--D:#2563eb;--M:#ea7a00;--S:#dc2626;--B:#16a34a;--Q:#c58a00;--cs:clamp(36px,10.5vw,54px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.3 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--D);outline-offset:2px}
+#app{max-width:560px;margin:0 auto;padding:12px 12px 28px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ib{width:46px;height:46px;border-radius:14px;background:var(--board);display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.ib svg{width:26px;height:26px}
+.dots{flex:1;display:flex;gap:6px;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.15)}
+.dots i.on{background:var(--B)}.dots i.cur{background:var(--board);outline:3px solid var(--ink)}
+#pip{width:52px;height:52px;transition:transform .2s}
+#pip.happy{transform:scale(1.18) rotate(-6deg)}#pip.sad{transform:translateY(4px) rotate(5deg)}
+.board{background:var(--board);border-radius:26px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.13)}
+h1{font-size:46px;line-height:1.05;margin:8px 0 2px;font-weight:800}
+.sub{font-size:20px;margin:0 0 14px;font-weight:700;opacity:.75}
+/* map */
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lv{background:var(--board);border-radius:22px;padding:12px 10px 10px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.13);display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.lv:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.13)}
+.lv .n{position:absolute;top:8px;left:10px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--board);font-weight:800;display:grid;place-items:center}
+.lv .pic{height:76px;display:grid;place-items:center;font-size:30px;font-weight:800}
+.lv .nm{font-weight:800;font-size:19px}
+.lv.next{outline:4px solid var(--B);animation:bob 1.6s ease-in-out infinite}
+.stars{display:flex;gap:2px;justify-content:center}.stars svg{width:24px;height:24px}
+.loopmini{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+/* step loop */
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.st{border-radius:16px;padding:6px 2px 4px;text-align:center;opacity:.35;transition:.25s;background:var(--soft)}
+.st b{display:grid;place-items:center;width:40px;height:40px;margin:0 auto;border-radius:50%;color:#fff;font-size:28px;font-weight:800;line-height:1}
+.st span{display:block;font-size:13px;font-weight:700;margin-top:2px;white-space:nowrap}
+.st.on{opacity:1;transform:scale(1.08);box-shadow:0 0 0 3px currentColor}
+.st.done{opacity:.6}
+.cD{color:var(--D)}.cM{color:var(--M)}.cS{color:var(--S)}.cB{color:var(--B)}
+.bD{background:var(--D)}.bM{background:var(--M)}.bS{background:var(--S)}.bB{background:var(--B)}
+/* prompt */
+.pr{display:flex;align-items:center;justify-content:center;gap:10px;font-size:38px;font-weight:800;min-height:62px;margin-bottom:6px}
+.pr .q{width:54px;height:54px;border:3px dashed currentColor;border-radius:12px;display:grid;place-items:center}
+.pr svg{width:44px;height:44px}
+.nDv{color:var(--D)}.nQ{color:var(--Q)}.nR{color:var(--B)}
+/* grid */
+.gwrap{display:flex;justify-content:center;padding:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(var(--c),var(--cs));grid-auto-rows:var(--cs)}
+.cl{display:grid;place-items:center;font-size:calc(var(--cs)*.72);font-weight:700;position:relative;border-radius:8px}
+.cl.dv{color:var(--D);justify-items:end;padding-right:8px}
+.cl.top{border-top:4px solid var(--ink);border-radius:0}
+.cl.first{border-left:4px solid var(--ink);border-top-left-radius:16px}
+.cl.qd{color:var(--Q)}
+.cl.ul{border-bottom:3px solid var(--ink);border-radius:0}
+.cl.mi{color:var(--mut);font-size:calc(var(--cs)*.5)}
+.cl.hl{background:light-dark(#dbe7ff,#24365e)}
+.cl.hl2{background:light-dark(#ffe6c7,#4a3418)}
+.cl.act{outline:3px dashed var(--ac);outline-offset:-5px;background:light-dark(#fffbe8,#2f3850);color:var(--ac)}
+.cl.act.blink:empty::after{content:"";width:3px;height:55%;background:var(--ac);animation:blink 1s steps(1) infinite}
+.cl.ghost{color:var(--mut)}
+.cl.rem{color:var(--B)}
+.cl.used{color:var(--mut)}
+.cl.pulse{color:var(--B);animation:glow 1s ease-in-out infinite;cursor:pointer}
+.cl.newin{animation:land .35s ease-out}
+.shake{animation:shake .4s}
+/* pad */
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.pad button{height:58px;border-radius:16px;background:var(--soft);font-size:30px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.pad svg{width:30px;height:30px;vertical-align:middle}
+.pad .hint{background:light-dark(#fff0a8,#4a4215)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:74px;border-radius:20px;color:#fff;font-size:28px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.2);margin-top:8px}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.big svg{width:38px;height:38px}
+.big:disabled{opacity:.4}
+/* hint panel */
+.hp{background:light-dark(#fff6c4,#3a3520);border-radius:18px;padding:10px;margin:4px 0 8px;animation:land .3s}
+.tt{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.tt div{min-width:46px;padding:2px 6px;border-radius:10px;background:var(--board);text-align:center;font-weight:800;font-size:20px;line-height:1.1}
+.tt small{display:block;font-size:13px;color:var(--mut)}
+.tt .ok{background:light-dark(#d5f5df,#1c4a2c)}.tt .no{opacity:.35;text-decoration:line-through}
+.tt .pick{outline:3px solid var(--B);animation:pop .9s infinite}
+.grp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.grp div{display:flex;gap:3px;padding:5px;border-radius:10px;background:var(--board)}
+.grp i,.blk i{width:12px;height:12px;border-radius:50%;background:var(--M);display:block}
+.blk{display:grid;grid-template-columns:repeat(10,14px);gap:3px;justify-content:center}
+.blk i{border-radius:3px;background:var(--B)}.blk i.x{background:var(--mut);opacity:.35}
+.hcap{text-align:center;font-weight:800;font-size:22px;margin-top:4px}
+/* share */
+.eqh{display:flex;justify-content:center;align-items:center;gap:10px;font-size:40px;font-weight:800}
+.eqh svg{width:36px;height:36px}
+.pile{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-height:56px;padding:8px;border-radius:18px;background:var(--soft);margin:8px 0}
+.pile button{width:44px;height:44px;padding:2px;transition:transform .15s}
+.pile button:active{transform:scale(.85)}
+.pile button.left{animation:pop 1s infinite;background:light-dark(#d5f5df,#1c4a2c);border-radius:50%}
+.pile svg{width:100%;height:100%}
+.plates{display:grid;grid-template-columns:repeat(var(--p),minmax(0,1fr));gap:8px}
+.pl{text-align:center}
+.pl .kid{width:44px;height:44px;margin:0 auto -4px;display:block}
+.pl .dish{min-height:62px;border-radius:50% / 40%;background:light-dark(#eef1f6,#323c52);border:3px solid light-dark(#cfd6e2,#47536d);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1px;padding:8px 6px}
+.pl .dish svg{width:24px;height:24px;animation:land .3s}
+.pl .ct{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:var(--Q);color:#fff;font-weight:800;font-size:22px;margin-top:4px}
+.pl .ct.pop{animation:pop .9s infinite}
+.ans{display:flex;align-items:center;justify-content:center;gap:8px;font-size:38px;font-weight:800;margin:10px 0 4px;flex-wrap:wrap}
+.box{min-width:60px;height:60px;padding:0 8px;border-radius:14px;border:3px dashed var(--mut);display:grid;place-items:center}
+.box.on{border-color:var(--Q);color:var(--Q);background:light-dark(#fffbe8,#2f3850)}
+.box.ok{border-style:solid;border-color:var(--B);color:var(--B)}
+.box.r.on{border-color:var(--B);color:var(--B)}
+.box.ghost{color:var(--mut)}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgba(10,14,25,.55);display:grid;place-items:center;padding:16px;z-index:5;animation:fade .2s}
+.card{background:var(--board);border-radius:28px;padding:20px 18px;text-align:center;width:min(420px,100%);animation:land .35s}
+.card .stars svg{width:62px;height:62px}
+.card .res{font-size:42px;font-weight:800;margin:6px 0}
+.card .chk{font-size:24px;font-weight:700;color:var(--B);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.card .chk svg{width:28px;height:28px}
+.row2{display:flex;gap:10px}.row2 .big{flex:1}
+.conf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:6;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes pop{50%{transform:scale(1.15)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes glow{50%{background:light-dark(#c9f2d6,#1c4a2c)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes land{from{transform:scale(.4);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:600px){#app{padding-top:24px}}
+</style>
+</head>
+<body>
+<div id="app"><h1>Divide it</h1></div>
+<script>
+{
+const app = document.getElementById('app');
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const KEY = 'divide-it-best-v1';
+const SWEETS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ec4899'];
+
+/* ---------- icons ---------- */
+const I = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>',
+  snd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12"/></svg>',
+  mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z" fill="#f5b700"/><rect x="8.5" y="18" width="7" height="2.2" rx="1" fill="#8a8f9c"/><rect x="9.5" y="21" width="5" height="1.8" rx=".9" fill="#8a8f9c"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>',
+  tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>',
+  hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-1.5V4a1.5 1.5 0 013 0v6m0-4.5a1.5 1.5 0 013 0V12m0-3.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-2a6 6 0 01-5-2.7L3.6 15a1.6 1.6 0 012.6-1.8L8 15"/></svg>'
+};
+const star = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="${on ? '#f5b700' : 'rgba(128,128,128,.25)'}" stroke="${on ? '#c58a00' : 'none'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const stars = (k, of = 3) => `<div class="stars">${Array.from({length: of}, (_, i) => star(i < k)).join('')}</div>`;
+const sweet = c => `<svg viewBox="0 0 40 40"><path d="M8 20L1 12v16zM32 20l7-8v16z" fill="${c}" opacity=".75"/><circle cx="20" cy="20" r="12" fill="${c}"/><path d="M13 14a9 9 0 0 1 9-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/></svg>`;
+const kid = i => {
+  const skin = ['#f6c79a', '#c98e5b', '#e8b07f', '#8d5a3b', '#f2d0b0', '#b97a4c'][i % 6];
+  const hair = ['#3b2a20', '#111', '#7a3e12', '#222', '#c58a00', '#4a2b14'][i % 6];
+  return `<svg class="kid" viewBox="0 0 48 48"><circle cx="24" cy="26" r="17" fill="${skin}"/><path d="M7 24a17 17 0 0 1 34 0c-4-6-10-8-17-8S11 18 7 24z" fill="${hair}"/><circle cx="18" cy="27" r="2.4" fill="#1d2433"/><circle cx="30" cy="27" r="2.4" fill="#1d2433"/><path d="M18 33q6 5 12 0" stroke="#1d2433" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+};
+const pipSvg = mood => `<svg id="pip" class="${mood || ''}" viewBox="0 0 60 60"><circle cx="30" cy="32" r="24" fill="#2563eb"/><circle cx="30" cy="36" r="14" fill="#8fb4ff"/><circle cx="21" cy="25" r="7" fill="#fff"/><circle cx="39" cy="25" r="7" fill="#fff"/><circle cx="22" cy="26" r="3.4" fill="#1d2433"/><circle cx="40" cy="26" r="3.4" fill="#1d2433"/><path d="M26 33l4 4 4-4z" fill="#f59e0b"/><path d="M12 14l6 6M48 14l-6 6" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/></svg>`;
+
+/* ---------- sound ---------- */
+let ac = null, soundOn = true;
+function tone(f, t = 0, type = 'sine', len = .22) {
+  if (!soundOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + t;
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(.16, s); g.gain.exponentialRampToValueAtTime(.001, s + len);
+    o.connect(g).connect(ac.destination); o.start(s); o.stop(s + len + .02);
+  } catch (e) {}
+}
+const sGood = () => { tone(660); tone(990, .09); };
+const sBad = () => tone(180, 0, 'square', .18);
+const sWin = () => [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .11, 'triangle', .3));
+const sTap = () => tone(520, 0, 'triangle', .08);
+
+/* ---------- levels ---------- */
+const LV = [
+  {nm: 'Share', kind: 'share', count: 4, gen() { const d = rnd(2, 4), q = rnd(2, 5); return {n: q * d, d}; }},
+  {nm: 'Leftovers', kind: 'share', count: 4, rem: true, gen() { const d = rnd(2, 4), q = rnd(2, 4); return {n: q * d + rnd(1, d - 1), d}; }},
+  {nm: '2 digits', kind: 'long', count: 3, gen() { for (;;) { const d = rnd(2, 4), q = rnd(11, Math.floor(99 / d)), n = q * d; if (Math.floor(n / 10) >= d) return {n, d}; } }},
+  {nm: '3 digits', kind: 'long', count: 3, gen() { const d = rnd(2, 9), q = rnd(Math.ceil(100 / d), Math.floor(999 / d)); return {n: q * d, d}; }},
+  {nm: 'Remainders', kind: 'long', count: 3, gen() { for (;;) { const d = rnd(3, 9), n = rnd(100, 999); if (n % d) return {n, d}; } }},
+  {nm: 'Boss', kind: 'long', count: 3, gen() {
+    for (;;) {
+      const d = rnd(3, 9); let q = rnd(Math.ceil(1000 / d), Math.floor(9999 / d));
+      if (Math.random() < .5) q -= (Math.floor(q / 10) % 10) * 10;
+      const n = q * d + rnd(0, d - 1);
+      if (n >= 1000 && n <= 9999) return {n, d};
+    }
+  }}
+];
+const MINI = ['share', 'left', '84÷4', '936÷4', '659÷6', '1856÷8'];
+
+let best = [];
+function loadBest(seed) {
+  best = Array.isArray(seed) ? seed : [];
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(s)) best = LV.map((_, i) => Math.max(best[i] || 0, s[i] || 0)); } catch (e) {}
+  best = LV.map((_, i) => best[i] || 0);
+}
+function saveBest() { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} }
+
+let G = null;
+const STEP = {
+  D: {nm: 'Divide', sym: '÷'},
+  M: {nm: 'Multiply', sym: '×'},
+  S: {nm: 'Subtract', sym: '−'},
+  B: {nm: 'Bring down', sym: '↓'}
+};
+
+/* ---------- shared UI ---------- */
+function topBar() {
+  const dots = G ? Array.from({length: G.lv.count}, (_, i) => `<i class="${i < G.k ? 'on' : i === G.k ? 'cur' : ''}"></i>`).join('') : '';
+  return `<div class="top"><button class="ib" id="bHome" aria-label="Levels">${I.home}</button><div class="dots">${dots}</div><button class="ib" id="bSnd" aria-label="Sound">${soundOn ? I.snd : I.mute}</button>${pipSvg()}</div>`;
+}
+function bindTop() {
+  document.getElementById('bHome').onclick = () => { G = null; renderMap(); };
+  document.getElementById('bSnd').onclick = e => { soundOn = !soundOn; e.currentTarget.innerHTML = soundOn ? I.snd : I.mute; };
+}
+let pipT;
+function pip(mood) {
+  const p = document.getElementById('pip'); if (!p) return;
+  p.setAttribute('class', mood); clearTimeout(pipT); pipT = setTimeout(() => p.setAttribute('class', ''), 700);
+}
+function shake(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+const starsFor = m => m === 0 ? 3 : m <= 2 ? 2 : 1;
+
+/* ---------- map ---------- */
+function miniPic(i) {
+  if (i === 0) return `<div style="display:flex;gap:2px">${[0, 1, 2].map(k => `<div style="width:30px">${kid(k)}</div>`).join('')}</div>`;
+  if (i === 1) return `<div style="display:flex;gap:2px;align-items:center">${[0, 1].map(k => `<div style="width:30px">${kid(k + 2)}</div>`).join('')}<div style="width:30px">${sweet('#22c55e')}</div></div>`;
+  const [a, b] = MINI[i].split('÷');
+  return `<span><span class="nDv">${b}</span><span style="border-left:3px solid currentColor;border-top:3px solid currentColor;border-top-left-radius:10px;padding:0 4px;margin-left:2px">${a}</span></span>`;
+}
+function renderMap() {
+  const nx = best.findIndex((b, i) => b < LV[i].count * 2);
+  app.innerHTML = `<div class="top"><div style="flex:1"></div><button class="ib" id="bSnd" aria-label="Sound">${soundOn ? I.snd : I.mute}</button>${pipSvg()}</div>
+  <h1>Divide it</h1><p class="sub">Pick a level</p>
+  <div class="map">${LV.map((L, i) => `<button class="lv ${i === nx ? 'next' : ''}" data-i="${i}"><span class="n">${i + 1}</span><div class="pic">${miniPic(i)}</div><div class="nm">${L.nm}</div>${stars(Math.round(best[i] / L.count))}</button>`).join('')}</div>
+  <div class="board" style="margin-top:14px"><div class="loop" style="margin:0">${'DMSB'.split('').map(t => `<div class="st on c${t}" style="transform:none;box-shadow:none"><b class="b${t}">${STEP[t].sym}</b><span>${STEP[t].nm}</span></div>`).join('')}</div></div>`;
+  document.getElementById('bSnd').onclick = e => { soundOn = !soundOn; e.currentTarget.innerHTML = soundOn ? I.snd : I.mute; };
+  app.querySelectorAll('.lv').forEach(b => b.onclick = () => startLevel(+b.dataset.i));
+}
+
+/* ---------- level flow ---------- */
+function startLevel(i) {
+  G = {li: i, lv: LV[i], k: 0, total: 0, seen: new Set()};
+  newProblem();
+}
+function newProblem() {
+  let p, tries = 0;
+  do { p = G.lv.gen(); } while (G.seen.has(p.n + '/' + p.d) && ++tries < 30);
+  G.seen.add(p.n + '/' + p.d);
+  Object.assign(G, p, {m: 0, typed: '', hint: 0, att: 0});
+  if (G.lv.kind === 'share') {
+    Object.assign(G, {pile: G.n, plates: Array(G.d).fill(0), nextP: 0, phase: 'deal', field: 'q', qOk: false, busy: false});
+    renderShare();
+  } else {
+    Object.assign(G, plan(G.n, G.d), {si: 0});
+    renderLong();
+  }
+}
+function finishProblem() {
+  const s = starsFor(G.m); G.total += s; sWin(); pip('happy');
+  const q = Math.floor(G.n / G.d), r = G.n % G.d;
+  const res = `${G.n} ÷ <span class="nDv">${G.d}</span> = <span class="nQ">${q}</span>${r ? ` <span class="nR">r ${r}</span>` : ''}`;
+  const chk = `<span class="nQ">${q}</span> × <span class="nDv">${G.d}</span>${r ? ` + <span class="nR">${r}</span>` : ''} = ${G.n} ${I.tick}`;
+  overlay(`${stars(s)}<div class="res">${res}</div><div class="chk">${chk}</div><button class="big bB" id="bNext">${I.next}</button>`, () => {
+    G.k++;
+    if (G.k >= G.lv.count) levelDone(); else newProblem();
+  });
+}
+function levelDone() {
+  const max = G.lv.count * 3, got = G.total, avg = Math.round(got / G.lv.count);
+  best[G.li] = Math.max(best[G.li], got); saveBest();
+  confetti();
+  const hasNext = G.li < LV.length - 1;
+  overlay(`${stars(avg)}<div class="res">${got} / ${max}</div>${pipSvg('happy').replace('id="pip"', 'style="width:80px;height:80px"')}
+    <div class="row2"><button class="big bD" id="bAgain" aria-label="Play again">${I.again}</button>${hasNext ? `<button class="big bB" id="bNext" aria-label="Next level">${I.next}</button>` : ''}</div>`, null);
+  document.getElementById('bAgain').onclick = () => { closeOv(); startLevel(G.li); };
+  if (hasNext) document.getElementById('bNext').onclick = () => { closeOv(); startLevel(G.li + 1); };
+}
+function overlay(html, onNext) {
+  closeOv();
+  const o = document.createElement('div'); o.className = 'ov'; o.id = 'ov';
+  o.innerHTML = `<div class="card">${html}</div>`;
+  document.body.appendChild(o);
+  if (onNext) { const b = document.getElementById('bNext'); b.focus(); b.onclick = () => { closeOv(); onNext(); }; }
+}
+function closeOv() { document.getElementById('ov')?.remove(); }
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('i'); c.className = 'conf';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = SWEETS[i % SWEETS.length];
+    c.style.animationDelay = Math.random() * .8 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3400);
+  }
+}
+
+/* ---------- sharing levels ---------- */
+function renderShare() {
+  const {n, d, plates, pile, phase} = G;
+  const rem = G.lv.rem, q = Math.floor(n / d), r = n % d;
+  const done = phase === 'answer';
+  const pileHtml = Array.from({length: pile}, (_, i) => `<button class="${done ? 'left' : ''}" data-s="${i}" aria-label="Sweet">${sweet(SWEETS[i % SWEETS.length])}</button>`).join('');
+  const platesHtml = plates.map((c, i) => `<div class="pl">${kid(i)}<div class="dish">${Array.from({length: c}, (_, k) => sweet(SWEETS[(k * d + i) % SWEETS.length])).join('')}</div><span class="ct ${G.hint && done ? 'pop' : ''}">${c}</span></div>`).join('');
+  let ctl;
+  if (!done) {
+    ctl = `<button class="big bM" id="bDeal" ${G.busy ? 'disabled' : ''} aria-label="Give one each">${I.hand}<span>1 each</span></button>`;
+  } else {
+    const qv = G.qOk ? q : G.field === 'q' ? (G.typed || (G.hint > 1 ? q : '')) : '';
+    const rv = G.field === 'r' ? (G.typed || (G.hint > 1 ? r : '')) : '';
+    const ghostQ = !G.qOk && !G.typed && G.hint > 1, ghostR = G.field === 'r' && !G.typed && G.hint > 1;
+    ctl = `<div class="ans" id="ansRow">${n} ÷ <span class="nDv">${d}</span> = <span class="box ${G.qOk ? 'ok' : G.field === 'q' ? 'on' : ''} ${ghostQ ? 'ghost' : ''}">${qv}</span>${rem ? `<span class="nR">r</span><span class="box r ${G.field === 'r' ? 'on' : ''} ${ghostR ? 'ghost' : ''}">${rv}</span>` : ''}</div>${padHtml()}`;
+  }
+  app.innerHTML = topBar() + `<div class="board">
+    <div class="eqh">${sweet('#ef4444')}<span>${n}</span><span>÷</span><span class="nDv">${d}</span>${kid(0)}</div>
+    <div class="pile" id="pile">${pileHtml}</div>
+    <div class="plates" style="--p:${d}">${platesHtml}</div>
+    ${ctl}</div>`;
+  bindTop();
+  app.querySelectorAll('#pile button').forEach(b => b.onclick = () => { if (!done && !G.busy) dealOne(); });
+  const deal = document.getElementById('bDeal');
+  if (deal) deal.onclick = dealRound;
+  if (done) bindPad(shareKey, () => { G.hint++; pip('happy'); renderShare(); });
+}
+function dealOne() {
+  if (G.pile <= 0) return;
+  G.pile--; G.plates[G.nextP]++; G.nextP = (G.nextP + 1) % G.d; sTap();
+  if (G.nextP === 0 && G.pile < G.d) { G.phase = 'answer'; G.busy = false; setTimeout(() => { sGood(); renderShare(); }, 250); }
+  renderShare();
+}
+function dealRound() {
+  if (G.busy || G.phase !== 'deal') return;
+  G.busy = true;
+  const steps = G.d - G.nextP;
+  let k = 0;
+  const go = () => {
+    if (G.phase !== 'deal') return;
+    G.busy = k < steps - 1;
+    dealOne(); k++;
+    if (k < steps && G.phase === 'deal') setTimeout(go, 160);
+  };
+  go();
+}
+function shareKey(ch) {
+  const q = Math.floor(G.n / G.d), r = G.n % G.d;
+  const want = String(G.field === 'q' ? q : r);
+  if (ch === 'del') { G.typed = G.typed.slice(0, -1); renderShare(); return; }
+  G.typed += ch; sTap();
+  if (G.typed.length < want.length) { renderShare(); return; }
+  if (G.typed === want) {
+    sGood(); pip('happy'); G.typed = ''; G.att = 0; G.hint = 0;
+    if (G.field === 'q' && G.lv.rem) { G.qOk = true; G.field = 'r'; renderShare(); return; }
+    G.qOk = true; renderShare(); setTimeout(finishProblem, 350); return;
+  }
+  wrong(renderShare, () => document.getElementById('ansRow'));
+}
+function wrong(redraw, el) {
+  sBad(); G.m++; G.att++;
+  if (G.att >= 2) G.hint = Math.max(G.hint, G.att >= 3 ? 2 : 1);
+  redraw(); pip('sad'); shake(el());
+  setTimeout(() => { G.typed = ''; redraw(); }, 450);
+}
+
+/* ---------- number pad ---------- */
+function padHtml() {
+  return `<div class="pad" id="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<button data-k="${k}">${k}</button>`).join('')}<button data-k="del" aria-label="Delete">${I.del}</button><button data-k="0">0</button><button class="hint" id="bHint" aria-label="Hint">${I.bulb}</button></div>`;
+}
+let keyFn = null;
+function bindPad(onKey, onHint) {
+  keyFn = onKey;
+  app.querySelectorAll('#pad [data-k]').forEach(b => b.onclick = () => onKey(b.dataset.k));
+  document.getElementById('bHint').onclick = () => { G.m++; onHint(); };
+}
+document.addEventListener('keydown', e => {
+  if (!G || document.getElementById('ov')) {
+    if (e.key === 'Enter') document.getElementById('bNext')?.click();
+    return;
+  }
+  if (/^[0-9]$/.test(e.key) && document.getElementById('pad')) keyFn?.(e.key);
+  else if (e.key === 'Backspace' && document.getElementById('pad')) keyFn?.('del');
+  else if ((e.key === 'Enter' || e.key === 'ArrowDown') && G.lv?.kind === 'long' && G.S?.[G.si]?.t === 'B') bringDown();
+  else if ((e.key === ' ' || e.key === 'Enter') && document.getElementById('bDeal')) { e.preventDefault(); dealRound(); }
+});
+
+/* ---------- long division ---------- */
+function plan(n, d) {
+  const ds = String(n).split('').map(Number), L = ds.length, S = [];
+  let e = 0, cur = ds[0];
+  while (cur < d && e < L - 1) { e++; cur = cur * 10 + ds[e]; }
+  let R = 2, curRow = 1, curStart = 0;
+  for (;;) {
+    const q = Math.floor(cur / d), p = q * d, df = cur - p;
+    const curCells = []; for (let c = curStart; c <= e; c++) curCells.push([curRow, c + 1]);
+    const at = (row, s) => s.split('').map((_, i) => [row, e + 1 - s.length + 1 + i]);
+    const ps = String(p), fs = String(df);
+    S.push({t: 'D', ans: q, s: String(q), cells: [[0, e + 1]], a: cur, b: d, hl: curCells});
+    S.push({t: 'M', ans: p, s: ps, cells: at(R, ps), a: q, b: d, hl2: [[0, e + 1], [1, 0]], ul: [R, curStart + 1, e + 1], minus: [R, curStart]});
+    S.push({t: 'S', ans: df, s: fs, cells: at(R + 1, fs), a: cur, b: p, hl: curCells, hl2: at(R, ps), last: e === L - 1});
+    if (e < L - 1) {
+      S.push({t: 'B', ans: ds[e + 1], s: String(ds[e + 1]), cells: [[R + 1, e + 2]], src: [1, e + 2]});
+      curStart = e - fs.length + 1; e++; cur = df * 10 + ds[e]; curRow = R + 1; R += 2;
+    } else break;
+  }
+  return {S, rows: R + 2, cols: L + 1, ds};
+}
+const key = (r, c) => r + ',' + c;
+function gridHtml() {
+  const {S, si, rows, cols, ds, d} = G, cell = {};
+  const put = (r, c, ch, cls = '') => { const k = key(r, c); cell[k] = cell[k] || {ch: '', cls: ''}; if (ch !== null) cell[k].ch = ch; cell[k].cls += ' ' + cls; };
+  put(1, 0, String(d), 'dv');
+  ds.forEach((ch, i) => put(1, i + 1, String(ch), 'top' + (i === 0 ? ' first' : '')));
+  const lim = Math.min(si, S.length);
+  for (let k = 0; k < lim; k++) {
+    const s = S[k];
+    s.cells.forEach(([r, c], i) => put(r, c, s.s[i], s.t === 'D' ? 'qd' : s.t === 'S' && s.last ? 'rem' : ''));
+    if (s.t === 'B') put(...s.src, null, 'used');
+  }
+  const cur = S[si];
+  if (cur) {
+    const ac = `var(--${cur.t === 'D' ? 'Q' : cur.t})`;
+    (cur.hl || []).forEach(([r, c]) => put(r, c, null, 'hl'));
+    (cur.hl2 || []).forEach(([r, c]) => put(r, c, null, 'hl2'));
+    if (cur.t === 'B') { put(...cur.src, null, 'pulse'); put(...cur.cells[0], '', 'act'); cell[key(...cur.cells[0])].ac = 'var(--B)'; }
+    else cur.cells.forEach(([r, c], i) => {
+      const ghost = !G.typed && G.hint > 1;
+      put(r, c, G.typed[i] ?? (ghost ? cur.s[i] : ''), 'act' + (i === G.typed.length ? ' blink' : '') + (ghost ? ' ghost' : ''));
+      cell[key(r, c)].ac = ac;
+    });
+  }
+  // underlines and minus signs for every multiply step reached
+  for (let k = 0; k <= Math.min(si, S.length - 1); k++) {
+    const s = S[k]; if (s.t !== 'M') continue;
+    const [r, c0, c1] = s.ul; for (let c = c0; c <= c1; c++) put(r, c, null, 'ul');
+    put(...s.minus, '−', 'mi');
+  }
+  let h = '';
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = cell[key(r, c)];
+    h += x ? `<div class="cl${x.cls}" data-rc="${r},${c}" ${x.ac ? `style="--ac:${x.ac}"` : ''}>${x.ch}</div>` : '<div class="cl"></div>';
+  }
+  return `<div class="gwrap"><div class="grid" id="grid" style="--c:${cols}">${h}</div></div>`;
+}
+function promptHtml(s) {
+  if (!s) return '';
+  const Q = '<span class="q">?</span>';
+  if (s.t === 'D') return `<div class="pr"><span>${s.a}</span><span class="cD">÷</span><span class="nDv">${s.b}</span><span>=</span>${Q}</div>`;
+  if (s.t === 'M') return `<div class="pr"><span class="nQ">${s.a}</span><span class="cM">×</span><span class="nDv">${s.b}</span><span>=</span>${Q}</div>`;
+  if (s.t === 'S') return `<div class="pr"><span>${s.a}</span><span class="cS">−</span><span>${s.b}</span><span>=</span>${Q}</div>`;
+  return `<div class="pr cB">${I.down}<span>${s.ans}</span>${I.down}</div>`;
+}
+function hintHtml(s) {
+  if (!G.hint || !s || s.t === 'B') return '';
+  if (s.t === 'D') {
+    const q = s.ans;
+    return `<div class="hp"><div class="tt">${Array.from({length: 10}, (_, k) => `<div class="${k * s.b <= s.a ? 'ok' : 'no'} ${k === q ? 'pick' : ''}"><small>${k}×${s.b}</small>${k * s.b}</div>`).join('')}</div></div>`;
+  }
+  if (s.t === 'M') {
+    const g = s.a ? Array.from({length: s.a}, () => `<div>${'<i></i>'.repeat(s.b)}</div>`).join('') : '<div style="font-size:26px;font-weight:800;padding:2px 14px">0</div>';
+    return `<div class="hp"><div class="grp">${g}</div></div>`;
+  }
+  const blocks = Array.from({length: s.a}, (_, i) => `<i class="${i < s.b ? 'x' : ''}"></i>`).join('');
+  return `<div class="hp"><div class="blk">${blocks}</div></div>`;
+}
+function renderLong() {
+  const s = G.S[G.si];
+  const loop = 'DMSB'.split('').map(t => `<div class="st c${t} ${s && s.t === t ? 'on' : ''}"><b class="b${t}">${STEP[t].sym}</b><span>${STEP[t].nm}</span></div>`).join('');
+  const ctl = s && s.t === 'B'
+    ? `<button class="big bB" id="bDown" aria-label="Bring down">${I.down}<span>${s.ans}</span></button>`
+    : padHtml();
+  app.innerHTML = topBar() + `<div class="board"><div class="loop">${loop}</div>${promptHtml(s)}${gridHtml()}${hintHtml(s)}${ctl}</div>`;
+  bindTop();
+  if (s && s.t === 'B') {
+    document.getElementById('bDown').onclick = bringDown;
+    app.querySelector('.cl.pulse').onclick = bringDown;
+  } else if (s) bindPad(longKey, () => { G.hint = Math.min(2, G.hint + 1); renderLong(); });
+}
+function advance() {
+  G.si++; G.typed = ''; G.att = 0; G.hint = 0;
+  renderLong();
+  const prev = G.S[G.si - 1];
+  prev.cells.forEach(([r, c]) => app.querySelector(`[data-rc="${r},${c}"]`)?.classList.add('newin'));
+  if (G.si >= G.S.length) setTimeout(finishProblem, 450);
+}
+function bringDown() {
+  const s = G.S[G.si]; if (!s || s.t !== 'B') return;
+  sGood(); advance();
+}
+function longKey(ch) {
+  const s = G.S[G.si]; if (!s || s.t === 'B') return;
+  if (ch === 'del') { G.typed = G.typed.slice(0, -1); renderLong(); return; }
+  if (G.typed.length >= s.s.length) return;
+  G.typed += ch; sTap();
+  if (G.typed.length < s.s.length) { renderLong(); return; }
+  if (G.typed === s.s) { sGood(); pip('happy'); advance(); return; }
+  wrong(renderLong, () => document.getElementById('grid'));
+}
+
+/* ---------- boot ---------- */
+const h = window.claude?.hot;
+h?.snapshot?.(() => ({best}));
+const start = data => { loadBest(data?.best); renderMap(); };
+h?.ready ? h.ready(start) : start(h?.data ?? {});
+}
+</script>
+</body>
+</html>
