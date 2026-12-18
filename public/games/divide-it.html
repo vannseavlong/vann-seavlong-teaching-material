@@ -56,6 +56,7 @@ h1{font-size:46px;line-height:1.05;margin:8px 0 2px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(var(--c),var(--cs));grid-auto-rows:var(--cs)}
 .cl{display:grid;place-items:center;font-size:calc(var(--cs)*.72);font-weight:700;position:relative;border-radius:8px}
 .cl.dv{color:var(--D);justify-items:end;padding-right:8px}
+.cl.dv.dvA{padding-right:1px}.cl.dv.dvZ{justify-items:start;padding:0 0 0 1px}
 .cl.top{border-top:4px solid var(--ink);border-radius:0}
 .cl.first{border-left:4px solid var(--ink);border-top-left-radius:16px}
 .cl.qd{color:var(--Q)}
@@ -124,6 +125,24 @@ h1{font-size:46px;line-height:1.05;margin:8px 0 2px;font-weight:800}
 .card .chk svg{width:28px;height:28px}
 .row2{display:flex;gap:10px}.row2 .big{flex:1}
 .conf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:6;animation:fall 2.4s linear forwards;pointer-events:none}
+.pad.w6{grid-template-columns:repeat(6,minmax(0,1fr))}.pad.w6 button{height:56px}
+/* sticky control panel for long division */
+.ctl{position:sticky;bottom:0;z-index:2;background:var(--board);margin:0 -16px -16px;padding:8px 16px 16px;border-radius:22px 22px 26px 26px;box-shadow:0 -8px 14px -10px rgba(0,0,0,.35)}
+.ctl .pr{min-height:54px;font-size:34px;margin-bottom:4px}.ctl .pr .q{width:48px;height:48px}
+.ctl .big{margin-top:4px}
+/* times ladder for 2-digit divisors */
+.lad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 6px}
+.lad>*{padding:3px 0 2px;border-radius:12px;background:var(--soft);text-align:center;font-weight:800;font-size:21px;line-height:1.05;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.lad small{display:block;font-size:13px;color:var(--mut)}
+.lad .ok{background:light-dark(#d5f5df,#1c4a2c)}.lad .no{opacity:.3}
+.lad .pick{outline:3px solid var(--B);animation:pop .9s infinite}
+.lad.tap>*:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.1)}
+/* column subtraction hint */
+.csub{display:grid;grid-template-columns:repeat(var(--c),34px);justify-content:center;font-weight:800;font-size:30px;line-height:1.1;text-align:center}
+.csub .bw{font-size:17px;color:var(--S);height:20px}
+.csub s{color:var(--mut);text-decoration-thickness:3px;text-decoration-color:var(--S)}
+.csub .ln{border-top:3px solid var(--ink);height:6px}
+h2.sec{font-size:26px;font-weight:800;margin:18px 0 8px}
 @keyframes pop{50%{transform:scale(1.15)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @keyframes glow{50%{background:light-dark(#c9f2d6,#1c4a2c)}}
@@ -200,9 +219,21 @@ const LV = [
       const n = q * d + rnd(0, d - 1);
       if (n >= 1000 && n <= 9999) return {n, d};
     }
+  }},
+  /* big numbers: 2-digit divisors with a times ladder */
+  {nm: 'Big 1', kind: 'long', big: true, count: 3, gen() { const d = rnd(11, 19), q = rnd(Math.ceil(100 / d), Math.floor(999 / d)); return {n: q * d, d}; }},
+  {nm: 'Big 2', kind: 'long', big: true, count: 3, gen() { for (;;) { const d = rnd(12, 29), n = rnd(100, 999); if (n >= d * 4 && n % d) return {n, d}; } }},
+  {nm: 'Big 3', kind: 'long', big: true, count: 3, gen() { for (;;) { const d = rnd(12, 49); let n = rnd(1000, 9999); if (Math.random() < .5) n -= n % d; if (n >= 1000) return {n, d}; } }},
+  {nm: 'Big 4', kind: 'long', big: true, count: 2, gen() {
+    for (;;) {
+      const d = rnd(12, 99); let q = rnd(Math.ceil(10000 / d), Math.floor(99999 / d));
+      if (Math.random() < .5) q -= (Math.floor(q / 10) % 10) * 10;
+      const n = q * d + rnd(0, d - 1);
+      if (n >= 10000 && n <= 99999) return {n, d};
+    }
   }}
 ];
-const MINI = ['share', 'left', '84÷4', '936÷4', '659÷6', '1856÷8'];
+const MINI = ['share', 'left', '84÷4', '936÷4', '659÷6', '1856÷8', '168÷12', '475÷21', '3756÷24', '48219÷37'];
 
 let best = [];
 function loadBest(seed) {
@@ -242,13 +273,13 @@ function miniPic(i) {
   if (i === 0) return `<div style="display:flex;gap:2px">${[0, 1, 2].map(k => `<div style="width:30px">${kid(k)}</div>`).join('')}</div>`;
   if (i === 1) return `<div style="display:flex;gap:2px;align-items:center">${[0, 1].map(k => `<div style="width:30px">${kid(k + 2)}</div>`).join('')}<div style="width:30px">${sweet('#22c55e')}</div></div>`;
   const [a, b] = MINI[i].split('÷');
-  return `<span><span class="nDv">${b}</span><span style="border-left:3px solid currentColor;border-top:3px solid currentColor;border-top-left-radius:10px;padding:0 4px;margin-left:2px">${a}</span></span>`;
+  return `<span style="${a.length > 3 ? 'font-size:24px' : ''}"><span class="nDv">${b}</span><span style="border-left:3px solid currentColor;border-top:3px solid currentColor;border-top-left-radius:10px;padding:0 4px;margin-left:2px">${a}</span></span>`;
 }
 function renderMap() {
   const nx = best.findIndex((b, i) => b < LV[i].count * 2);
   app.innerHTML = `<div class="top"><div style="flex:1"></div><button class="ib" id="bSnd" aria-label="Sound">${soundOn ? I.snd : I.mute}</button>${pipSvg()}</div>
   <h1>Divide it</h1><p class="sub">Pick a level</p>
-  <div class="map">${LV.map((L, i) => `<button class="lv ${i === nx ? 'next' : ''}" data-i="${i}"><span class="n">${i + 1}</span><div class="pic">${miniPic(i)}</div><div class="nm">${L.nm}</div>${stars(Math.round(best[i] / L.count))}</button>`).join('')}</div>
+  ${[0, 1].map(t => `${t ? '<h2 class="sec">Big numbers</h2>' : ''}<div class="map">${LV.map((L, i) => !!L.big === !!t ? `<button class="lv ${i === nx ? 'next' : ''}" data-i="${i}"><span class="n">${i + 1}</span><div class="pic">${miniPic(i)}</div><div class="nm">${L.nm}</div>${stars(Math.round(best[i] / L.count))}</button>` : '').join('')}</div>`).join('')}
   <div class="board" style="margin-top:14px"><div class="loop" style="margin:0">${'DMSB'.split('').map(t => `<div class="st on c${t}" style="transform:none;box-shadow:none"><b class="b${t}">${STEP[t].sym}</b><span>${STEP[t].nm}</span></div>`).join('')}</div></div>`;
   document.getElementById('bSnd').onclick = e => { soundOn = !soundOn; e.currentTarget.innerHTML = soundOn ? I.snd : I.mute; };
   app.querySelectorAll('.lv').forEach(b => b.onclick = () => startLevel(+b.dataset.i));
@@ -269,6 +300,7 @@ function newProblem() {
     renderShare();
   } else {
     Object.assign(G, plan(G.n, G.d), {si: 0});
+    window.scrollTo(0, 0);
     renderLong();
   }
 }
@@ -377,8 +409,11 @@ function wrong(redraw, el) {
 }
 
 /* ---------- number pad ---------- */
-function padHtml() {
-  return `<div class="pad" id="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<button data-k="${k}">${k}</button>`).join('')}<button data-k="del" aria-label="Delete">${I.del}</button><button data-k="0">0</button><button class="hint" id="bHint" aria-label="Hint">${I.bulb}</button></div>`;
+function padHtml(wide) {
+  const del = `<button data-k="del" aria-label="Delete">${I.del}</button>`, hint = `<button class="hint" id="bHint" aria-label="Hint">${I.bulb}</button>`;
+  const k = n => `<button data-k="${n}">${n}</button>`;
+  if (wide) return `<div class="pad w6" id="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(k).join('')}${del}${hint}</div>`;
+  return `<div class="pad" id="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k).join('')}${del}${k(0)}${hint}</div>`;
 }
 let keyFn = null;
 function bindPad(onKey, onHint) {
@@ -399,31 +434,32 @@ document.addEventListener('keydown', e => {
 
 /* ---------- long division ---------- */
 function plan(n, d) {
-  const ds = String(n).split('').map(Number), L = ds.length, S = [];
+  const ds = String(n).split('').map(Number), L = ds.length, S = [], o = String(d).length;
   let e = 0, cur = ds[0];
   while (cur < d && e < L - 1) { e++; cur = cur * 10 + ds[e]; }
   let R = 2, curRow = 1, curStart = 0;
   for (;;) {
     const q = Math.floor(cur / d), p = q * d, df = cur - p;
-    const curCells = []; for (let c = curStart; c <= e; c++) curCells.push([curRow, c + 1]);
-    const at = (row, s) => s.split('').map((_, i) => [row, e + 1 - s.length + 1 + i]);
+    const curCells = []; for (let c = curStart; c <= e; c++) curCells.push([curRow, c + o]);
+    const at = (row, s) => s.split('').map((_, i) => [row, e + o - s.length + 1 + i]);
     const ps = String(p), fs = String(df);
-    S.push({t: 'D', ans: q, s: String(q), cells: [[0, e + 1]], a: cur, b: d, hl: curCells});
-    S.push({t: 'M', ans: p, s: ps, cells: at(R, ps), a: q, b: d, hl2: [[0, e + 1], [1, 0]], ul: [R, curStart + 1, e + 1], minus: [R, curStart]});
+    const dvCells = Array.from({length: o}, (_, i) => [1, i]);
+    S.push({t: 'D', ans: q, s: String(q), cells: [[0, e + o]], a: cur, b: d, hl: curCells});
+    S.push({t: 'M', ans: p, s: ps, cells: at(R, ps), a: q, b: d, hl2: [[0, e + o], ...dvCells], ul: [R, curStart + o, e + o], minus: [R, curStart + o - 1]});
     S.push({t: 'S', ans: df, s: fs, cells: at(R + 1, fs), a: cur, b: p, hl: curCells, hl2: at(R, ps), last: e === L - 1});
     if (e < L - 1) {
-      S.push({t: 'B', ans: ds[e + 1], s: String(ds[e + 1]), cells: [[R + 1, e + 2]], src: [1, e + 2]});
+      S.push({t: 'B', ans: ds[e + 1], s: String(ds[e + 1]), cells: [[R + 1, e + o + 1]], src: [1, e + o + 1]});
       curStart = e - fs.length + 1; e++; cur = df * 10 + ds[e]; curRow = R + 1; R += 2;
     } else break;
   }
-  return {S, rows: R + 2, cols: L + 1, ds};
+  return {S, rows: R + 2, cols: L + o, ds, o};
 }
 const key = (r, c) => r + ',' + c;
 function gridHtml() {
-  const {S, si, rows, cols, ds, d} = G, cell = {};
+  const {S, si, cols, ds, d, o} = G, cell = {};
   const put = (r, c, ch, cls = '') => { const k = key(r, c); cell[k] = cell[k] || {ch: '', cls: ''}; if (ch !== null) cell[k].ch = ch; cell[k].cls += ' ' + cls; };
-  put(1, 0, String(d), 'dv');
-  ds.forEach((ch, i) => put(1, i + 1, String(ch), 'top' + (i === 0 ? ' first' : '')));
+  String(d).split('').forEach((ch, i) => put(1, i, ch, 'dv' + (o > 1 ? (i < o - 1 ? ' dvA' : ' dvZ') : '')));
+  ds.forEach((ch, i) => put(1, i + o, String(ch), 'top' + (i === 0 ? ' first' : '')));
   const lim = Math.min(si, S.length);
   for (let k = 0; k < lim; k++) {
     const s = S[k];
@@ -448,12 +484,15 @@ function gridHtml() {
     const [r, c0, c1] = s.ul; for (let c = c0; c <= c1; c++) put(r, c, null, 'ul');
     put(...s.minus, '−', 'mi');
   }
+  // only show the rows reached so far, so the grid grows as you work
+  let rows = 2;
+  for (let k = 0; k <= Math.min(si, S.length - 1); k++) S[k].cells.forEach(([r]) => { rows = Math.max(rows, r + 1); });
   let h = '';
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const x = cell[key(r, c)];
     h += x ? `<div class="cl${x.cls}" data-rc="${r},${c}" ${x.ac ? `style="--ac:${x.ac}"` : ''}>${x.ch}</div>` : '<div class="cl"></div>';
   }
-  return `<div class="gwrap"><div class="grid" id="grid" style="--c:${cols}">${h}</div></div>`;
+  return `<div class="gwrap"><div class="grid" id="grid" style="--c:${cols};--cs:min(54px,calc((min(100vw,560px) - 64px) / ${cols}))">${h}</div></div>`;
 }
 function promptHtml(s) {
   if (!s) return '';
@@ -463,8 +502,24 @@ function promptHtml(s) {
   if (s.t === 'S') return `<div class="pr"><span>${s.a}</span><span class="cS">−</span><span>${s.b}</span><span>=</span>${Q}</div>`;
   return `<div class="pr cB">${I.down}<span>${s.ans}</span>${I.down}</div>`;
 }
+function ladderHtml(s) {
+  if (!G.lv.big || !s || (s.t !== 'D' && s.t !== 'M')) return '';
+  const tap = s.t === 'D', tag = tap ? 'button' : 'div';
+  const cls = k => !G.hint ? '' : s.t === 'D' ? `${k * G.d <= s.a ? 'ok' : 'no'} ${k === s.ans ? 'pick' : ''}` : k === s.a ? 'pick' : '';
+  return `<div class="lad ${tap ? 'tap' : ''}" id="lad">${Array.from({length: 10}, (_, k) => `<${tag} data-l="${k}" class="${cls(k)}"><small>${k}×<span class="nDv">${G.d}</span></small>${k * G.d}</${tag}>`).join('')}</div>`;
+}
+function colSub(a, b) {
+  const A = String(a).split('').map(Number), L = A.length, B = String(b).padStart(L, ' ').split('');
+  const n = [...A];
+  for (let i = L - 1; i > 0; i--) { const bd = B[i] === ' ' ? 0 : +B[i]; if (n[i] < bd) { n[i] += 10; n[i - 1]--; } }
+  const ch = A.map((x, i) => n[i] !== x);
+  const row = f => Array.from({length: L + 1}, (_, i) => f(i - 1)).join('');
+  return `<div class="hp"><div class="csub" style="--c:${L + 1}">${row(i => `<div class="bw">${i >= 0 && ch[i] ? n[i] : ''}</div>`)}${row(i => `<div>${i < 0 ? '' : ch[i] ? `<s>${A[i]}</s>` : A[i]}</div>`)}${row(i => `<div class="${i < 0 ? 'cS' : ''}">${i < 0 ? '−' : B[i].trim()}</div>`)}${row(() => '<div class="ln"></div>')}</div></div>`;
+}
 function hintHtml(s) {
   if (!G.hint || !s || s.t === 'B') return '';
+  if (G.lv.big && (s.t === 'D' || s.t === 'M')) return '';
+  if (s.t === 'S' && s.a > 40) return colSub(s.a, s.b);
   if (s.t === 'D') {
     const q = s.ans;
     return `<div class="hp"><div class="tt">${Array.from({length: 10}, (_, k) => `<div class="${k * s.b <= s.a ? 'ok' : 'no'} ${k === q ? 'pick' : ''}"><small>${k}×${s.b}</small>${k * s.b}</div>`).join('')}</div></div>`;
@@ -479,15 +534,26 @@ function hintHtml(s) {
 function renderLong() {
   const s = G.S[G.si];
   const loop = 'DMSB'.split('').map(t => `<div class="st c${t} ${s && s.t === t ? 'on' : ''}"><b class="b${t}">${STEP[t].sym}</b><span>${STEP[t].nm}</span></div>`).join('');
-  const ctl = s && s.t === 'B'
+  const ctl = !s ? '' : s.t === 'B'
     ? `<button class="big bB" id="bDown" aria-label="Bring down">${I.down}<span>${s.ans}</span></button>`
-    : padHtml();
-  app.innerHTML = topBar() + `<div class="board"><div class="loop">${loop}</div>${promptHtml(s)}${gridHtml()}${hintHtml(s)}${ctl}</div>`;
+    : padHtml(true);
+  app.innerHTML = topBar() + `<div class="board"><div class="loop">${loop}</div>${gridHtml()}<div class="ctl">${promptHtml(s)}${ladderHtml(s)}${hintHtml(s)}${ctl}</div></div>`;
   bindTop();
   if (s && s.t === 'B') {
     document.getElementById('bDown').onclick = bringDown;
     app.querySelector('.cl.pulse').onclick = bringDown;
-  } else if (s) bindPad(longKey, () => { G.hint = Math.min(2, G.hint + 1); renderLong(); });
+  } else if (s) {
+    bindPad(longKey, () => { G.hint = Math.min(2, G.hint + 1); renderLong(); });
+    if (s.t === 'D') app.querySelectorAll('#lad [data-l]').forEach(b => b.onclick = () => { G.typed = ''; longKey(b.dataset.l); });
+  }
+  scrollToAct();
+}
+function scrollToAct() {
+  const a = app.querySelector('.cl.act'), c = app.querySelector('.ctl');
+  if (!a) return;
+  a.style.scrollMarginBottom = (c ? c.offsetHeight + 12 : 12) + 'px';
+  a.style.scrollMarginTop = '12px';
+  a.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function advance() {
   G.si++; G.typed = ''; G.att = 0; G.hint = 0;
