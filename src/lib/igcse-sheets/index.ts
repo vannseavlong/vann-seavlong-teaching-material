@@ -3,6 +3,7 @@
 // list it below; the catalog entry in src/content/herrington/index.ts is built from this list.
 import type { AiReviewPaper } from "@/lib/ai-review-papers/types";
 import ch56Revision from "./ch5-6-revision";
+import ch6Equations from "./ch6-equations";
 
 export type IgcseSheet = {
   addedOn: string;
@@ -10,7 +11,10 @@ export type IgcseSheet = {
   paper: AiReviewPaper;
 };
 
-export const igcseSheets: IgcseSheet[] = [{ addedOn: "2026-12-15", calculator: false, paper: ch56Revision }];
+export const igcseSheets: IgcseSheet[] = [
+  { addedOn: "2026-12-15", calculator: false, paper: ch56Revision },
+  { addedOn: "2026-12-18", calculator: false, paper: ch6Equations },
+];
 
 export const sheetHref = (slug: string) => `/igcse/sheets/${slug}`;
 

@@ -2,6 +2,12 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-18 [Web] G9 IGCSE: Equations Practice sheet (Chapter 6.1)
+- Owner: SNLRLONG · Task: none (small change) · Commit: see git log
+- New practice sheet `/igcse/sheets/ch6-equations`: method, colour-coded solved examples and practice for two-step equations, unknowns on both sides, brackets, fractions ((E) algebraic fractions) and forming equations, then mixed exam-style practice (25 marks). 47 parts, each with Check and Show Answer; Export PDF. Answers checked with sympy.
+- Listed on the G9 IGCSE course page, `/practice` and search. Answer check now accepts a degree sign.
+- Needs: none
+
 ## 2026-12-15 [Web] G9 IGCSE revision sheet: colour step-by-step examples and Check answers
 - Owner: SNLRLONG · Task: none (small change) · Commit: see git log
 - Every worked example on `/igcse/sheets/ch5-6-revision` is now numbered steps with colour-coded maths and a colour key.

@@ -25,7 +25,7 @@ function cleanNumText(s: string): string {
     .replace(/[−–]/g, "-")
     .replace(/[×·*]/g, "x")
     .replace(/÷/g, "/")
-    .replace(/[$%]/g, "")
+    .replace(/[$%°]/g, "")
     .replace(/\b[A-Za-z]\s*=/g, " ") // "x = 6"
     .trim();
 }
