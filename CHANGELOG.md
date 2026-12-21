@@ -2,6 +2,12 @@
 
 Merges to `main` across all projects, newest first. Tags: `[Web]`. Format and rules: `Tasks/README.md`.
 
+## 2026-12-21 [Web] G9 IGCSE: Equations with Fractions and Percentages sheet
+- Owner: SNLRLONG · Task: none (small change) · Commit: see git log
+- New practice sheet `/igcse/sheets/ch5-6-equations-fractions-percentages` (coursebook 5.2, 5.3, 6.1, 22.1): method and solved examples per skill, then practice: warm-up equations, equations with fractions, with percentages, both together, 12 word problems, spot the mistake and two (E) challenge sets. 58 parts with Check and Show Answer; Export PDF. Answers solved with sympy.
+- Listed on the G9 IGCSE course page, `/practice` and search.
+- Needs: none
+
 ## 2026-12-18 [Web] G9 IGCSE: Equations Practice sheet (Chapter 6.1)
 - Owner: SNLRLONG · Task: none (small change) · Commit: see git log
 - New practice sheet `/igcse/sheets/ch6-equations`: method, colour-coded solved examples and practice for two-step equations, unknowns on both sides, brackets, fractions ((E) algebraic fractions) and forming equations, then mixed exam-style practice (25 marks). 47 parts, each with Check and Show Answer; Export PDF. Answers checked with sympy.

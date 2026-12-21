@@ -4,6 +4,7 @@
 import type { AiReviewPaper } from "@/lib/ai-review-papers/types";
 import ch56Revision from "./ch5-6-revision";
 import ch6Equations from "./ch6-equations";
+import ch56EquationsFractionsPercentages from "./ch5-6-equations-fractions-percentages";
 
 export type IgcseSheet = {
   addedOn: string;
@@ -14,6 +15,7 @@ export type IgcseSheet = {
 export const igcseSheets: IgcseSheet[] = [
   { addedOn: "2026-12-15", calculator: false, paper: ch56Revision },
   { addedOn: "2026-12-18", calculator: false, paper: ch6Equations },
+  { addedOn: "2026-12-21", calculator: false, paper: ch56EquationsFractionsPercentages },
 ];
 
 export const sheetHref = (slug: string) => `/igcse/sheets/${slug}`;
